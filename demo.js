@@ -273,7 +273,7 @@
   class TechniqueDemo {
     constructor(canvas, technique, opts = {}) {
       this.canvas = canvas; this.ctx = canvas.getContext("2d");
-      this.t = technique; this.demo = technique.demo || { kind: "rotate" };
+      this.t = technique; this.demo = technique.demo || { kind: "rotate" }; canvas.style.transform = this.demo.mirror ? "scaleX(-1)" : ""; // demo.mirror: show the move with the other hand (the figure is symmetric)
       this.tempo = 1; this.time = 0; this.running = false;
       this.colors = opts.colors || { body: "#3b2a20", towel: "#f4efe6", edge: "#b98a5c", line: "#d9c7b3" };
       this.figure = opts.figure && opts.figure !== "stick" && root.PoseEngine ? opts.figure : null;

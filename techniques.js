@@ -4237,6 +4237,7 @@ window.AUFGUSS_TECHNIQUES = [
   "demo": {
    "kind": "keys",
    "grip": "quarter",
+   "mirror": true,
    "turns": 2,
    "speed": 0.6,
    "source": "AUFGUSS Now 7. Hand heights read from stills; height and tempo settled by Michael comparing bear and video (13 Dec 2026). Not tracked.",
