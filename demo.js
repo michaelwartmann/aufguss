@@ -234,7 +234,7 @@
           grip: demo.grip || "spread",
           hands(t, w) {
             const ph = ((w * t / TAU) % 1 + 1) % 1, R = at(ph, 1), L = at(ph, 2), out = { R, L, sameTowel: demo.grip === "corner" && !!K[0][2] };
-            if (demo.turns) out.angle = TAU * demo.turns * ph; // towel turns per cycle, driven by the hand
+            if (demo.turns) { out.angle = (demo.angle0 || 0) + (demo.angleSign || 1) * TAU * demo.turns * ph; out.plane = demo.plane; } // towel turns per cycle, driven by the hand
             if (demo.spin) { // the whole body turns: hands are authored in the body frame and rotated about the vertical axis
               const th = TAU * demo.spin * ph, c = Math.cos(th), sn = Math.sin(th), rot = (p) => p && v(p[0] * c + p[2] * sn, p[1], -p[0] * sn + p[2] * c);
               Object.assign(out, { R: rot(R), L: rot(L), Rl: R, Ll: L, yaw: th });
@@ -334,7 +334,8 @@
         if (this.thrown && n === 0) return;
         cl.pin.set(cl.idx(0, 0), hand); cl.pin.set(cl.idx(1, 0), add(hand, v(0.07, 0, 0)));
       } else if (grip === "quarter") { // the fist holds a piece of the long edge and turns it (h.angle); the rest of the sheet is free
-        const a = h.angle || 0, e = v(Math.cos(a), 0, Math.sin(a)), nn = v(-Math.sin(a), 0, Math.cos(a));
+        const a = h.angle || 0, sag = h.plane === "S"; // S: the sheet turns in an upright plane beside the body, else flat
+        const e = sag ? v(0, Math.cos(a), Math.sin(a)) : v(Math.cos(a), 0, Math.sin(a)), nn = sag ? v(0, -Math.sin(a), Math.cos(a)) : v(-Math.sin(a), 0, Math.cos(a));
         cl.pin.set(cl.idx(0, 3), hand); cl.pin.set(cl.idx(0, 4), add(hand, mul(e, 0.1))); cl.pin.set(cl.idx(1, 3), add(hand, mul(nn, 0.117)));
       } else if (grip === "spread") {
         cl.pin.set(cl.idx(0, 0), h.L); cl.pin.set(cl.idx(cl.cols - 1, 0), h.R);
