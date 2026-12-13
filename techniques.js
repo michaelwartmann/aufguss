@@ -4239,13 +4239,13 @@ window.AUFGUSS_TECHNIQUES = [
    "grip": "quarter",
    "turns": 2,
    "speed": 0.6,
-   "source": "AUFGUSS Now 7, slow motion: hand heights read from stills, path and timing authored by hand. Not tracked.",
+   "source": "AUFGUSS Now 7. Hand heights read from stills; height and tempo settled by Michael comparing bear and video (13 Dec 2026). Not tracked.",
    "keys": [
     [
      0,
      [
-      0.42,
-      1.9,
+      0.46,
+      2.01,
       0.3
      ],
      null
@@ -4253,9 +4253,9 @@ window.AUFGUSS_TECHNIQUES = [
     [
      0.0625,
      [
-      0.385,
-      1.87,
-      0.385
+      0.413,
+      1.976,
+      0.413
      ],
      null
     ],
@@ -4263,25 +4263,25 @@ window.AUFGUSS_TECHNIQUES = [
      0.125,
      [
       0.3,
-      1.783,
-      0.42
+      1.878,
+      0.46
      ],
      null
     ],
     [
      0.1875,
      [
-      0.215,
-      1.653,
-      0.385
+      0.187,
+      1.732,
+      0.413
      ],
      null
     ],
     [
      0.25,
      [
-      0.18,
-      1.5,
+      0.14,
+      1.56,
       0.3
      ],
      null
@@ -4289,9 +4289,9 @@ window.AUFGUSS_TECHNIQUES = [
     [
      0.3125,
      [
-      0.215,
-      1.347,
-      0.215
+      0.187,
+      1.388,
+      0.187
      ],
      null
     ],
@@ -4299,25 +4299,25 @@ window.AUFGUSS_TECHNIQUES = [
      0.375,
      [
       0.3,
-      1.217,
-      0.18
+      1.242,
+      0.14
      ],
      null
     ],
     [
      0.4375,
      [
-      0.385,
-      1.13,
-      0.215
+      0.413,
+      1.144,
+      0.187
      ],
      null
     ],
     [
      0.5,
      [
-      0.42,
-      1.1,
+      0.46,
+      1.11,
       0.3
      ],
      null
@@ -4325,9 +4325,9 @@ window.AUFGUSS_TECHNIQUES = [
     [
      0.5625,
      [
-      0.385,
-      1.13,
-      0.385
+      0.413,
+      1.144,
+      0.413
      ],
      null
     ],
@@ -4335,25 +4335,25 @@ window.AUFGUSS_TECHNIQUES = [
      0.625,
      [
       0.3,
-      1.217,
-      0.42
+      1.242,
+      0.46
      ],
      null
     ],
     [
      0.6875,
      [
-      0.215,
-      1.347,
-      0.385
+      0.187,
+      1.388,
+      0.413
      ],
      null
     ],
     [
      0.75,
      [
-      0.18,
-      1.5,
+      0.14,
+      1.56,
       0.3
      ],
      null
@@ -4361,9 +4361,9 @@ window.AUFGUSS_TECHNIQUES = [
     [
      0.8125,
      [
-      0.215,
-      1.653,
-      0.215
+      0.187,
+      1.732,
+      0.187
      ],
      null
     ],
@@ -4371,17 +4371,17 @@ window.AUFGUSS_TECHNIQUES = [
      0.875,
      [
       0.3,
-      1.783,
-      0.18
+      1.878,
+      0.14
      ],
      null
     ],
     [
      0.9375,
      [
-      0.385,
-      1.87,
-      0.215
+      0.413,
+      1.976,
+      0.187
      ],
      null
     ]
