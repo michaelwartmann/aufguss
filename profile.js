@@ -9,35 +9,35 @@
   // fam = technique families the composer favours; grow = what this nature works on next.
   const NATURES = [
     { id: "power", en: "Strong, less rhythm", de: "Stark, weniger Rhythmus",
-      text: "You move a lot of air and last long. Classic, powerful techniques suit you: Propeller, Flag, Lumberjack, a big towel and a strong Abschlagen. You grow with figure eights and timing to the music.",
-      textDe: "Du bewegst viel Luft und hältst lange durch. Dir liegen klassische, kräftige Techniken: Propeller, Fahne, Holzfäller, ein großes Tuch und ein kräftiges Abschlagen. Wachsen kannst du mit Achten und dem Timing zur Musik.",
+      text: "You move a lot of air and last long. Classic, powerful techniques suit you: Helicopter, Flag, Lumberjack, a big towel and a strong Abschlagen. You grow with figure eights and timing to the music.",
+      textDe: "Du bewegst viel Luft und hältst lange durch. Dir liegen klassische, kräftige Techniken: Helikopter, Fahne, Holzfäller, ein großes Tuch und ein kräftiges Abschlagen. Wachsen kannst du mit Achten und dem Timing zur Musik.",
       animals: [["bear", "Bear", "Bär", "m"], ["bison", "Bison", "Bison", "m"], ["gorilla", "Gorilla", "Gorilla", "m"]],
-      fam: ["whip", "rotation", "sweep"], towel: "big" },
+      fam: ["sail", "spin"], towel: "big" },
     { id: "rhythm", en: "Rhythmic, less strong", de: "Rhythmisch, weniger kräftig",
       text: "Shapes and timing come easily; long rounds tire your arms. Flowing techniques suit you: eights, waves, snakes and twirls with a light towel. You grow with stamina: short, strong rounds.",
       textDe: "Formen und Timing fallen dir leicht; lange Runden machen die Arme müde. Dir liegen fließende Techniken: Achten, Wellen, Schlangen und Twirls mit einem leichten Tuch. Wachsen kannst du mit Ausdauer: kurze, kräftige Runden.",
       animals: [["cat", "Cat", "Katze", "f"], ["seal", "Seal", "Robbe", "f"], ["octopus", "Octopus", "Krake", "m"]],
-      fam: ["eight", "wave", "flatspin"], towel: "light" },
+      fam: ["spin"], towel: "light" },
     { id: "show", en: "Strong and rhythmic", de: "Stark und rhythmisch",
       text: "You bring both. Show suits you: two towels, throws, pizza spins and combinations, early in the infusion. Keep the last round classic and strong.",
       textDe: "Du bringst beides mit. Dir liegt die Show: zwei Tücher, Würfe, Pizza-Drehungen und Kombinationen, früh im Aufguss. Die letzte Runde bleibt klassisch und kräftig.",
       animals: [["tiger", "Tiger", "Tiger", "m"], ["panther", "Panther", "Panther", "m"], ["dolphin", "Dolphin", "Delfin", "m"]],
-      fam: ["throw", "flatspin", "eight"], towel: "two" },
+      fam: ["flight", "spin"], towel: "two" },
     { id: "host", en: "The calm host", de: "Ruhige Gastgeberin, ruhiger Gastgeber",
       text: "You know scents and you watch your guests. A calm, precise infusion suits you: clean distribution, a story, blends that change from round to round. You grow with one or two techniques that carry more air.",
       textDe: "Du kennst Düfte und achtest auf deine Gäste. Dir liegt ein ruhiger, genauer Aufguss: saubere Verteilung, eine Geschichte, Mischungen, die sich von Runde zu Runde ändern. Wachsen kannst du mit ein, zwei Techniken, die mehr Luft bewegen.",
       animals: [["heron", "Heron", "Reiher", "m"], ["crane", "Crane", "Kranich", "m"], ["flamingo", "Flamingo", "Flamingo", "m"]],
-      fam: ["sweep", "rotation", "wave"], towel: "normal" },
+      fam: ["sail"], towel: "normal" },
     { id: "allround", en: "All-rounder", de: "Allrounder",
       text: "Nothing stands out, nothing holds you back. Your infusions bring variety: a bit of everything.",
       textDe: "Nichts sticht heraus, nichts hält dich zurück. Deine Aufgüsse bringen Abwechslung: von allem etwas.",
       animals: [["fox", "Fox", "Fuchs", "m"], ["wolf", "Wolf", "Wolf", "m"], ["otter", "Otter", "Otter", "m"]],
       fam: [], towel: "normal" },
     { id: "gentle", en: "Gentle start", de: "Sanfter Start",
-      text: "Power, rhythm and heat are all still growing. Start with Propeller, Flag and Abschlagen, short infusions, and add one technique at a time.",
-      textDe: "Kraft, Rhythmus und Hitze wachsen alle noch. Fang mit Propeller, Fahne und Abschlagen an, kurzen Aufgüssen, und nimm eine Technik nach der anderen dazu.",
+      text: "Power, rhythm and heat are all still growing. Start with Helicopter, Flag and Abschlagen, short infusions, and add one technique at a time.",
+      textDe: "Kraft, Rhythmus und Hitze wachsen alle noch. Fang mit Helikopter, Fahne und Abschlagen an, kurzen Aufgüssen, und nimm eine Technik nach der anderen dazu.",
       animals: [["panda", "Panda", "Panda", "m"], ["koala", "Koala", "Koala", "m"], ["turtle", "Turtle", "Schildkröte", "f"]],
-      fam: ["rotation", "sweep"], towel: "normal" },
+      fam: ["sail", "spin"], towel: "normal" },
   ];
   const NATURE = Object.fromEntries(NATURES.map((n) => [n.id, n]));
   const ANIMALS = NATURES.flatMap((n) => n.animals.map(([id, en, de, g]) => ({ id, en, de, g, nature: n.id })));
@@ -145,7 +145,7 @@
     const care = st.care || [];
     return {
       level: age.tech, minutes: h.minutes, fam: nat.fam, towel: nat.towel,
-      avoid: (care.includes("wrist") ? ["P"] : []).concat(care.includes("shoulder") ? ["R·2T", "X1·2T"] : []),
+      avoid: care.filter((c) => c === "wrist" || c === "shoulder"),
       mildPeak: h.n === 1,
       style: nat.id === "show" && age.tech >= 2 ? "show" : nat.id === "host" ? "classic" : null,
     };

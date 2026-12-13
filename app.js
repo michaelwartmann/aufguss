@@ -37,14 +37,14 @@
       heat: "Heat", show: "Show", air: "Air", family: "Family", related: "Related", canDo: "I can do this",
       toVerify: "description to verify", tempo: "Tempo", tempoHint: "1× is the tempo of the tutorial video, which is slow and clean on purpose. Experienced masters go up to 1.5× (rotations up to 2×). Slower and the towel folds.",
       play: "Play", pause: "Pause", all: "All", mine: "Mine", close: "Close",
-      fam: { rotation: "Rotation", eight: "Figure eight", sweep: "Sweep", whip: "Strike", flatspin: "Flat spin", throw: "Throw", wave: "Wave", pass: "Pass" },
+      fam: { sail: "Sail · two holds", spin: "Spin · one hold", flight: "Flight · throws" },
       install: "Install on your phone", installTxt: "Android: menu ⋮ → Add to Home screen. iPhone: Share → Add to Home Screen. Works offline after the first visit.",
       aboutTitle: "The grammar of an Aufguss",
       about: [
         "Before: air the cabin, prepare ice balls (one per round, a few drops of essential oil each), pure water in the bucket, towel, music.",
         "Welcome (max. 90 s): theme, scents, rules, allergies. Anyone may leave at any time.",
         "Opening ritual (optional): incense, hydrolate, singing bowl, or the first scene of a story.",
-        "2–4 rounds. Each round: pour → spread from the ceiling (Propeller) → distribute → optional short Abschlagen.",
+        "2–4 rounds. Each round: pour → spread from the ceiling (Helicopter) → distribute → optional short Abschlagen.",
         "Heat builds round by round. Complicated and show techniques come early, while it is not so hot yet. The last round is classic and strong.",
         "Optional airing between rounds, if the sauna allows: door open, or a full draft to start over.",
         "Final round: the real Abschlagen for every guest.",
@@ -85,14 +85,14 @@
       heat: "Hitze", show: "Show", air: "Luft", family: "Familie", related: "Verwandt mit", canDo: "Kann ich",
       toVerify: "Beschreibung noch prüfen", tempo: "Tempo", tempoHint: "1× ist das Tempo des Tutorial-Videos, bewusst langsam und sauber. Erfahrene gehen bis 1,5× (Rotationen bis 2×). Langsamer, und das Tuch fällt zusammen.",
       play: "Abspielen", pause: "Pause", all: "Alle", mine: "Meine", close: "Schließen",
-      fam: { rotation: "Drehung", eight: "Acht", sweep: "Schwung", whip: "Schlag", flatspin: "Flache Drehung", throw: "Wurf", wave: "Welle", pass: "Durchgang" },
+      fam: { sail: "Segel · zwei Griffe", spin: "Drehung · ein Griff", flight: "Flug · Würfe" },
       install: "Aufs Handy holen", installTxt: "Android: Menü ⋮ → Zum Startbildschirm hinzufügen. iPhone: Teilen → Zum Home-Bildschirm. Funktioniert nach dem ersten Besuch offline.",
       aboutTitle: "Die Grammatik eines Aufgusses",
       about: [
         "Vorher: Kabine lüften, Eiskugeln vorbereiten (eine pro Runde, je ein paar Tropfen ätherisches Öl), reines Wasser im Kübel, Tuch, Musik.",
         "Begrüßung (max. 90 s): Thema, Düfte, Regeln, Allergien. Jeder darf jederzeit gehen.",
         "Eröffnungsritual (optional): Räucherwerk, Hydrolat, Klangschale oder die erste Szene einer Geschichte.",
-        "2–4 Runden. Jede Runde: aufgießen → von der Decke verteilen (Propeller) → verteilen → optional kurzes Abschlagen.",
+        "2–4 Runden. Jede Runde: aufgießen → von der Decke verteilen (Helikopter) → verteilen → optional kurzes Abschlagen.",
         "Die Hitze steigt von Runde zu Runde. Komplizierte und Show-Techniken kommen früh, solange es noch nicht so heiß ist. Die letzte Runde ist klassisch und kräftig.",
         "Optional lüften zwischen den Runden, wenn die Sauna es erlaubt: Tür auf oder ganz durchlüften und neu beginnen.",
         "Letzte Runde: das richtige Abschlagen für jeden Gast.",
@@ -160,7 +160,7 @@
     const used = new Set();
     const prof = me && PR ? PR.options(me) : null;
     const fit = (x) => (prof && prof.fam.includes(x.family) ? 1.5 : 0);
-    const avoided = (x) => prof && prof.avoid.some((a) => x.code.startsWith(a) || x.code.includes(a));
+    const avoided = (x) => prof && prof.avoid.some((a) => (a === "wrist" ? ["over-under", "fingers", "reverse", "pre-wind"].includes(x.rule) : a === "shoulder" ? x.towels === 2 || /wrap/.test(x.formal || "") : false));
     const pick = (phase, opts) => {
       let c = TECHNIQUES.filter((x) => canDo.has(x.id) && x.phase.includes(phase) && x.level <= opts.maxLevel && x.show <= opts.maxShow && !opts.exclude?.includes(x.id) && !avoided(x));
       if (!c.length) c = TECHNIQUES.filter((x) => beginnerSet.includes(x.id) && x.phase.includes(phase));
@@ -208,7 +208,7 @@
       else if (extra && airAt < 0 && r === rounds - 2) phases[phases.length - 1].steps.push({ kind: "note", text: extra + "." });
     }
     push({ type: "abFinal", dur: finaleAb, title: "Abschlagen", text: t("abFinal"),
-      steps: [{ kind: "tech", label: "", ...pick("abschlag", { maxLevel: 3, maxShow: 3, score: (x) => x.heat * 2 + (x.id === "abschlagen" ? 5 : 0) }) }] });
+      steps: [{ kind: "tech", label: "", ...pick("abschlag", { maxLevel: 3, maxShow: 3, score: (x) => x.heat * 2 + (x.id === "delphin" ? 5 : 0) }) }] });
     push({ type: "closing", dur: closing, title: t("phClose"), text: T[lang].closeTxt[S.closing] });
 
     const max = RULES.maxMinutes(S.temp);
@@ -448,13 +448,15 @@
       <header><h2><span class="code">${esc(x.code)}</span> ${esc(nm(x.name))}</h2><button class="x" data-close aria-label="${t("close")}">✕</button></header>
       <p class="meta">${t("lv" + x.level)} · ${t("fam")[x.family]} · ${x.hands === 2 ? "2 ✋" : "1 ✋"}${x.towels === 2 ? " · 2 towels" : ""}${x.status === "named" ? " · " + t("toVerify") : ""}</p>
       ${x.clip ? `<button class="clipbtn" id="clipBtn">▶ ${lang === "de" ? "Clip ansehen" : "Watch clip"} · ${esc(x.clip.credit || "YouTube")}</button><div class="cliphost" id="clipHost"></div>` : ""}
-      <canvas id="demoCanvas" role="img" aria-label="${esc(nm(x.name))}"></canvas>
+      <p class="meta"><code>${esc(x.formal || "")}</code></p>
+      ${x.demo ? `<canvas id="demoCanvas" role="img" aria-label="${esc(nm(x.name))}"></canvas>
       <label class="figpick">${lang === "de" ? "Figur" : "Figure"} <select id="figSel">${(PR ? PR.ANIMALS.map((a) => a.id) : ["bear", "cat", "panda", "fox", "otter", "tiger", "koala"]).filter((f) => f === "cat" || (window.PoseEngine && window.PoseEngine.KITS[f])).concat(["stick"]).map((f) => `<option value="${f}" ${f === figure ? "selected" : ""}>${FIG[f] ? FIG[f][lang] : PR && PR.ANIMAL[f] ? PR.ANIMAL[f][lang] : f}</option>`).join("")}</select></label>
       <div class="controls"><button id="playBtn">${reduce ? t("play") : t("pause")}</button>
-        <label>${t("tempo")} <input id="tempo" type="range" min="0.5" max="${["rotation", "flatspin", "throw"].includes(x.family) ? 2 : 1.5}" step="0.05" value="1"> <output id="tempoO">1×</output></label></div>
+        <label>${t("tempo")} <input id="tempo" type="range" min="0.5" max="${["spin", "flight"].includes(x.family) ? 2 : 1.5}" step="0.05" value="1"> <output id="tempoO">1×</output></label></div>
       <p class="hint">${t("tempoHint")}</p>
       <p class="controls"><a class="labbtn" href="lab.html?t=${esc(id)}">${lang === "de" ? "Im Wedel-Labor ausprobieren (3D)" : "Try it in the towel lab (3D)"}</a>
-        ${ov ? `<button id="ovReset">${lang === "de" ? "Deine Labor-Version · zurücksetzen" : "Your lab version · reset"}</button>` : ""}</p>
+        ${ov ? `<button id="ovReset">${lang === "de" ? "Deine Labor-Version · zurücksetzen" : "Your lab version · reset"}</button>` : ""}</p>` : `<p class="hint">${lang === "de" ? "Noch keine Animation. Die Videos der Lehrer unten zeigen die Bewegung." : "No animation yet. The teachers' videos below show the motion."}</p>`}
+      ${x.from && byId[x.from.id] ? `<p class="meta">${lang === "de" ? "Kommt von" : "Comes from"}: <button class="chip" data-open="${x.from.id}">${esc(nm(byId[x.from.id].name))}</button></p>` : ""}
       <p>${esc(nm(x.desc))}</p><p><em>${esc(nm(x.use))}</em></p>
       ${x.related && x.related.length ? `<p class="meta">${t("related")}: ${esc(x.related.join(", "))}</p>` : ""}
       ${x.aka && x.aka.length ? `<p class="meta">aka ${esc(x.aka.join(", "))}</p>` : ""}
@@ -463,6 +465,7 @@
     </div>`;
     dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
     const cs = getComputedStyle(document.documentElement);
+    if (x.demo) {
     demo = new window.TechniqueDemo($("#demoCanvas"), x, { figure, colors: {
       body: cs.getPropertyValue("--ink").trim() || "#3b2a20", towel: "#f6f1e8", edge: cs.getPropertyValue("--wood").trim() || "#b98a5c", line: cs.getPropertyValue("--line").trim() || "#d9c7b3" } });
     if (!reduce) demo.play();
@@ -470,6 +473,7 @@
     $("#playBtn").onclick = () => { if (demo.running) { demo.pause(); $("#playBtn").textContent = t("play"); } else { demo.play(); $("#playBtn").textContent = t("pause"); } };
     $("#tempo").oninput = (e) => { demo.setTempo(parseFloat(e.target.value)); $("#tempoO").textContent = (+e.target.value).toFixed(2).replace(/0$/, "") + "×"; };
     $("#figSel").onchange = (e) => { figure = e.target.value; store.set("figure", figure); closeTech(); openTech(id); };
+    }
     if (x.clip) $("#clipBtn").onclick = () => {
       if (clipLoop) { clipLoop.stop(); clipLoop = null; return; }
       window.AufgussClip.loop($("#clipHost"), x.clip).then((h) => (clipLoop = h)).catch(() => { $("#clipHost").textContent = lang === "de" ? "Offline: Clip nicht verfügbar." : "Offline: clip not available."; });

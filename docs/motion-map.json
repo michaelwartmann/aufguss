@@ -1,0 +1,4612 @@
+{
+ "meta": {
+  "version": 2,
+  "date": "2026-12-13"
+ },
+ "states": [
+  {
+   "id": "stove",
+   "name": "Folded on the stove",
+   "desc": "Towel folded twice, lying by the stove.",
+   "holds": 0
+  },
+  {
+   "id": "g1",
+   "name": "One hand, gathered",
+   "desc": "Folded or gathered edge in one fist, a finger in the fold. The towel hangs like a rope.",
+   "holds": 1
+  },
+  {
+   "id": "c2",
+   "name": "Two corners",
+   "desc": "Both hands on one edge, at or near the corners. The classic grip.",
+   "holds": 2
+  },
+  {
+   "id": "q1",
+   "name": "One hand, quarter hold",
+   "desc": "Open towel, one hand about a quarter along the long edge. The main one-hand grip.",
+   "holds": 1
+  },
+  {
+   "id": "c1",
+   "name": "One hand, at the end",
+   "desc": "One hand at a corner or the end of a folded towel.",
+   "holds": 1
+  },
+  {
+   "id": "t1",
+   "name": "One hand, near the middle",
+   "desc": "One hand 30 to 40% along the edge, or under the centre. The towel spins in one spot.",
+   "holds": 1
+  },
+  {
+   "id": "air",
+   "name": "Flight",
+   "desc": "No hand on the towel.",
+   "holds": 0
+  },
+  {
+   "id": "two",
+   "name": "Two towels",
+   "desc": "One towel in each hand, or two rolled into one.",
+   "holds": 2
+  }
+ ],
+ "transitions": [
+  {
+   "from": "stove",
+   "to": "g1",
+   "how": "Slide a finger into the fold and lift.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 1",
+     "url": "https://www.youtube.com/watch?v=L1gMSjO0PmQ"
+    }
+   ]
+  },
+  {
+   "from": "stove",
+   "to": "air",
+   "how": "Grip 15 to 20 cm in from the edge, open the towel on purpose, wrist throw behind the back.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 71",
+     "url": "https://www.youtube.com/watch?v=6jZYhD3Ow9k"
+    }
+   ]
+  },
+  {
+   "from": "g1",
+   "to": "q1",
+   "how": "Let the thumb side go. The towel opens and you are in the Pizza.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 1",
+     "url": "https://www.youtube.com/watch?v=L1gMSjO0PmQ"
+    }
+   ]
+  },
+  {
+   "from": "g1",
+   "to": "c2",
+   "how": "Open it in front and catch with both hands.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 1",
+     "url": "https://www.youtube.com/watch?v=L1gMSjO0PmQ"
+    },
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 5: The Helicopter: variations",
+     "url": "https://www.youtube.com/watch?v=VvHrrlI4CEo"
+    }
+   ]
+  },
+  {
+   "from": "c2",
+   "to": "g1",
+   "how": "Gather the open towel into one hand at the middle of the edge.",
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 5: The Helicopter: variations",
+     "url": "https://www.youtube.com/watch?v=VvHrrlI4CEo"
+    }
+   ]
+  },
+  {
+   "from": "c2",
+   "to": "c1",
+   "how": "Let one corner go while the towel sweeps past the hand that stays. About one beat, no stop.",
+   "sources": [
+    {
+     "who": "Nordic Health & Living",
+     "label": "Nordic Health & Living: focus on transitions",
+     "url": "https://www.youtube.com/watch?v=x3AiL1NX4gE"
+    },
+    {
+     "who": "Nordic Health & Living",
+     "label": "Nordic Health & Living: X to one-hand transitions",
+     "url": "https://www.youtube.com/watch?v=uC2O0l2fzgY"
+    }
+   ]
+  },
+  {
+   "from": "c2",
+   "to": "q1",
+   "how": "Throw one corner while the towel stays straight and catch at the quarter point.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 17",
+     "url": "https://www.youtube.com/watch?v=YBf2gsu2Ayc"
+    }
+   ]
+  },
+  {
+   "from": "c2",
+   "to": "q1",
+   "how": "Shift the grip inward over one wave.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 23",
+     "url": "https://www.youtube.com/watch?v=6X056ifCDrY"
+    }
+   ]
+  },
+  {
+   "from": "q1",
+   "to": "c2",
+   "how": "Wait until the long edge comes round, take it, and slide to the corners during the next stroke.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 7",
+     "url": "https://www.youtube.com/watch?v=u8_AlnP02bw"
+    },
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 18: 1 hand 2 hands",
+     "url": "https://www.youtube.com/watch?v=Go2RFJUoV_w"
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "to": "c2",
+   "how": "The free hand takes the far corner in front of the chest (1 to 2 beats) or overhead (1 beat).",
+   "sources": [
+    {
+     "who": "Nordic Health & Living",
+     "label": "Nordic Health & Living: focus on transitions",
+     "url": "https://www.youtube.com/watch?v=x3AiL1NX4gE"
+    },
+    {
+     "who": "Nordic Health & Living",
+     "label": "Nordic Health & Living: X to one-hand transitions",
+     "url": "https://www.youtube.com/watch?v=uC2O0l2fzgY"
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "to": "air",
+   "how": "Out of an upright circle beside the body, straight up.",
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 29: Handtuch geworfen (towel thrown)",
+     "url": "https://www.youtube.com/watch?v=AFK72PbLQPU"
+    }
+   ]
+  },
+  {
+   "from": "air",
+   "to": "c1",
+   "how": "Step under it and catch it as it falls.",
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 29: Handtuch geworfen (towel thrown)",
+     "url": "https://www.youtube.com/watch?v=AFK72PbLQPU"
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "to": "c1",
+   "how": "Hand over in front of the belly. Let go a moment before the other hand grabs the same spot.",
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #16",
+     "url": "https://www.youtube.com/watch?v=F818K3-yWz4"
+    },
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 14: The Wheel",
+     "url": "https://www.youtube.com/watch?v=hVyT9fQ6C18"
+    },
+    {
+     "who": "Great Canadian Aufguss Society",
+     "label": "Great Canadian Aufguss Society: Towel turning",
+     "url": "https://www.youtube.com/watch?v=jGcCsha3t4U"
+    }
+   ]
+  },
+  {
+   "from": "c1",
+   "to": "c1",
+   "how": "Hand over behind the head.",
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 52: All around the sun (Czech version)",
+     "url": "https://www.youtube.com/watch?v=2U2ZuxoQZic"
+    }
+   ]
+  },
+  {
+   "from": "q1",
+   "to": "q1",
+   "how": "Hand over behind the back, or catch with the other hand while the body turns.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 12",
+     "url": "https://www.youtube.com/watch?v=tzdcje3MC0c"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 35",
+     "url": "https://www.youtube.com/watch?v=mR6WOFyyh0g"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 47",
+     "url": "https://www.youtube.com/watch?v=AlaCQbnbCbk"
+    }
+   ]
+  },
+  {
+   "from": "q1",
+   "to": "q1",
+   "how": "Finger walk: the fingers change sides while the towel keeps turning.",
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #22",
+     "url": "https://www.youtube.com/watch?v=k6o3zRlHOMY"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 27",
+     "url": "https://www.youtube.com/watch?v=ZkyMIK1DQ38"
+    }
+   ]
+  },
+  {
+   "from": "q1",
+   "to": "t1",
+   "how": "Catch or regrip closer to the middle. The spin becomes centred.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 25",
+     "url": "https://www.youtube.com/watch?v=H96nnpg6HZE"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 32",
+     "url": "https://www.youtube.com/watch?v=Q6t9j-vHizk"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 34",
+     "url": "https://www.youtube.com/watch?v=PgdZdDmWN94"
+    }
+   ]
+  },
+  {
+   "from": "q1",
+   "to": "air",
+   "how": "Release on the way up. Two turns bring the same point back to the hand.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 13",
+     "url": "https://www.youtube.com/watch?v=1m8ydQ_445w"
+    },
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #21",
+     "url": "https://www.youtube.com/watch?v=hUHqmJTJ4Bg"
+    },
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #24",
+     "url": "https://www.youtube.com/watch?v=gTryAwrchco"
+    }
+   ]
+  },
+  {
+   "from": "t1",
+   "to": "air",
+   "how": "Release from the centred spin.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 22",
+     "url": "https://www.youtube.com/watch?v=NKjBRJyMyxM"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 24",
+     "url": "https://www.youtube.com/watch?v=ScDYVPBSdbA"
+    }
+   ]
+  },
+  {
+   "from": "c2",
+   "to": "air",
+   "how": "Two-hand throw, flat. The hands can let go half a second apart.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 35",
+     "url": "https://www.youtube.com/watch?v=mR6WOFyyh0g"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 48",
+     "url": "https://www.youtube.com/watch?v=HknAYG8a4TE"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 52",
+     "url": "https://www.youtube.com/watch?v=ySos0jXGG-w"
+    }
+   ]
+  },
+  {
+   "from": "c2",
+   "to": "air",
+   "how": "The Glitch: both hands let go on the way up and catch the same corners again.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 65",
+     "url": "https://www.youtube.com/watch?v=1p45bM-uark"
+    }
+   ]
+  },
+  {
+   "from": "air",
+   "to": "q1",
+   "how": "Move the hand with the towel for a moment, then close. Or let it run on and take the short edge inside with a wrist twist.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 39",
+     "url": "https://www.youtube.com/watch?v=kmrGzP8_tjo"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 44",
+     "url": "https://www.youtube.com/watch?v=LFw4cEOpGVc"
+    }
+   ]
+  },
+  {
+   "from": "air",
+   "to": "c2",
+   "how": "Throw slower and flat, look for the corners.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 23",
+     "url": "https://www.youtube.com/watch?v=6X056ifCDrY"
+    }
+   ]
+  },
+  {
+   "from": "air",
+   "to": "air",
+   "how": "To a partner: flat, after eye contact, with no visible wind-up.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 54",
+     "url": "https://www.youtube.com/watch?v=sjwMUCLzaCc"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 56",
+     "url": "https://www.youtube.com/watch?v=60GkoORMRsI"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 57",
+     "url": "https://www.youtube.com/watch?v=4tfmbu8JT7M"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 58",
+     "url": "https://www.youtube.com/watch?v=-9pjDMAftzg"
+    },
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #24",
+     "url": "https://www.youtube.com/watch?v=gTryAwrchco"
+    }
+   ]
+  },
+  {
+   "from": "q1",
+   "to": "g1",
+   "how": "Stop the hand so the far corner comes round, pull it in, catch it, swap hands, and circle.",
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 72",
+     "url": "https://www.youtube.com/watch?v=j_beh3NG9uQ"
+    }
+   ]
+  },
+  {
+   "from": "two",
+   "to": "two",
+   "how": "Japan Snake: let the roll go, keep the edges, swing to unroll. One towel now spins in each hand.",
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 8: Japan Snake",
+     "url": "https://www.youtube.com/watch?v=hf6EesA_Sbw"
+    }
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "id": "parachute",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Parachute",
+   "code": "O·CC ⌒S mirror",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "sourced",
+   "note": "Collect the hot air under the ceiling and bring it down to the guests. Arms straight, the towel opens with a pop, passes behind the back without touching. The Japanese interview teaches it as a pitching motion with a pendulum swing.",
+   "names": [
+    {
+     "name": "Parachute",
+     "who": "Bogdan, Loylymasters, PortaSauna"
+    },
+    {
+     "name": "パラシュート",
+     "who": "Japan"
+    },
+    {
+     "name": "Paracadute",
+     "who": "Aufguss.it"
+    },
+    {
+     "name": "Parachute / Shovel",
+     "who": "app"
+    },
+    {
+     "name": "Fallschirm / Schaufel",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 2",
+     "url": "https://www.youtube.com/watch?v=ZY2BvJcWN0U"
+    },
+    {
+     "who": "Aufguss vs Neppa",
+     "label": "Aufguss vs Neppa: grips and parachute (JP)",
+     "url": "https://www.youtube.com/watch?v=122-RbP8ThI"
+    },
+    {
+     "who": "Loylymasters",
+     "label": "Loylymasters: Parachute",
+     "url": "https://www.youtube.com/watch?v=YJMdM9D-fZ8"
+    },
+    {
+     "who": "PortaSauna",
+     "label": "PortaSauna: What is Aufguss?",
+     "url": "https://www.youtube.com/watch?v=OmhDskeVANg"
+    }
+   ],
+   "parent": null,
+   "app": "shovel",
+   "appVideos": [
+    {
+     "label": "Aufguss.it – Bovenklap (via Dutch sauna master association)",
+     "url": "https://www.youtube.com/watch?v=uqz_wpzrpvA"
+    }
+   ],
+   "appId": "shovel"
+  },
+  {
+   "id": "side-open",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Side open and collect",
+   "code": "O·CC ⌒D mirror",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "sourced",
+   "note": "From a collected towel at the side, open, pass behind the back, open on the other side. Two pops. Single or double.",
+   "names": [
+    {
+     "name": "Lesson 3 and 4 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "Wave ?",
+     "who": "Loylymasters, by name only"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 3",
+     "url": "https://www.youtube.com/watch?v=6Nb6QPIW5V4"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 4",
+     "url": "https://www.youtube.com/watch?v=nndLmsA3hSQ"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "side-open"
+  },
+  {
+   "id": "half-stroke",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Fast half-stroke",
+   "code": "O·CC ⌒S mirror, stop",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 2,
+   "conf": "sourced",
+   "note": "The stroke stops at mid height and opens there. Faster air, fits the beats of the music.",
+   "names": [
+    {
+     "name": "Lesson 5 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "Shortened Parachute ?",
+     "who": "Loylymasters, by name only"
+    },
+    {
+     "name": "Beats ?",
+     "who": "Loylymasters, by name only"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 5",
+     "url": "https://www.youtube.com/watch?v=xCWftOGsx88"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "ACCENT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "half-stroke"
+  },
+  {
+   "id": "delphin",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Dolphin",
+   "code": "O·CC ○S mirror",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "sourced",
+   "note": "Continuous loop: up over the head, forward and down with a snap toward the guests, scoop back up. A heat strike, effectiveness 4 of 5.",
+   "names": [
+    {
+     "name": "Delphin",
+     "who": "Visar B"
+    },
+    {
+     "name": "Dolphin",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Classic 4: Delphin",
+     "url": "https://www.youtube.com/watch?v=6SD0Dz3Vm2c"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "LOOP"
+   },
+   "app": "delphin",
+   "appVideos": [
+    {
+     "label": "Classic-Aufgüsse Lernvideo Nr. 4 – Delphin",
+     "url": "https://www.youtube.com/watch?v=6SD0Dz3Vm2c"
+    }
+   ],
+   "appId": "delphin"
+  },
+  {
+   "id": "bagger",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Excavator",
+   "code": "H·CC ○S mirror",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 3,
+   "conf": "sourced",
+   "note": "The dolphin loop with a smaller, folded towel in front of face and chest.",
+   "names": [
+    {
+     "name": "Bagger",
+     "who": "Visar B"
+    },
+    {
+     "name": "Shovel, Pala ?",
+     "who": "Aufguss.it"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 7: Bagger (excavator)",
+     "url": "https://www.youtube.com/watch?v=hMbukTAlwkI"
+    }
+   ],
+   "parent": {
+    "id": "delphin",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "bagger"
+  },
+  {
+   "id": "lumberjack",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Lumberjack",
+   "code": "O·CC ⌒S mirror, stop",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "sourced",
+   "note": "Swing back over the head and chop. AUFGUSS Now 17 names the fist grip as right for these strong winds.",
+   "names": [
+    {
+     "name": "Lumberjack",
+     "who": "app, Aufguss.it"
+    },
+    {
+     "name": "Holzfäller",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    },
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #17",
+     "url": "https://www.youtube.com/watch?v=f7coDy7PCqQ"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "ACCENT"
+   },
+   "app": "holzfaeller",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 22 – Lumberjack",
+     "url": "https://www.youtube.com/watch?v=6dSv-wg8PXs"
+    }
+   ],
+   "appId": "holzfaeller"
+  },
+  {
+   "id": "neppa",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Neppa strike",
+   "code": "O·CC !S mirror, fist grip",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "sourced",
+   "note": "The Japanese heat-wave stroke. Hooked grip with ring and little finger. A loop forms behind the back; flick it flat; lower the hands at the speed the towel falls.",
+   "names": [
+    {
+     "name": "熱波 (Neppa)",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss vs Neppa",
+     "label": "Aufguss vs Neppa: grips and parachute (JP)",
+     "url": "https://www.youtube.com/watch?v=122-RbP8ThI"
+    }
+   ],
+   "parent": {
+    "id": "lumberjack",
+    "op": "REGRIP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "neppa"
+  },
+  {
+   "id": "comb",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Comb",
+   "code": "O·CC hands apart",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "sourced",
+   "note": "Gather at the chest, snap the hands apart so the sheet bursts open.",
+   "names": [
+    {
+     "name": "Comb",
+     "who": "app, Aufguss.it, Loylymasters"
+    },
+    {
+     "name": "Kamm",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    },
+    {
+     "who": "Loylymasters",
+     "label": "Loylymasters: Comb",
+     "url": "https://www.youtube.com/watch?v=Nc-3e1x6XdE"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "REGRIP"
+   },
+   "app": "comb",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 3 – Comb",
+     "url": "https://www.youtube.com/watch?v=pzGbE27Oh9s"
+    }
+   ],
+   "appId": "comb"
+  },
+  {
+   "id": "unfolding",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Unfolding",
+   "code": "O·CC ○F mirror",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 2,
+   "conf": "sourced",
+   "note": "The spread towel goes round in front instead of reversing.",
+   "names": [
+    {
+     "name": "Unfolding",
+     "who": "app"
+    },
+    {
+     "name": "Entfaltung",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "LOOP"
+   },
+   "app": "unfolding",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 7 – Unfolding",
+     "url": "https://www.youtube.com/watch?v=r2BRLXQRSu4"
+    }
+   ],
+   "appId": "unfolding"
+  },
+  {
+   "id": "fallschirm-vb",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Canopy circle",
+   "code": "O·CC ○H mirror",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Both arms up, the open towel circles above and behind the head like a canopy. Not the same as other schools' Parachute.",
+   "names": [
+    {
+     "name": "Fallschirm",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 18: Fallschirm (parachute)",
+     "url": "https://www.youtube.com/watch?v=X_S23Le76TA"
+    }
+   ],
+   "parent": {
+    "id": "unfolding",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "fallschirm-vb"
+  },
+  {
+   "id": "riesenrad",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Ferris wheel",
+   "code": "D·CC ○ upright, overhead, mirror",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 4,
+   "conf": "sourced",
+   "note": "A diagonally folded towel held at both ends turns over in an upright plane above the head.",
+   "names": [
+    {
+     "name": "Riesenrad",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 20: Riesenrad (Ferris wheel)",
+     "url": "https://www.youtube.com/watch?v=j2nqsGsHd-g"
+    }
+   ],
+   "parent": {
+    "id": "fallschirm-vb",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "riesenrad"
+  },
+  {
+   "id": "open-close",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Open and close (big towel)",
+   "code": "O·CC ○ beside, big",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 3,
+   "conf": "sourced",
+   "note": "",
+   "names": [
+    {
+     "name": "Open & close",
+     "who": "app"
+    },
+    {
+     "name": "Öffnen & Schließen",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": {
+    "id": "unfolding",
+    "op": "SCALE"
+   },
+   "app": "open-close-big",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 51 – Open & Close big towel",
+     "url": "https://www.youtube.com/watch?v=rDgSMBsU1sg"
+    }
+   ],
+   "appId": "open-close-big"
+  },
+  {
+   "id": "flag",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Flag",
+   "code": "O·CC ⌒ side, alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 1,
+   "conf": "sourced",
+   "note": "One hand high, one low, the towel upright like a flag. Japan: a parachute done at the side; the upper hand leading gives a soft wind. One of the three basics there, with Parachute and Angel.",
+   "names": [
+    {
+     "name": "Flag",
+     "who": "Bogdan, Aufguss.it, Loylymasters"
+    },
+    {
+     "name": "フラッグ",
+     "who": "Japan"
+    },
+    {
+     "name": "Fahne",
+     "who": "DE"
+    },
+    {
+     "name": "Bandiera",
+     "who": "IT"
+    },
+    {
+     "name": "Side flag",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Kechichi",
+     "label": "Kechichi: Flag in 5 minutes",
+     "url": "https://www.youtube.com/watch?v=7sdVOeogack"
+    },
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": null,
+   "app": "flag",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 2 – Flag (Zijslag)",
+     "url": "https://www.youtube.com/watch?v=8v8GQ9QxDtM"
+    }
+   ],
+   "appId": "flag"
+  },
+  {
+   "id": "sail",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Sail",
+   "code": "O·CC ⌒H alternate, slow",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 1,
+   "conf": "none",
+   "note": "No source uses this name. Probably a slow flag.",
+   "names": [
+    {
+     "name": "Sail",
+     "who": "app"
+    },
+    {
+     "name": "Segel",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [],
+   "parent": {
+    "id": "flag",
+    "op": "SCALE"
+   },
+   "app": "sail",
+   "appVideos": [],
+   "appId": "sail"
+  },
+  {
+   "id": "slap",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Slap",
+   "code": "O·CC !D alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 2,
+   "conf": "sourced",
+   "note": "",
+   "names": [
+    {
+     "name": "Slap",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": {
+    "id": "flag",
+    "op": "ACCENT"
+   },
+   "app": "slap",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 26 – Slaps",
+     "url": "https://www.youtube.com/watch?v=RTUyyz0JPLE"
+    }
+   ],
+   "appId": "slap"
+  },
+  {
+   "id": "flag-cross",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Flag with crossing hands",
+   "code": "O·CC ⌒F crossed",
+   "hold": "CC",
+   "rule": "crossed",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Big arcs in front and overhead; the hands pass each other each cycle. Knees and torso carry it.",
+   "names": [
+    {
+     "name": "The Flag: variations",
+     "who": "Aufguss.it"
+    },
+    {
+     "name": "Flag variants",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 6: The Flag: variations",
+     "url": "https://www.youtube.com/watch?v=-7g1S3D1WPI"
+    }
+   ],
+   "parent": {
+    "id": "flag",
+    "op": "ALT"
+   },
+   "app": "flag-variants",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 2 – Flag (Double Flag)",
+     "url": "https://www.youtube.com/watch?v=8v8GQ9QxDtM"
+    }
+   ],
+   "appId": "flag-variants"
+  },
+  {
+   "id": "flag-back",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Flag to the back",
+   "code": "O·CC ⌒ wrap, alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 2,
+   "conf": "name",
+   "note": "",
+   "names": [
+    {
+     "name": "Flag rotation to the back",
+     "who": "app"
+    },
+    {
+     "name": "Backwards Flag extended ?",
+     "who": "Loylymasters, by name only"
+    }
+   ],
+   "sources": [],
+   "parent": {
+    "id": "flag",
+    "op": "TURN"
+   },
+   "app": "flag-to-back",
+   "appVideos": [],
+   "appId": "flag-to-back"
+  },
+  {
+   "id": "yin",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Yin",
+   "code": "O·CC ○D alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 2,
+   "conf": "sourced",
+   "note": "One hand high while the other passes low at the hip, crossing diagonally and swapping each cycle.",
+   "names": [
+    {
+     "name": "Yin",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Classic 5: Yin",
+     "url": "https://www.youtube.com/watch?v=fWU44po2WFw"
+    }
+   ],
+   "parent": {
+    "id": "delphin",
+    "op": "ALT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "yin"
+  },
+  {
+   "id": "yang",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Yang",
+   "code": "O·CC ∞D alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 2,
+   "conf": "sourced",
+   "note": "The towel sweeps diagonally down and across the torso in a continuous eight.",
+   "names": [
+    {
+     "name": "Yang",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Classic 6: Yang",
+     "url": "https://www.youtube.com/watch?v=C5WxYxshIMw"
+    }
+   ],
+   "parent": {
+    "id": "yin",
+    "op": "ALT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "yang"
+  },
+  {
+   "id": "x-swing",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "X swing",
+   "code": "O·CC ∞D overhead, alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 2,
+   "conf": "sourced",
+   "note": "Diagonal overhead sweeps that cross in front. In the Nordic videos it is the hub from which one-hand moves start and end.",
+   "names": [
+    {
+     "name": "X",
+     "who": "Nordic Health & Living"
+    },
+    {
+     "name": "X swing",
+     "who": "app"
+    },
+    {
+     "name": "X-Schwung",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Nordic Health & Living",
+     "label": "Nordic Health & Living: X to one-hand transitions",
+     "url": "https://www.youtube.com/watch?v=uC2O0l2fzgY"
+    }
+   ],
+   "parent": {
+    "id": "flag",
+    "op": "ALT"
+   },
+   "app": "x-swing",
+   "appVideos": [],
+   "appId": "x-swing"
+  },
+  {
+   "id": "schmetterling",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Butterfly",
+   "code": "O·CC ∞F alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 4,
+   "conf": "sourced",
+   "note": "A lying eight in front of the body and beside the head.",
+   "names": [
+    {
+     "name": "Schmetterling",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 11: Schmetterling (butterfly)",
+     "url": "https://www.youtube.com/watch?v=tz8AydXR-NE"
+    }
+   ],
+   "parent": {
+    "id": "yang",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "schmetterling"
+  },
+  {
+   "id": "libelle",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Dragonfly",
+   "code": "O·CC ∞H/D alternate, arms cross",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 5,
+   "conf": "sourced",
+   "note": "One towel, two hands, a wide eight across the front and overhead. The app had guessed two towels.",
+   "names": [
+    {
+     "name": "Libelle",
+     "who": "Visar B"
+    },
+    {
+     "name": "Dragonfly",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 12: Libelle (dragonfly)",
+     "url": "https://www.youtube.com/watch?v=AhzU6AE06rI"
+    }
+   ],
+   "parent": {
+    "id": "schmetterling",
+    "op": "SCALE"
+   },
+   "app": "libelle",
+   "appVideos": [
+    {
+     "label": "Event-Aufgüsse Lernvideo Nr. 12 – Libelle",
+     "url": "https://www.youtube.com/watch?v=AhzU6AE06rI"
+    }
+   ],
+   "appId": "libelle"
+  },
+  {
+   "id": "engel-vb",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Angel (behind the back)",
+   "code": "O·CC ⌒ wrap, alternate",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 4,
+   "conf": "sourced",
+   "note": "One arm goes over the head and behind the back while the other sweeps down and out. A heat strike, effectiveness 5.",
+   "names": [
+    {
+     "name": "Engel",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 10: Engel (angel)",
+     "url": "https://www.youtube.com/watch?v=LIjxZXjWE4I"
+    }
+   ],
+   "parent": {
+    "id": "flag",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "engel-vb"
+  },
+  {
+   "id": "angel",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Angel (pivot at the shoulder)",
+   "code": "O·CC ⌒D anchor + lead",
+   "hold": "CC",
+   "rule": "anchor",
+   "level": 3,
+   "conf": "sourced",
+   "note": "One hand rests on the opposite shoulder as a pivot; the other arm sweeps the open sheet forward. Then the other side. Give the first impulse, then follow the towel.",
+   "names": [
+    {
+     "name": "Angel",
+     "who": "Aufguss.it, Loylymasters"
+    },
+    {
+     "name": "Angel wings",
+     "who": "Bogdan, app"
+    },
+    {
+     "name": "エンジェル",
+     "who": "Japan"
+    },
+    {
+     "name": "Engelsflügel",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 11: Angel",
+     "url": "https://www.youtube.com/watch?v=koMBFmkIC8s"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 8",
+     "url": "https://www.youtube.com/watch?v=-2r3yqL0ecM"
+    },
+    {
+     "who": "Loylymasters",
+     "label": "Loylymasters: Angel v1",
+     "url": "https://www.youtube.com/watch?v=7TEES9A-Y0k"
+    }
+   ],
+   "parent": {
+    "id": "flag",
+    "op": "REGRIP"
+   },
+   "app": "angelo",
+   "appVideos": [],
+   "appId": "angelo"
+  },
+  {
+   "id": "achter",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Two-hand eight",
+   "code": "O·CC ∞ upright or lying, anchor + lead",
+   "hold": "CC",
+   "rule": "anchor",
+   "level": 1,
+   "conf": "sourced",
+   "note": "One hand holds, one hand leads. A spiral carries air from the floor up, with the sauna's own convection. His base for every two-hand strike.",
+   "names": [
+    {
+     "name": "Achter, liegende Acht",
+     "who": "Gerald Gärtner"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Gerald Gärtner",
+     "label": "Gerald Gärtner: Achter-Technik",
+     "url": "https://www.youtube.com/watch?v=aH5VBpaSJsk"
+    }
+   ],
+   "parent": {
+    "id": "angel",
+    "op": "ALT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "achter"
+  },
+  {
+   "id": "spirale",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Spiral",
+   "code": "O·CC ○F crossed",
+   "hold": "CC",
+   "rule": "crossed",
+   "level": 4,
+   "conf": "sourced",
+   "note": "The hands circle over and under each other in a tight orbit in front of the face.",
+   "names": [
+    {
+     "name": "Spirale",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 9: Spirale",
+     "url": "https://www.youtube.com/watch?v=dnbetFn41Sc"
+    }
+   ],
+   "parent": {
+    "id": "flag-cross",
+    "op": "LOOP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "spirale"
+  },
+  {
+   "id": "shoulder-wrap",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Three-step shoulder wrap",
+   "code": "O·CC wrap, crossed",
+   "hold": "CC",
+   "rule": "crossed",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Left hand to the right shoulder, head between the arms, arms twist and come back. Learn the one-hand version first.",
+   "names": [
+    {
+     "name": "Lesson 29 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 29",
+     "url": "https://www.youtube.com/watch?v=mAvqJK5q2zE"
+    }
+   ],
+   "parent": {
+    "id": "engel-vb",
+    "op": "ALT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "shoulder-wrap"
+  },
+  {
+   "id": "in-out",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "In and out sequences",
+   "code": "O·CC in, out, up",
+   "hold": "CC",
+   "rule": "crossed",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Counted sequences of inside-out turns ending in a parachute. A clear stop and reverse; steps merge when fast.",
+   "names": [
+    {
+     "name": "Lessons 67 and 70 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 67",
+     "url": "https://www.youtube.com/watch?v=c5Mu5TYNUzo"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 70",
+     "url": "https://www.youtube.com/watch?v=1aUbaRbJuTA"
+    }
+   ],
+   "parent": {
+    "id": "shoulder-wrap",
+    "op": "SEQ"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "in-out"
+  },
+  {
+   "id": "release-steer",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Release one corner and steer",
+   "code": "O·CC → C → CC",
+   "hold": "CC",
+   "rule": "bridge",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Let one corner go and keep the towel flat with the other hand alone by steering against the free corner. Catch the corner when it comes up.",
+   "names": [
+    {
+     "name": "Lesson 30 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 30",
+     "url": "https://www.youtube.com/watch?v=bJynzrnMlaE"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 72",
+     "url": "https://www.youtube.com/watch?v=j_beh3NG9uQ"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 73",
+     "url": "https://www.youtube.com/watch?v=-lAOF23-B2U"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "release-steer"
+  },
+  {
+   "id": "half-glitch",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Half-Glitch",
+   "code": "O·CC → C → CC, mid-stroke",
+   "hold": "CC",
+   "rule": "bridge",
+   "level": 3,
+   "conf": "sourced",
+   "note": "In normal waving, let one corner go on the way up and catch it again as if nothing happened. A hand gesture makes it read as intended.",
+   "names": [
+    {
+     "name": "The Half-Glitch",
+     "who": "Bogdan (his own)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 64",
+     "url": "https://www.youtube.com/watch?v=ONaIwb9vJe0"
+    }
+   ],
+   "parent": {
+    "id": "release-steer",
+    "op": "ACCENT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "half-glitch"
+  },
+  {
+   "id": "resting",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Resting and connecting move",
+   "code": "O·CC, extra pressure down",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 2,
+   "conf": "sourced",
+   "note": "Put extra speed on the towel on the way down; it opens and stays open, and you only follow. Used to connect moves and rest the arms.",
+   "names": [
+    {
+     "name": "Lesson 21 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 21",
+     "url": "https://www.youtube.com/watch?v=VVU-nT7lNKQ"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "resting"
+  },
+  {
+   "id": "twirl-angel",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Twirl angel",
+   "code": "O·CC + body turn",
+   "hold": "CC",
+   "rule": "anchor",
+   "level": 3,
+   "conf": "sourced",
+   "note": "",
+   "names": [
+    {
+     "name": "Twirl angel",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": {
+    "id": "angel",
+    "op": "TURN"
+   },
+   "app": "twirl-angel",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 15 – Twirl Angel",
+     "url": "https://www.youtube.com/watch?v=_FGsVbxjGh8"
+    }
+   ],
+   "appId": "twirl-angel"
+  },
+  {
+   "id": "twirl-pizza",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Twirl pizza",
+   "code": "O·CC ○H + body turn",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Held at two corners throughout; the body turns. Looks like a pizza, is a sail.",
+   "names": [
+    {
+     "name": "Twirl pizza",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": {
+    "id": "fallschirm-vb",
+    "op": "TURN"
+   },
+   "app": "twirl-pizza",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 17 – Twirl Pizza",
+     "url": "https://www.youtube.com/watch?v=n60EEXnAYhc"
+    }
+   ],
+   "appId": "twirl-pizza"
+  },
+  {
+   "id": "raute-bogen",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Diamond and bow",
+   "code": "O·CC angular sweeps",
+   "hold": "CC",
+   "rule": "alternate",
+   "level": 5,
+   "conf": "name",
+   "note": "Seen only in a vague description.",
+   "names": [
+    {
+     "name": "Raute & Bogen",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 22: Raute & Bogen (diamond & bow)",
+     "url": "https://www.youtube.com/watch?v=nQKP7Xjs5O0"
+    }
+   ],
+   "parent": {
+    "id": "x-swing",
+    "op": "SEQ"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "raute-bogen"
+  },
+  {
+   "id": "spoon",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Spoon",
+   "code": "?",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "none",
+   "note": "No source found.",
+   "names": [
+    {
+     "name": "Spoon",
+     "who": "app"
+    },
+    {
+     "name": "Löffel",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [],
+   "parent": {
+    "id": "parachute",
+    "op": "SEQ"
+   },
+   "app": "spoon",
+   "appVideos": [],
+   "appId": "spoon"
+  },
+  {
+   "id": "affenschaukel",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Monkey swing",
+   "code": "?",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 2,
+   "conf": "none",
+   "note": "No source found.",
+   "names": [
+    {
+     "name": "Monkey swing",
+     "who": "app"
+    },
+    {
+     "name": "Affenschaukel",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [],
+   "parent": null,
+   "app": "affenschaukel",
+   "appVideos": [],
+   "appId": "affenschaukel"
+  },
+  {
+   "id": "fan",
+   "family": "SAIL",
+   "state": "c2",
+   "name": "Fan and Welling",
+   "code": "rigid fan, ⌒ or ∞, slow",
+   "hold": "CC",
+   "rule": "mirror",
+   "level": 1,
+   "conf": "sourced",
+   "note": "A continuous slow wave of air with no tear-off edge, always in one direction. Strokes from below bring cooler air. Also shown with a towel.",
+   "names": [
+    {
+     "name": "Fächer",
+     "who": "DE"
+    },
+    {
+     "name": "Welling (W4)",
+     "who": "Gerald Gärtner"
+    },
+    {
+     "name": "Sauna fan",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Gerald Gärtner",
+     "label": "Gerald Gärtner: W4 Welling",
+     "url": "https://www.youtube.com/watch?v=h8GVdh-ZPWU"
+    },
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": null,
+   "app": "fan",
+   "appVideos": [],
+   "appId": "fan"
+  },
+  {
+   "id": "helicopter",
+   "family": "SPIN",
+   "state": "g1",
+   "name": "Helicopter",
+   "code": "G·M ○H cone",
+   "hold": "M",
+   "rule": "cone",
+   "level": 1,
+   "conf": "sourced",
+   "note": "Spreads scent and heat after pouring. The towel must not wrap around the hand: a counter-rotation in the wrist prevents it. The grip is a launch pad into the Pizza or the two-hand basics.",
+   "names": [
+    {
+     "name": "Helicopter",
+     "who": "Bogdan, Aufguss.it, Canada"
+    },
+    {
+     "name": "Windmühle",
+     "who": "Visar B"
+    },
+    {
+     "name": "Propeller / Hubschrauber",
+     "who": "app"
+    },
+    {
+     "name": "Elicottero",
+     "who": "IT"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 1",
+     "url": "https://www.youtube.com/watch?v=L1gMSjO0PmQ"
+    },
+    {
+     "who": "Visar B",
+     "label": "Visar B, Classic 1: Windmühle",
+     "url": "https://www.youtube.com/watch?v=f-mNQ6mTVl8"
+    },
+    {
+     "who": "PortaSauna",
+     "label": "PortaSauna: What is Aufguss?",
+     "url": "https://www.youtube.com/watch?v=OmhDskeVANg"
+    }
+   ],
+   "parent": null,
+   "app": "propeller",
+   "appVideos": [
+    {
+     "label": "Aufguss.it – Helicopter (Helikopter)",
+     "url": "https://www.youtube.com/watch?v=YETT86EXfyA"
+    },
+    {
+     "label": "Aufguss Towel Waving Basics",
+     "url": "https://www.youtube.com/watch?v=L1gMSjO0PmQ"
+    }
+   ],
+   "appId": "propeller"
+  },
+  {
+   "id": "windrad",
+   "family": "SPIN",
+   "state": "g1",
+   "name": "Two-hand overhead circle",
+   "code": "G·M ○H cone, hands together",
+   "hold": "M",
+   "rule": "cone",
+   "level": 1,
+   "conf": "sourced",
+   "note": "The same circle with both hands side by side.",
+   "names": [
+    {
+     "name": "Windrad",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Classic 2: Windrad",
+     "url": "https://www.youtube.com/watch?v=Wz4A9fopnHI"
+    }
+   ],
+   "parent": {
+    "id": "helicopter",
+    "op": "REGRIP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "windrad"
+  },
+  {
+   "id": "lasso",
+   "family": "SPIN",
+   "state": "g1",
+   "name": "Lasso",
+   "code": "R·C ○H cone",
+   "hold": "C",
+   "rule": "cone",
+   "level": 2,
+   "conf": "sourced",
+   "note": "The towel rolled into a rope. Longer reach forward.",
+   "names": [
+    {
+     "name": "Lasso",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Classic 3: Lasso",
+     "url": "https://www.youtube.com/watch?v=OQRDv77WmME"
+    }
+   ],
+   "parent": {
+    "id": "helicopter",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "lasso"
+  },
+  {
+   "id": "heli-var",
+   "family": "SPIN",
+   "state": "g1",
+   "name": "Helicopter variations",
+   "code": "G·M ○H ↔ ○F",
+   "hold": "M",
+   "rule": "cone",
+   "level": 3,
+   "conf": "sourced",
+   "note": "The hand alternates between a circle overhead and a circle in front of the body.",
+   "names": [
+    {
+     "name": "The Helicopter: variations, W helicopter",
+     "who": "Aufguss.it"
+    },
+    {
+     "name": "Helicopter variants",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 5: The Helicopter: variations",
+     "url": "https://www.youtube.com/watch?v=VvHrrlI4CEo"
+    }
+   ],
+   "parent": {
+    "id": "helicopter",
+    "op": "PLANE"
+   },
+   "app": "helicopter-variants",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 5 – The Helicopter: variations",
+     "url": "https://www.youtube.com/watch?v=VvHrrlI4CEo"
+    }
+   ],
+   "appId": "helicopter-variants"
+  },
+  {
+   "id": "circle-vert",
+   "family": "SPIN",
+   "state": "g1",
+   "name": "Upright circle",
+   "code": "G·M ○S cone",
+   "hold": "M",
+   "rule": "cone",
+   "level": 1,
+   "conf": "sourced",
+   "note": "The helicopter turned upright, low to high. Bogdan uses it in a doorway to pull in cool air. It is also the wind-up for Visar B's throw.",
+   "names": [
+    {
+     "name": "Lesson 1.1 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "Circles",
+     "who": "app"
+    },
+    {
+     "name": "Kreise",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 1.1",
+     "url": "https://www.youtube.com/watch?v=7CmumaLiBh4"
+    },
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 29: Handtuch geworfen (towel thrown)",
+     "url": "https://www.youtube.com/watch?v=AFK72PbLQPU"
+    }
+   ],
+   "parent": {
+    "id": "helicopter",
+    "op": "PLANE"
+   },
+   "app": "circles",
+   "appVideos": [],
+   "appId": "circles"
+  },
+  {
+   "id": "dirty",
+   "family": "SPIN",
+   "state": "g1",
+   "name": "Dirty copter",
+   "code": "?",
+   "hold": "M",
+   "rule": "cone",
+   "level": 3,
+   "conf": "none",
+   "note": "No source found.",
+   "names": [
+    {
+     "name": "Dirty copter",
+     "who": "app"
+    }
+   ],
+   "sources": [],
+   "parent": {
+    "id": "helicopter",
+    "op": "SCALE"
+   },
+   "app": "dirty-copter",
+   "appVideos": [
+    {
+     "label": "The Dirty copter (+ tier list)",
+     "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g"
+    }
+   ],
+   "appId": "dirty-copter"
+  },
+  {
+   "id": "wheel",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Wheel",
+   "code": "O·C ○F handover",
+   "hold": "C",
+   "rule": "handover",
+   "level": 3,
+   "conf": "sourced",
+   "note": "An upright circle in front of the chest; the hands swap at the same spot every turn. Let go a moment before the other hand grabs. Build speed until the towel stands in its plane.",
+   "names": [
+    {
+     "name": "Wheel",
+     "who": "Aufguss.it"
+    },
+    {
+     "name": "ホイール",
+     "who": "Japan"
+    },
+    {
+     "name": "Towel turning",
+     "who": "Canada"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #16",
+     "url": "https://www.youtube.com/watch?v=F818K3-yWz4"
+    },
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 14: The Wheel",
+     "url": "https://www.youtube.com/watch?v=hVyT9fQ6C18"
+    },
+    {
+     "who": "Great Canadian Aufguss Society",
+     "label": "Great Canadian Aufguss Society: Towel turning",
+     "url": "https://www.youtube.com/watch?v=jGcCsha3t4U"
+    }
+   ],
+   "parent": {
+    "id": "circle-vert",
+    "op": "REGRIP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "wheel"
+  },
+  {
+   "id": "eight",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "One-hand eight",
+   "code": "H·C ∞F reverse",
+   "hold": "C",
+   "rule": "reverse",
+   "level": 3,
+   "conf": "sourced",
+   "note": "A figure eight in front of the body. The wrist turns the towel through each crossing. Visar B rates it 5 of 5 in difficulty; the app had it at level 1.",
+   "names": [
+    {
+     "name": "Acht",
+     "who": "Visar B"
+    },
+    {
+     "name": "Figure eight",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 15: Acht (eight)",
+     "url": "https://www.youtube.com/watch?v=8LsmeGkWcTM"
+    },
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    }
+   ],
+   "parent": {
+    "id": "circle-vert",
+    "op": "ALT"
+   },
+   "app": "eight",
+   "appVideos": [
+    {
+     "label": "Achter-Technik einfach erklärt",
+     "url": "https://www.youtube.com/watch?v=aH5VBpaSJsk"
+    }
+   ],
+   "appId": "eight"
+  },
+  {
+   "id": "brezel",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Pretzel",
+   "code": "H·C ∞ beside the head, reverse",
+   "hold": "C",
+   "rule": "reverse",
+   "level": 4,
+   "conf": "sourced",
+   "note": "A tight twisting eight beside the head; the wrist turns the towel over itself.",
+   "names": [
+    {
+     "name": "Brezel",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 14: Brezel (pretzel)",
+     "url": "https://www.youtube.com/watch?v=C5PRnJlNZjU"
+    }
+   ],
+   "parent": {
+    "id": "eight",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "brezel"
+  },
+  {
+   "id": "schleife",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Bow",
+   "code": "H·C ∞H/D reverse",
+   "hold": "C",
+   "rule": "reverse",
+   "level": 4,
+   "conf": "name",
+   "note": "A lying eight at waist to shoulder height. Description only.",
+   "names": [
+    {
+     "name": "Schleife",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 19: Schleife (bow/loop)",
+     "url": "https://www.youtube.com/watch?v=2Pu1cQiV1LA"
+    }
+   ],
+   "parent": {
+    "id": "eight",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "schleife"
+  },
+  {
+   "id": "raute",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Diamond",
+   "code": "H·C ○ tilted",
+   "hold": "C",
+   "rule": "cone",
+   "level": 4,
+   "conf": "name",
+   "note": "Loops overhead and to the side in a tilted plane. The diamond shape itself is not resolved.",
+   "names": [
+    {
+     "name": "Raute",
+     "who": "Visar B"
+    },
+    {
+     "name": "Diamond",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 13: Raute (diamond)",
+     "url": "https://www.youtube.com/watch?v=QwxICN5xE5A"
+    }
+   ],
+   "parent": {
+    "id": "circle-vert",
+    "op": "PLANE"
+   },
+   "app": "raute",
+   "appVideos": [],
+   "appId": "raute"
+  },
+  {
+   "id": "schildkroete",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Turtle",
+   "code": "H·C ○ wrap",
+   "hold": "C",
+   "rule": "body",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Big loops around the body: behind the back, over the shoulder, out to the front. The torso leans to let it pass.",
+   "names": [
+    {
+     "name": "Schildkröte",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 25: Schildkröte (turtle)",
+     "url": "https://www.youtube.com/watch?v=40oNF97X4lc"
+    }
+   ],
+   "parent": {
+    "id": "circle-vert",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "schildkroete"
+  },
+  {
+   "id": "around-sun",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "All around the sun",
+   "code": "O·C ○ wrap, handover behind the head",
+   "hold": "C",
+   "rule": "handover",
+   "level": 5,
+   "conf": "sourced",
+   "note": "A circle around the head with the hand change exactly behind it. A Danish version changes hands elsewhere. Not a throw, as the app had it.",
+   "names": [
+    {
+     "name": "All around the sun",
+     "who": "Aufguss.it (Czech version, Kačka Šmídová)"
+    },
+    {
+     "name": "Kolem slunce",
+     "who": "CZ"
+    },
+    {
+     "name": "Around the moon / sun",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 52: All around the sun (Czech version)",
+     "url": "https://www.youtube.com/watch?v=2U2ZuxoQZic"
+    }
+   ],
+   "parent": {
+    "id": "schildkroete",
+    "op": "REGRIP"
+   },
+   "app": "around-the-moon",
+   "appVideos": [
+    {
+     "label": "Show Aufguss: advanced towel waving techniques",
+     "url": "https://www.youtube.com/watch?v=HN63qiPv45o"
+    }
+   ],
+   "appId": "around-the-moon"
+  },
+  {
+   "id": "pizza",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Pizza",
+   "code": "O·Q ○○H over-under",
+   "hold": "Q",
+   "rule": "over-under",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Bogdan's first one-hand lesson; AUFGUSS Now calls it the basics of the basics. Throw the short edge to the inside and lift; the towel forms the pizza by itself. Hand up, the towel turns above; the hand enters from its back, the towel turns below; pull up. Holding the very end makes it ugly.",
+   "names": [
+    {
+     "name": "Pizza",
+     "who": "Bogdan, Aufguss.it, Canada"
+    },
+    {
+     "name": "ピザ",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 7",
+     "url": "https://www.youtube.com/watch?v=u8_AlnP02bw"
+    },
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #7",
+     "url": "https://www.youtube.com/watch?v=5D6s4F5S5gM"
+    },
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 12: Pizza",
+     "url": "https://www.youtube.com/watch?v=bturAlyvaq8"
+    },
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 18: 1 hand 2 hands",
+     "url": "https://www.youtube.com/watch?v=Go2RFJUoV_w"
+    },
+    {
+     "who": "Great Canadian Aufguss Society",
+     "label": "Great Canadian Aufguss Society: Pizza",
+     "url": "https://www.youtube.com/watch?v=vsEpoz5hSRA"
+    }
+   ],
+   "parent": null,
+   "app": null,
+   "appVideos": [],
+   "appId": "pizza"
+  },
+  {
+   "id": "pizza-rev",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Reverse pizza",
+   "code": "O·Q ○○H over-under, other sense",
+   "hold": "Q",
+   "rule": "over-under",
+   "level": 3,
+   "conf": "name",
+   "note": "Named as the base of the first throw in AUFGUSS Now 21. Its own lesson (#10) is not read yet.",
+   "names": [
+    {
+     "name": "逆ピザ (reverse pizza)",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #21",
+     "url": "https://www.youtube.com/watch?v=hUHqmJTJ4Bg"
+    }
+   ],
+   "parent": {
+    "id": "pizza",
+    "op": "ALT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "pizza-rev"
+  },
+  {
+   "id": "double-spin",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Double spin",
+   "code": "O·Q ○○ any zone, over-under",
+   "hold": "Q",
+   "rule": "over-under",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Spin once, twice; the hand ends twisted, which is correct. Always work the short edge; the long edge follows. First spin beside you, second over or behind the head.",
+   "names": [
+    {
+     "name": "Lesson 10 and 15 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "double eight ?",
+     "who": "Bogdan's word, probably this"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 10",
+     "url": "https://www.youtube.com/watch?v=R0DhSE33zbk"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 15",
+     "url": "https://www.youtube.com/watch?v=YJf_xiTEy9c"
+    }
+   ],
+   "parent": {
+    "id": "pizza",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "double-spin"
+  },
+  {
+   "id": "in-back",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "In, back, in, back",
+   "code": "O·Q ∞ reverse",
+   "hold": "Q",
+   "rule": "reverse",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Throw the short edge in, turn, throw it in again. Push the edge one way while the hand goes the other. The towel keeps rotating by itself when the hand stops.",
+   "names": [
+    {
+     "name": "Lesson 11 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 11",
+     "url": "https://www.youtube.com/watch?v=apgEfC4CJ0g"
+    }
+   ],
+   "parent": {
+    "id": "pizza",
+    "op": "ALT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "in-back"
+  },
+  {
+   "id": "fold-in",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Folding the towel into itself",
+   "code": "O·Q reverse, tangle and untangle",
+   "hold": "Q",
+   "rule": "reverse",
+   "level": 4,
+   "conf": "sourced",
+   "note": "An extra spin tangles the towel on the hand. Untangle by turning back, or by letting go and catching again.",
+   "names": [
+    {
+     "name": "Lesson 19 and 26 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 19",
+     "url": "https://www.youtube.com/watch?v=tgLsYGSsH7U"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 26",
+     "url": "https://www.youtube.com/watch?v=WDJqNi7zYRc"
+    }
+   ],
+   "parent": {
+    "id": "in-back",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "fold-in"
+  },
+  {
+   "id": "super8",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Super 8",
+   "code": "O·Q ∞S over-under, carried across",
+   "hold": "Q",
+   "rule": "over-under",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Two turns on one side, and on the second turn carry the towel across the body; mirror. Learn it with the towel rolled, then open. The carry across is the hard part.",
+   "names": [
+    {
+     "name": "Super 8",
+     "who": "Aufguss.it"
+    },
+    {
+     "name": "スーパー8",
+     "who": "Japan"
+    },
+    {
+     "name": "Super eight",
+     "who": "app"
+    },
+    {
+     "name": "Hungarian 8 ?",
+     "who": "Canada"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #11",
+     "url": "https://www.youtube.com/watch?v=aEvYlvmNIjA"
+    },
+    {
+     "who": "Kechichi",
+     "label": "Kechichi: Super 8 in 5 minutes",
+     "url": "https://www.youtube.com/watch?v=MdU5UZeHAGc"
+    },
+    {
+     "who": "App",
+     "label": "Keyframed in the app from a tutorial",
+     "url": null
+    },
+    {
+     "who": "Great Canadian Aufguss Society",
+     "label": "Great Canadian Aufguss Society: Hungarian 8",
+     "url": "https://www.youtube.com/watch?v=s5ISGmDGMFE"
+    }
+   ],
+   "parent": {
+    "id": "double-spin",
+    "op": "ALT"
+   },
+   "app": "super-eight",
+   "appVideos": [
+    {
+     "label": "Aufguss.it 9 – Super 8",
+     "url": "https://www.youtube.com/watch?v=Un7K5BZAVz8"
+    }
+   ],
+   "appId": "super-eight"
+  },
+  {
+   "id": "shachi",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Shachi (orca)",
+   "code": "?",
+   "hold": "Q",
+   "rule": "over-under",
+   "level": 5,
+   "conf": "name",
+   "note": "Named only: Super 8 is said to unlock it.",
+   "names": [
+    {
+     "name": "シャチ",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #11",
+     "url": "https://www.youtube.com/watch?v=aEvYlvmNIjA"
+    }
+   ],
+   "parent": {
+    "id": "super8",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "shachi"
+  },
+  {
+   "id": "twirling",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Twirling",
+   "code": "O·Q ○ fingers",
+   "hold": "Q",
+   "rule": "fingers",
+   "level": 4,
+   "conf": "sourced",
+   "note": "The towel turns around the index finger while the fingers change sides. Only two hand shapes alternate. Three in a row for a beginner, ten for an advanced waver.",
+   "names": [
+    {
+     "name": "トワリング (Twirling)",
+     "who": "Japan"
+    },
+    {
+     "name": "Lesson 27 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "Finger twirl",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #22",
+     "url": "https://www.youtube.com/watch?v=k6o3zRlHOMY"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 27",
+     "url": "https://www.youtube.com/watch?v=ZkyMIK1DQ38"
+    }
+   ],
+   "parent": {
+    "id": "pizza",
+    "op": "REGRIP"
+   },
+   "app": "finger-twirl",
+   "appVideos": [
+    {
+     "label": "Finger twirl – Aufguss waving (with slow motion)",
+     "url": "https://www.youtube.com/watch?v=J5-KKZZsc7M"
+    }
+   ],
+   "appId": "finger-twirl"
+  },
+  {
+   "id": "pre-wind",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Pre-wound spin behind the back",
+   "code": "O·Q ○○ wrap, pre-wind",
+   "hold": "Q",
+   "rule": "pre-wind",
+   "level": 4,
+   "conf": "sourced",
+   "note": "The hand would end badly twisted behind the back, so add a twist the other way first. Unwind afterwards with one more spin in front.",
+   "names": [
+    {
+     "name": "Lesson 33 and 34 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 33",
+     "url": "https://www.youtube.com/watch?v=jRwHI4brpis"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 34",
+     "url": "https://www.youtube.com/watch?v=PgdZdDmWN94"
+    }
+   ],
+   "parent": {
+    "id": "double-spin",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "pre-wind"
+  },
+  {
+   "id": "hand-to-hand",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Hand-to-hand spin with a body turn",
+   "code": "O·Q ○ handover + body turn",
+   "hold": "Q",
+   "rule": "handover",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Catch with the other hand while the towel keeps spinning in its plane and the body turns. The helping hand only bridges.",
+   "names": [
+    {
+     "name": "Lesson 12 and 66 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 12",
+     "url": "https://www.youtube.com/watch?v=tzdcje3MC0c"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 66",
+     "url": "https://www.youtube.com/watch?v=DEDT4nW3aNk"
+    }
+   ],
+   "parent": {
+    "id": "double-spin",
+    "op": "REGRIP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "hand-to-hand"
+  },
+  {
+   "id": "under-leg",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Under the leg",
+   "code": "O·Q pass under the leg",
+   "hold": "Q",
+   "rule": "handover",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Take the towel under a raised straight leg and catch with the other hand. An extra spin behind opens it for the next grip.",
+   "names": [
+    {
+     "name": "Lesson 28 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 28",
+     "url": "https://www.youtube.com/watch?v=KeFXD9O2C3I"
+    }
+   ],
+   "parent": {
+    "id": "hand-to-hand",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "under-leg"
+  },
+  {
+   "id": "finger-corner",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Finger-guided corner",
+   "code": "O·Q + corner on the fingers",
+   "hold": "Q",
+   "rule": "fingers",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Hold further in, and guide a corner inside or outside with the fingers.",
+   "names": [
+    {
+     "name": "Lesson 20 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 20",
+     "url": "https://www.youtube.com/watch?v=7hGA44NiwgY"
+    }
+   ],
+   "parent": {
+    "id": "twirling",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "finger-corner"
+  },
+  {
+   "id": "centre-spin",
+   "family": "SPIN",
+   "state": "t1",
+   "name": "Centred spin",
+   "code": "O·T ○ in one spot",
+   "hold": "T",
+   "rule": "over-under",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Caught 30 to 40% in, the towel spins around one centre. Near the short side it wobbles. Used for fast waving, and slowly to make the music seem to stop.",
+   "names": [
+    {
+     "name": "Lesson 25 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "time-stopping spin",
+     "who": "Bogdan's phrase"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 25",
+     "url": "https://www.youtube.com/watch?v=H96nnpg6HZE"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 32",
+     "url": "https://www.youtube.com/watch?v=Q6t9j-vHizk"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 34",
+     "url": "https://www.youtube.com/watch?v=PgdZdDmWN94"
+    }
+   ],
+   "parent": {
+    "id": "pizza",
+    "op": "REGRIP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "centre-spin"
+  },
+  {
+   "id": "plate",
+   "family": "SPIN",
+   "state": "t1",
+   "name": "Plate",
+   "code": "O·X ○H point",
+   "hold": "X",
+   "rule": "fingers",
+   "level": 5,
+   "conf": "sourced",
+   "note": "The open towel spins flat on the raised fingers like a plate on a stick, started by a small toss. This is what the app calls Pizza.",
+   "names": [
+    {
+     "name": "Jonglierteller",
+     "who": "Visar B"
+    },
+    {
+     "name": "Pizza",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 23: Jonglierteller (juggling plate)",
+     "url": "https://www.youtube.com/watch?v=KVtsNNJJV5I"
+    }
+   ],
+   "parent": {
+    "id": "centre-spin",
+    "op": "REGRIP"
+   },
+   "app": "pizza",
+   "appVideos": [],
+   "appId": "plate"
+  },
+  {
+   "id": "pizza-vb",
+   "family": "SPIN",
+   "state": "t1",
+   "name": "Upright dough spin",
+   "code": "H·X ○F, two hands flick",
+   "hold": "X",
+   "rule": "handover",
+   "level": 3,
+   "conf": "sourced",
+   "note": "A folded towel spun about its own centre in an upright plane in front of the chest; one hand supports, the other flicks the edge.",
+   "names": [
+    {
+     "name": "Pizza",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 24: Pizza",
+     "url": "https://www.youtube.com/watch?v=ha-zhNKo5wU"
+    }
+   ],
+   "parent": {
+    "id": "plate",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "pizza-vb"
+  },
+  {
+   "id": "propeller-vb",
+   "family": "SPIN",
+   "state": "t1",
+   "name": "Baton",
+   "code": "R·M ○ two hands at the middle",
+   "hold": "M",
+   "rule": "handover",
+   "level": 5,
+   "conf": "sourced",
+   "note": "The towel rolled into a baton and spun around both hands; wrists roll over and under each other.",
+   "names": [
+    {
+     "name": "Propeller",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 8: Propeller",
+     "url": "https://www.youtube.com/watch?v=d5hFZ8SABgs"
+    }
+   ],
+   "parent": {
+    "id": "pizza-vb",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "propeller-vb"
+  },
+  {
+   "id": "twirl",
+   "family": "SPIN",
+   "state": "q1",
+   "name": "Twirl (pirouette)",
+   "code": "?",
+   "hold": "Q",
+   "rule": "body",
+   "level": 3,
+   "conf": "none",
+   "note": "The app's entry does not say whether the body or the towel turns. Bogdan 37 and 50 cover the body turn.",
+   "names": [
+    {
+     "name": "Twirl",
+     "who": "app"
+    },
+    {
+     "name": "Pirouette",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [],
+   "parent": null,
+   "app": "twirl",
+   "appVideos": [],
+   "appId": "twirl"
+  },
+  {
+   "id": "disco",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Disco",
+   "code": "?",
+   "hold": "C",
+   "rule": "cone",
+   "level": 3,
+   "conf": "none",
+   "note": "No source found.",
+   "names": [
+    {
+     "name": "Disco",
+     "who": "app"
+    }
+   ],
+   "sources": [],
+   "parent": null,
+   "app": "disco",
+   "appVideos": [],
+   "appId": "disco"
+  },
+  {
+   "id": "curls",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Curls",
+   "code": "?",
+   "hold": "C",
+   "rule": "reverse",
+   "level": 3,
+   "conf": "none",
+   "note": "A name from a tier list. The Nordic video shows one-hand curls toward the hip out of the X.",
+   "names": [
+    {
+     "name": "Curls",
+     "who": "app, Nordic tier list"
+    }
+   ],
+   "sources": [],
+   "parent": null,
+   "app": "curls",
+   "appVideos": [
+    {
+     "label": "The Dirty copter (+ tier list)",
+     "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g"
+    },
+    {
+     "label": "Show Aufguss: advanced techniques",
+     "url": "https://www.youtube.com/watch?v=HN63qiPv45o"
+    }
+   ],
+   "appId": "curls"
+  },
+  {
+   "id": "snake",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Snake",
+   "code": "?",
+   "hold": "C",
+   "rule": "reverse",
+   "level": 3,
+   "conf": "none",
+   "note": "No source found.",
+   "names": [
+    {
+     "name": "Snake",
+     "who": "app"
+    },
+    {
+     "name": "Schlange",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [],
+   "parent": null,
+   "app": "snake",
+   "appVideos": [],
+   "appId": "snake"
+  },
+  {
+   "id": "fishing",
+   "family": "SPIN",
+   "state": "c1",
+   "name": "Fishing",
+   "code": "?",
+   "hold": "C",
+   "rule": "cone",
+   "level": 3,
+   "conf": "none",
+   "note": "A name from a tier list.",
+   "names": [
+    {
+     "name": "Fishing",
+     "who": "app"
+    },
+    {
+     "name": "Angeln",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [],
+   "parent": null,
+   "app": "fishing",
+   "appVideos": [
+    {
+     "label": "The Dirty copter (+ tier list)",
+     "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g"
+    },
+    {
+     "label": "Show Aufguss: advanced techniques",
+     "url": "https://www.youtube.com/watch?v=HN63qiPv45o"
+    }
+   ],
+   "appId": "fishing"
+  },
+  {
+   "id": "heli-2",
+   "family": "SPIN",
+   "state": "two",
+   "name": "Two helicopters",
+   "code": "D×2·C ○H cone",
+   "hold": "C",
+   "rule": "cone",
+   "level": 4,
+   "conf": "sourced",
+   "note": "One diagonally folded towel in each hand, both circling overhead.",
+   "names": [
+    {
+     "name": "Helikopter",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Event 16: Helikopter",
+     "url": "https://www.youtube.com/watch?v=F7OxOAWAOsg"
+    }
+   ],
+   "parent": {
+    "id": "helicopter",
+    "op": "DOUBLE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "heli-2"
+  },
+  {
+   "id": "acht-kreuz",
+   "family": "SPIN",
+   "state": "two",
+   "name": "Eight-cross",
+   "code": "D×2·C ∞F reverse, together",
+   "hold": "C",
+   "rule": "reverse",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Two towels drawing eights at the same time, arms crossing near the chest.",
+   "names": [
+    {
+     "name": "Acht-Kreuz",
+     "who": "Visar B"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 26: Acht-Kreuz (eight-cross)",
+     "url": "https://www.youtube.com/watch?v=lmSozrYvsXk"
+    }
+   ],
+   "parent": {
+    "id": "eight",
+    "op": "DOUBLE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "acht-kreuz"
+  },
+  {
+   "id": "doppel-8",
+   "family": "SPIN",
+   "state": "two",
+   "name": "Double eight (two towels)",
+   "code": "D×2·C ∞F reverse, half a cycle apart",
+   "hold": "C",
+   "rule": "reverse",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Two towels, the eights out of phase. Not two eights in a row, as the app had it.",
+   "names": [
+    {
+     "name": "Doppelte Acht",
+     "who": "Visar B"
+    },
+    {
+     "name": "Double eight",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 27: Doppelte Acht (double eight)",
+     "url": "https://www.youtube.com/watch?v=pkwemqck_74"
+    }
+   ],
+   "parent": {
+    "id": "acht-kreuz",
+    "op": "ALT"
+   },
+   "app": "double-eight",
+   "appVideos": [],
+   "appId": "double-eight"
+  },
+  {
+   "id": "maikaefer",
+   "family": "SAIL",
+   "state": "two",
+   "name": "Cockchafer",
+   "code": "D×2·C ⌒ mirrored flaps",
+   "hold": "C",
+   "rule": "mirror",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Two towels flapping like wings, with a knee bend on each flap.",
+   "names": [
+    {
+     "name": "Maikäfer",
+     "who": "Visar B"
+    },
+    {
+     "name": "Cockchafer",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 28: Maikäfer (cockchafer)",
+     "url": "https://www.youtube.com/watch?v=LuS99UsRARs"
+    }
+   ],
+   "parent": {
+    "id": "flag",
+    "op": "DOUBLE"
+   },
+   "app": "maikaefer",
+   "appVideos": [
+    {
+     "label": "Show-Aufgüsse Lernvideo Nr. 28 – Maikäfer",
+     "url": "https://www.youtube.com/watch?v=LuS99UsRARs"
+    }
+   ],
+   "appId": "maikaefer"
+  },
+  {
+   "id": "sun-moon",
+   "family": "SPIN",
+   "state": "two",
+   "name": "The Sun and the Moon",
+   "code": "O×2·C ○ wrap, half a cycle apart",
+   "hold": "C",
+   "rule": "body",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Two towels taken behind the body in turn. Shown by Riku Suzuki at the Japanese championship.",
+   "names": [
+    {
+     "name": "The Sun and the Moon",
+     "who": "Aufguss.it (Riku Suzuki)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 53: The Sun and the Moon",
+     "url": "https://www.youtube.com/watch?v=agd4_WO0fRE"
+    }
+   ],
+   "parent": {
+    "id": "around-sun",
+    "op": "DOUBLE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "sun-moon"
+  },
+  {
+   "id": "japan-snake",
+   "family": "SPIN",
+   "state": "two",
+   "name": "Japan Snake",
+   "code": "O×2 rolled ∞ → unroll → double pizza",
+   "hold": "M",
+   "rule": "reverse",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Two towels rolled into one cylinder, an eight with the roll, then both unroll at once.",
+   "names": [
+    {
+     "name": "Japan Snake",
+     "who": "Aufguss.it"
+    },
+    {
+     "name": "Japanese snake",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 8: Japan Snake",
+     "url": "https://www.youtube.com/watch?v=hf6EesA_Sbw"
+    }
+   ],
+   "parent": {
+    "id": "eight",
+    "op": "DOUBLE"
+   },
+   "app": "japanese-snake",
+   "appVideos": [],
+   "appId": "japanese-snake"
+  },
+  {
+   "id": "double-pizza",
+   "family": "SPIN",
+   "state": "two",
+   "name": "Double pizza",
+   "code": "O×2·Q ○○ over-under",
+   "hold": "Q",
+   "rule": "over-under",
+   "level": 5,
+   "conf": "sourced",
+   "note": "One open towel spinning in each hand. The end of the Japan Snake.",
+   "names": [
+    {
+     "name": "Double Pizza",
+     "who": "Aufguss.it"
+    },
+    {
+     "name": "Doppel-Pizza",
+     "who": "app (DE)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Aufguss.it",
+     "label": "Aufguss.it 8: Japan Snake",
+     "url": "https://www.youtube.com/watch?v=hf6EesA_Sbw"
+    }
+   ],
+   "parent": {
+    "id": "pizza",
+    "op": "DOUBLE"
+   },
+   "app": "double-pizza",
+   "appVideos": [],
+   "appId": "double-pizza"
+  },
+  {
+   "id": "throw-pizza",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Throw from the pizza",
+   "code": "O·Q ↑2 → Q",
+   "hold": "Q",
+   "rule": "release",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Release on the way up. Two turns bring the same point back to the hand. A slow spin wobbles. Japan: strike a pose with the arm up and catch with that hand.",
+   "names": [
+    {
+     "name": "Lesson 13 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "ピザ投げ, Pizzara throw",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 13",
+     "url": "https://www.youtube.com/watch?v=1m8ydQ_445w"
+    },
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #24",
+     "url": "https://www.youtube.com/watch?v=gTryAwrchco"
+    }
+   ],
+   "parent": {
+    "id": "pizza",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-pizza"
+  },
+  {
+   "id": "throw-revpizza",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Reverse-pizza throw",
+   "code": "O·Q ↑ → front",
+   "hold": "Q",
+   "rule": "release",
+   "level": 3,
+   "conf": "sourced",
+   "note": "The basic throw in Japan. Lay the towel on the finger pads and flick. It should come back in front of you. Released too early it goes behind you; practise at 45 degrees.",
+   "names": [
+    {
+     "name": "逆ピザ投げ",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #21",
+     "url": "https://www.youtube.com/watch?v=hUHqmJTJ4Bg"
+    }
+   ],
+   "parent": {
+    "id": "pizza-rev",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-revpizza"
+  },
+  {
+   "id": "throw-other",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Throw to the other hand",
+   "code": "O·Q ↑ → Q, other hand",
+   "hold": "Q",
+   "rule": "release",
+   "level": 3,
+   "conf": "sourced",
+   "note": "One turn, release on the second; it falls into the other hand at the same spot.",
+   "names": [
+    {
+     "name": "Lesson 14 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 14",
+     "url": "https://www.youtube.com/watch?v=cPcWmbGW7gc"
+    }
+   ],
+   "parent": {
+    "id": "throw-pizza",
+    "op": "REGRIP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-other"
+  },
+  {
+   "id": "throw-2to1",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Throw from two hands into one",
+   "code": "O·CC ↑ → Q",
+   "hold": "CC",
+   "rule": "release",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Throw one corner while the towel stays straight; catch at the quarter point. Changes the grip without a stop.",
+   "names": [
+    {
+     "name": "Lesson 17 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 17",
+     "url": "https://www.youtube.com/watch?v=YBf2gsu2Ayc"
+    }
+   ],
+   "parent": {
+    "id": "parachute",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-2to1"
+  },
+  {
+   "id": "release-turn",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Release behind, catch on the way up",
+   "code": "O·CC → ↑ → CC",
+   "hold": "CC",
+   "rule": "release",
+   "level": 2,
+   "conf": "sourced",
+   "note": "The first release in Bogdan's course. Give an impulse so it spins, or it flops.",
+   "names": [
+    {
+     "name": "Lesson 9 and 18 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 9",
+     "url": "https://www.youtube.com/watch?v=42ODmLUz0nA"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 18",
+     "url": "https://www.youtube.com/watch?v=oxbPiIwzINQ"
+    }
+   ],
+   "parent": {
+    "id": "side-open",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "release-turn"
+  },
+  {
+   "id": "throw-centre",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Throw from the centred spin",
+   "code": "O·T ↑2 → T",
+   "hold": "T",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Release on the second rotation when the short edge is up; catch at the same spot and keep the speed.",
+   "names": [
+    {
+     "name": "Lesson 22 and 24 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 22",
+     "url": "https://www.youtube.com/watch?v=NKjBRJyMyxM"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 24",
+     "url": "https://www.youtube.com/watch?v=ScDYVPBSdbA"
+    }
+   ],
+   "parent": {
+    "id": "centre-spin",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-centre"
+  },
+  {
+   "id": "catch-two",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Two-hand catch",
+   "code": "↑ flat, slow → CC",
+   "hold": "CC",
+   "rule": "release",
+   "level": 3,
+   "conf": "sourced",
+   "note": "Throw slower and flat, look for the corners.",
+   "names": [
+    {
+     "name": "Lesson 23 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 23",
+     "url": "https://www.youtube.com/watch?v=6X056ifCDrY"
+    }
+   ],
+   "parent": {
+    "id": "throw-pizza",
+    "op": "REGRIP"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "catch-two"
+  },
+  {
+   "id": "catch-twist",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Wrist-twist catch and matched catch",
+   "code": "↑ → Q, wrist twist",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Move the hand with the towel before closing. Or let it run on and take the short edge inside. Sets up the under-arm throw.",
+   "names": [
+    {
+     "name": "Lesson 39 and 44 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 39",
+     "url": "https://www.youtube.com/watch?v=kmrGzP8_tjo"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 44",
+     "url": "https://www.youtube.com/watch?v=LFw4cEOpGVc"
+    }
+   ],
+   "parent": {
+    "id": "throw-pizza",
+    "op": "ACCENT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "catch-twist"
+  },
+  {
+   "id": "throw-shoulder",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Over-the-shoulder throw from behind",
+   "code": "O·CC ↑ over the shoulder",
+   "hold": "CC",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Both hands hold until release; one keeps the shape, one throws. Towel taut before the throw. From the corners, let the left hand go half a second before the right.",
+   "names": [
+    {
+     "name": "Lesson 31 and 48 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 31",
+     "url": "https://www.youtube.com/watch?v=B1vwqG5q_NQ"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 48",
+     "url": "https://www.youtube.com/watch?v=HknAYG8a4TE"
+    }
+   ],
+   "parent": {
+    "id": "throw-2to1",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-shoulder"
+  },
+  {
+   "id": "throw-two",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Two-hand throw",
+   "code": "O·CC ↑ flat → other hand",
+   "hold": "CC",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Flies flat and parallel to the body. After the catch the towel must go on at the same speed in the same direction.",
+   "names": [
+    {
+     "name": "Lesson 35 and 52 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 35",
+     "url": "https://www.youtube.com/watch?v=mR6WOFyyh0g"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 52",
+     "url": "https://www.youtube.com/watch?v=ySos0jXGG-w"
+    }
+   ],
+   "parent": {
+    "id": "throw-2to1",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-two"
+  },
+  {
+   "id": "boomerang",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Boomerang",
+   "code": "O·Q ↑ tilted, wrist flick → front",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "A wrist throw behind the back, tilted slightly upward. It arcs around the body and comes back in front.",
+   "names": [
+    {
+     "name": "Lesson 36 and 53 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 36",
+     "url": "https://www.youtube.com/watch?v=HVm5VUr1Nu0"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 53",
+     "url": "https://www.youtube.com/watch?v=uL4TzDcc_Bo"
+    }
+   ],
+   "parent": {
+    "id": "throw-pizza",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "boomerang"
+  },
+  {
+   "id": "throw-underarm",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Under-arm throw",
+   "code": "O·Q or CC ↑ under the arm",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Works only when the towel is already moving the right way. A whip-like flick and pull back. The two-hand version is easier.",
+   "names": [
+    {
+     "name": "Lesson 40 and 41 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 40",
+     "url": "https://www.youtube.com/watch?v=wPXTkilyOko"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 41",
+     "url": "https://www.youtube.com/watch?v=yuchGWQsu1o"
+    }
+   ],
+   "parent": {
+    "id": "catch-twist",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-underarm"
+  },
+  {
+   "id": "throw-behind",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Behind-the-back throw, front catch",
+   "code": "O·Q ↑ behind → front",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "One rotation, throw on the second from the wrist, turn quickly, catch. Later without looking.",
+   "names": [
+    {
+     "name": "Lesson 43 and 49 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 43",
+     "url": "https://www.youtube.com/watch?v=pzMyQeT8f2w"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 49",
+     "url": "https://www.youtube.com/watch?v=ChTfybLia1g"
+    }
+   ],
+   "parent": {
+    "id": "boomerang",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-behind"
+  },
+  {
+   "id": "throw-pirouette",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Throw, body turn, catch",
+   "code": "↑2 + body turn",
+   "hold": "Q",
+   "rule": "release",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Throw so it comes back exactly to the hand, turn, catch. Shift your weight against the turn.",
+   "names": [
+    {
+     "name": "Lesson 50 and 52 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 50",
+     "url": "https://www.youtube.com/watch?v=vYsXbn3fRUg"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 52",
+     "url": "https://www.youtube.com/watch?v=ySos0jXGG-w"
+    }
+   ],
+   "parent": {
+    "id": "throw-pizza",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-pirouette"
+  },
+  {
+   "id": "throw-leg",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Under-the-leg catches and throws",
+   "code": "↑ → under the leg",
+   "hold": "Q",
+   "rule": "release",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Throw high: many turns give time to judge, and a bad one is simply caught the normal way. A small dip before the leg lift keeps the body moving.",
+   "names": [
+    {
+     "name": "Lesson 51, 62 and 63 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 51",
+     "url": "https://www.youtube.com/watch?v=7ifvlGY8x4I"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 62",
+     "url": "https://www.youtube.com/watch?v=iMGeK-chuvc"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 63",
+     "url": "https://www.youtube.com/watch?v=E5XtdA7gtf4"
+    }
+   ],
+   "parent": {
+    "id": "throw-pizza",
+    "op": "TURN"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-leg"
+  },
+  {
+   "id": "throw-plate",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Serving-a-plate throw",
+   "code": "↑ with a torso twist, face forward",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "The boomerang with the torso turned and the face kept forward.",
+   "names": [
+    {
+     "name": "Lesson 55 (no name)",
+     "who": "Bogdan, after a Japanese sauna master"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 55",
+     "url": "https://www.youtube.com/watch?v=8BYcB7meJsE"
+    }
+   ],
+   "parent": {
+    "id": "boomerang",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-plate"
+  },
+  {
+   "id": "throw-tangled",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Throw from a tangled towel",
+   "code": "in or out, then ↑ behind the back",
+   "hold": "CC",
+   "rule": "release",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Even tangled, the towel opens in flight if it is tensed just before the release.",
+   "names": [
+    {
+     "name": "Lesson 68, 69 and 73 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 68",
+     "url": "https://www.youtube.com/watch?v=eHGJH1sVXlA"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 69",
+     "url": "https://www.youtube.com/watch?v=rwWlbOnymtA"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 73",
+     "url": "https://www.youtube.com/watch?v=-lAOF23-B2U"
+    }
+   ],
+   "parent": {
+    "id": "in-out",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-tangled"
+  },
+  {
+   "id": "throw-six",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Six-count spin into a throw",
+   "code": "∞ ×6 → ↑",
+   "hold": "Q",
+   "rule": "release",
+   "level": 5,
+   "conf": "sourced",
+   "note": "A chain of rotations from the double eight ending in a one-hand throw. Hand about 30 cm in from the edge.",
+   "names": [
+    {
+     "name": "Lesson 74 (no name)",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 74",
+     "url": "https://www.youtube.com/watch?v=iseRhhNXreE"
+    }
+   ],
+   "parent": {
+    "id": "double-spin",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-six"
+  },
+  {
+   "id": "throw-partner",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Partner throws",
+   "code": "↑ flat → partner",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Flat flies far, tilted comes back. Eye contact before the move, no visible preparation. The towel tells you when to let go.",
+   "names": [
+    {
+     "name": "Lesson 54 and 56 to 58 (no name)",
+     "who": "Bogdan"
+    },
+    {
+     "name": "裏筋投げ (Urasuji throw)",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 54",
+     "url": "https://www.youtube.com/watch?v=sjwMUCLzaCc"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 56",
+     "url": "https://www.youtube.com/watch?v=60GkoORMRsI"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 57",
+     "url": "https://www.youtube.com/watch?v=4tfmbu8JT7M"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 58",
+     "url": "https://www.youtube.com/watch?v=-9pjDMAftzg"
+    },
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #24",
+     "url": "https://www.youtube.com/watch?v=gTryAwrchco"
+    }
+   ],
+   "parent": {
+    "id": "boomerang",
+    "op": "PLANE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-partner"
+  },
+  {
+   "id": "throw-lucas",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Reverse-angel throw",
+   "code": "↑ cut diagonally out of the arc",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "name",
+   "note": "Named after a visiting Aufgussmeister. Used on musical accents or as a pass.",
+   "names": [
+    {
+     "name": "逆エンジェル投げ, Lucas throw",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #24",
+     "url": "https://www.youtube.com/watch?v=gTryAwrchco"
+    }
+   ],
+   "parent": {
+    "id": "throw-partner",
+    "op": "SCALE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-lucas"
+  },
+  {
+   "id": "throw-athena",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Athena",
+   "code": "↑ at the entry into the pizza",
+   "hold": "Q",
+   "rule": "release",
+   "level": 5,
+   "conf": "name",
+   "note": "Pushed up with the other hand at the moment of entering the pizza. Risky; used once as a highlight.",
+   "names": [
+    {
+     "name": "アテナ (no fixed name)",
+     "who": "Japan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "AUFGUSS Now",
+     "label": "AUFGUSS Now #24",
+     "url": "https://www.youtube.com/watch?v=gTryAwrchco"
+    }
+   ],
+   "parent": {
+    "id": "throw-pizza",
+    "op": "ACCENT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "throw-athena"
+  },
+  {
+   "id": "glitch",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "The Glitch",
+   "code": "O·CC → ↑ → CC, mid-stroke",
+   "hold": "CC",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Both hands let go on the way up of a parachute and catch again, as if never released. There is one right spot to let go.",
+   "names": [
+    {
+     "name": "The Glitch",
+     "who": "Bogdan (his own)"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 65",
+     "url": "https://www.youtube.com/watch?v=1p45bM-uark"
+    }
+   ],
+   "parent": {
+    "id": "half-glitch",
+    "op": "RELEASE"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "glitch"
+  },
+  {
+   "id": "pickup",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Pick-up into a wrist throw",
+   "code": "stove → ↑",
+   "hold": "Q",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "Straight from the folded towel on the stove. A session opener.",
+   "names": [
+    {
+     "name": "Pick-up into Wrist Throw Behind the Back",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 71",
+     "url": "https://www.youtube.com/watch?v=6jZYhD3Ow9k"
+    }
+   ],
+   "parent": {
+    "id": "boomerang",
+    "op": "SEQ"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "pickup"
+  },
+  {
+   "id": "party",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Gestures during the flight",
+   "code": "↑ + gesture, no look",
+   "hold": "Q",
+   "rule": "release",
+   "level": 5,
+   "conf": "sourced",
+   "note": "Check your watch, clap, or point at a guest while the towel is in the air. Lands about two times in ten, he says.",
+   "names": [
+    {
+     "name": "party tricks",
+     "who": "Bogdan"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 59",
+     "url": "https://www.youtube.com/watch?v=lUPeYgNJAbA"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 60",
+     "url": "https://www.youtube.com/watch?v=1yMEPQDU3qA"
+    },
+    {
+     "who": "Bogdan Albu",
+     "label": "Bogdan Albu, lesson 61",
+     "url": "https://www.youtube.com/watch?v=QDAQcMuAAwY"
+    }
+   ],
+   "parent": {
+    "id": "boomerang",
+    "op": "ACCENT"
+   },
+   "app": null,
+   "appVideos": [],
+   "appId": "party"
+  },
+  {
+   "id": "throw-vb",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Straight-up throw from the upright circle",
+   "code": "H·C ○S → ↑ → C",
+   "hold": "C",
+   "rule": "release",
+   "level": 4,
+   "conf": "sourced",
+   "note": "",
+   "names": [
+    {
+     "name": "Handtuch geworfen",
+     "who": "Visar B"
+    },
+    {
+     "name": "Throw and catch",
+     "who": "app"
+    }
+   ],
+   "sources": [
+    {
+     "who": "Visar B",
+     "label": "Visar B, Show 29: Handtuch geworfen (towel thrown)",
+     "url": "https://www.youtube.com/watch?v=AFK72PbLQPU"
+    }
+   ],
+   "parent": {
+    "id": "circle-vert",
+    "op": "RELEASE"
+   },
+   "app": "throw-catch",
+   "appVideos": [],
+   "appId": "throw-catch"
+  },
+  {
+   "id": "flips",
+   "family": "FLIGHT",
+   "state": "air",
+   "name": "Flips",
+   "code": "?",
+   "hold": "C",
+   "rule": "release",
+   "level": 3,
+   "conf": "none",
+   "note": "A name from a tier list.",
+   "names": [
+    {
+     "name": "Flips",
+     "who": "app, Nordic tier list"
+    }
+   ],
+   "sources": [],
+   "parent": null,
+   "app": "flips",
+   "appVideos": [
+    {
+     "label": "The Dirty copter (+ tier list)",
+     "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g"
+    },
+    {
+     "label": "Show Aufguss: advanced techniques",
+     "url": "https://www.youtube.com/watch?v=HN63qiPv45o"
+    }
+   ],
+   "appId": "flips"
+  }
+ ],
+ "notMoves": [
+  {
+   "app": "abschlagen",
+   "name": "Abschlagen (heat strike)",
+   "note": "A purpose, not a motion. Visar B's cards give it to nine different motions: Delphin, Yin, Yang, Bagger, Spirale, Engel, Schmetterling, Libelle, Fallschirm."
+  },
+  {
+   "app": "windmill",
+   "name": "Windmill",
+   "note": "Same as the Helicopter (Visar B's Windmühle)."
+  },
+  {
+   "app": "big-towel",
+   "name": "Big towel",
+   "note": "A kit choice that applies to any move."
+  }
+ ],
+ "conflicts": [
+  {
+   "name": "Pizza",
+   "moves": [
+    "pizza",
+    "plate",
+    "pizza-vb",
+    "twirl-pizza"
+   ],
+   "note": "Bogdan, Aufguss.it, Japan and Canada mean the one-hand quarter-hold spin. Visar B means an upright spin flicked by two hands. The app means the plate on the fingers, which Visar B calls Jonglierteller."
+  },
+  {
+   "name": "Angel, Engel",
+   "moves": [
+    "angel",
+    "engel-vb",
+    "twirl-angel"
+   ],
+   "note": "Aufguss.it and Bogdan fix one hand on the opposite shoulder. Visar B takes one arm behind the back in turn."
+  },
+  {
+   "name": "Parachute, Fallschirm",
+   "moves": [
+    "parachute",
+    "fallschirm-vb",
+    "delphin"
+   ],
+   "note": "Most schools mean the two-hand stroke from the ceiling down. Visar B's Fallschirm is a canopy circling overhead; his stroke is the Delphin."
+  },
+  {
+   "name": "Helicopter, Propeller, Windmühle",
+   "moves": [
+    "helicopter",
+    "heli-2",
+    "propeller-vb"
+   ],
+   "note": "Visar B's Windmühle is everyone else's Helicopter. His Helikopter has two towels. His Propeller is a rolled baton."
+  },
+  {
+   "name": "Eight, Acht, 8",
+   "moves": [
+    "eight",
+    "achter",
+    "super8",
+    "doppel-8",
+    "acht-kreuz",
+    "double-spin"
+   ],
+   "note": "One hand, two hands, one towel or two. Bogdan's 'double eight' is a one-hand double spin; Visar B's Doppelte Acht has two towels."
+  },
+  {
+   "name": "Wheel, Rad",
+   "moves": [
+    "wheel",
+    "windrad",
+    "riesenrad"
+   ],
+   "note": "Japan and Aufguss.it: an upright circle with a hand change each turn. Visar B's Windrad is the helicopter with two hands; his Riesenrad is a two-hand wheel overhead."
+  },
+  {
+   "name": "Dragonfly, Libelle",
+   "moves": [
+    "libelle",
+    "heli-2"
+   ],
+   "note": "Visar B: one towel, two hands, a wide eight. The app had guessed two towels circling, which is Visar B's Helikopter."
+  }
+ ],
+ "path": [
+  {
+   "n": 0,
+   "title": "Kit and grip",
+   "adds": "the object",
+   "moves": [],
+   "cue": "Stitched edge at the hands. Pinch with thumb and one or two fingers for anything that changes grip; fist for strong strikes. One-hand hold: 1.5 to 2 fists from the end.",
+   "from": "AUFGUSS Now 17; Aufguss vs Neppa; PortaSauna"
+  },
+  {
+   "n": 1,
+   "title": "Helicopter",
+   "adds": "one hold, the towel as a rope",
+   "moves": [
+    "helicopter",
+    "circle-vert"
+   ],
+   "cue": "Counter-rotate the wrist so the towel does not wrap the hand. If it sags, more speed.",
+   "from": "Bogdan 1; Visar B Classic 1"
+  },
+  {
+   "n": 2,
+   "title": "Parachute",
+   "adds": "two holds, hands together",
+   "moves": [
+    "parachute",
+    "side-open",
+    "delphin"
+   ],
+   "cue": "Arms straight, the towel opens with a pop, stand tall. Step in and shift your weight like a pitcher.",
+   "from": "Bogdan 2 to 4; Japan"
+  },
+  {
+   "n": 3,
+   "title": "Flag and the alternating strokes",
+   "adds": "hands take turns",
+   "moves": [
+    "flag",
+    "yin",
+    "yang",
+    "x-swing",
+    "achter"
+   ],
+   "cue": "The upper hand leads. One hand holds, one leads.",
+   "from": "Japan; Visar B Classic 5, 6; Gärtner"
+  },
+  {
+   "n": 4,
+   "title": "Stops",
+   "adds": "an accent",
+   "moves": [
+    "half-stroke",
+    "lumberjack",
+    "comb",
+    "neppa"
+   ],
+   "cue": "Stop the stroke and the air goes on. Fits the beats of the music.",
+   "from": "Bogdan 5; app tutorials; Japan"
+  },
+  {
+   "n": 5,
+   "title": "Angel",
+   "adds": "a fixed hand, and the towel behind the body",
+   "moves": [
+    "angel",
+    "engel-vb"
+   ],
+   "cue": "Give the first impulse, then follow the towel.",
+   "from": "Aufguss.it 11; Bogdan 8; Visar B Event 10"
+  },
+  {
+   "n": 6,
+   "title": "Two hands to one and back",
+   "adds": "a hold change",
+   "moves": [
+    "release-steer",
+    "half-glitch"
+   ],
+   "cue": "Let go while the towel moves past the hand that stays. Catch in front of the chest. Keep the towel flat with one hand by steering against the free corner.",
+   "from": "Nordic; Bogdan 30, 64"
+  },
+  {
+   "n": 7,
+   "title": "Pizza",
+   "adds": "the over-under turn",
+   "moves": [
+    "pizza",
+    "double-spin"
+   ],
+   "cue": "Hold a quarter along the long edge. Short edge to the inside, lift, and let the towel form it. Count in twos.",
+   "from": "Bogdan 7, 10; AUFGUSS Now 7; Aufguss.it 12, 18"
+  },
+  {
+   "n": 8,
+   "title": "Wind and unwind",
+   "adds": "reversing",
+   "moves": [
+    "in-back",
+    "eight",
+    "fold-in"
+   ],
+   "cue": "Push the edge one way while the hand goes the other. A tangle comes out by turning back.",
+   "from": "Bogdan 11, 19; Visar B Event 15"
+  },
+  {
+   "n": 9,
+   "title": "Super 8",
+   "adds": "carrying the spin across the body",
+   "moves": [
+    "super8"
+   ],
+   "cue": "Rolled towel first, then open. Two turns, and carry it over on the second.",
+   "from": "AUFGUSS Now 11; Kechichi"
+  },
+  {
+   "n": 10,
+   "title": "Wheel and hand changes",
+   "adds": "the handover",
+   "moves": [
+    "wheel",
+    "hand-to-hand",
+    "around-sun"
+   ],
+   "cue": "Same spot every time. Let go a moment before the other hand grabs. The towel stays in its plane; you move around it.",
+   "from": "AUFGUSS Now 16; Aufguss.it 14, 52; Bogdan 12, 66"
+  },
+  {
+   "n": 11,
+   "title": "Twirling and the centred spin",
+   "adds": "the fingers as a swivel; the hold near the middle",
+   "moves": [
+    "twirling",
+    "centre-spin",
+    "pre-wind"
+   ],
+   "cue": "Two finger positions, alternating. Closer to the middle spins cleaner.",
+   "from": "AUFGUSS Now 22; Bogdan 25, 27, 33"
+  },
+  {
+   "n": 12,
+   "title": "First throws",
+   "adds": "no hold",
+   "moves": [
+    "release-turn",
+    "throw-pizza",
+    "throw-revpizza",
+    "throw-other",
+    "throw-2to1",
+    "catch-two"
+   ],
+   "cue": "Tension before release. Two turns to the same spot. Move with the towel, then close the hand.",
+   "from": "Bogdan 9, 13, 14, 17, 23; AUFGUSS Now 21"
+  },
+  {
+   "n": 13,
+   "title": "Throws around the body",
+   "adds": "a body event during the flight",
+   "moves": [
+    "boomerang",
+    "throw-behind",
+    "throw-two",
+    "throw-shoulder",
+    "throw-pirouette",
+    "throw-leg"
+   ],
+   "cue": "Throw high to buy time. A bad throw is caught the plain way and nobody notices.",
+   "from": "Bogdan 31 to 53"
+  },
+  {
+   "n": 14,
+   "title": "Partner, glitches and two towels",
+   "adds": "show",
+   "moves": [
+    "throw-partner",
+    "glitch",
+    "party",
+    "heli-2",
+    "doppel-8",
+    "double-pizza"
+   ],
+   "cue": "Eye contact first, no wind-up. Do less when the music gives time.",
+   "from": "Bogdan 54 to 65; Visar B Show; Hage"
+  }
+ ]
+}

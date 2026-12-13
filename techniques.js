@@ -1,3513 +1,7060 @@
-// Aufguss Studio – technique database (the "poses"). One entry per technique, numbered for review.
-// status: "described" = we know how it is done; "named" = the name is in use, description still to verify.
-// family: rotation | eight | sweep | whip | flatspin | throw | wave | pass ; level: 1 beginner, 2 intermediate, 3 advanced
-// air / heat / show: 1–3 ; phase: spread | distribute | peak | abschlag ; demo: parameters for the animated figure (demo.js)
+// Aufguss Studio – technique database, version 2 (13 Dec 2026). Built from the motion map: docs/ontology.md, docs/motion-map.json.
+// family: sail (two holds) | spin (one hold) | flight (no hold) ; level: 1 beginner, 2 intermediate, 3 advanced
+// status: "described" = placed from a source that was read; "named" = placed by name only, or no source yet (see "source").
+// formal: kit · hold  path plane  rule (legend in docs/ontology.md) ; from: the move it derives from and by which change.
+// videos: the teachers' own videos. They are the credit for each move. demo/clip exist only where the app had them.
 window.AUFGUSS_TECHNIQUES = [
-  {
-    "no": 1,
-    "id": "propeller",
-    "code": "R1",
-    "level": 1,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "spread",
-      "distribute",
-      "peak"
+ {
+  "no": 1,
+  "id": "shovel",
+  "code": "S1",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Parachute",
+   "de": "Fallschirm"
+  },
+  "aka": [
+   "Parachute (Bogdan, Loylymasters, PortaSauna)",
+   "パラシュート (Japan)",
+   "Paracadute (Aufguss.it)",
+   "Parachute / Shovel (app)",
+   "Fallschirm / Schaufel (app (DE))"
+  ],
+  "desc": {
+   "en": "Collect the hot air under the ceiling and bring it down to the guests. Arms straight, the towel opens with a pop, passes behind the back without touching. The Japanese interview teaches it as a pitching motion with a pendulum swing.",
+   "de": "Die heiße Luft unter der Decke sammeln und zu den Gästen bringen. Arme gestreckt, das Tuch öffnet sich mit einem „Plopp“ und geht hinter dem Rücken vorbei, ohne ihn zu berühren. Wie ein Wurf im Baseball: Schritt, Gewicht verlagern, drehen."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Volleyball overhead pass",
+   "Rowing stroke"
+  ],
+  "formal": "O·CC ⌒S mirror",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=ZY2BvJcWN0U",
+    "title": "Bogdan Albu, lesson 2"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=122-RbP8ThI",
+    "title": "Aufguss vs Neppa: grips and parachute (JP)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=YJMdM9D-fZ8",
+    "title": "Loylymasters: Parachute"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=OmhDskeVANg",
+    "title": "PortaSauna: What is Aufguss?"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=uqz_wpzrpvA",
+    "title": "Aufguss.it – Bovenklap (via Dutch sauna master association)"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.8,
+   "cloth": [
+    0.85,
+    0.6
+   ],
+   "source": "Aufguss.it 4 Parachute, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      0.3,
+      2,
+      0.05
+     ],
+     [
+      -0.3,
+      2,
+      0.05
+     ]
     ],
-    "status": "described",
-    "name": {
-      "en": "Propeller / Helicopter",
-      "de": "Propeller / Hubschrauber"
-    },
-    "aka": [
-      "Helicopter",
-      "Hubschrauber",
-      "Elicottero",
-      "Helikopter (NL)",
-      "Helikopter (PL)"
+    [
+     0.22,
+     [
+      0.28,
+      1.5,
+      0.5
+     ],
+     [
+      -0.28,
+      1.5,
+      0.5
+     ]
     ],
-    "desc": {
-      "en": "Towel folded double, held by one corner and turned above your head, just under the ceiling. A snap of the wrist adds speed.",
-      "de": "Tuch doppelt gefaltet, an einer Ecke gehalten und über dem Kopf direkt unter der Decke gedreht. Ein Schwung aus dem Handgelenk gibt Tempo."
-    },
-    "use": {
-      "en": "Right after pouring: spreads steam and scent from the ceiling down. The first technique to learn.",
-      "de": "Direkt nach dem Aufgießen: verteilt Dampf und Duft von der Decke nach unten. Die erste Technik, die man lernt."
-    },
-    "related": [
-      "Nunchaku upper wheel",
-      "Color guard parallel plane",
-      "Poi",
-      "Lasso",
-      "Rope flow propeller"
+    [
+     0.4,
+     [
+      0.22,
+      0.92,
+      0.42
+     ],
+     [
+      -0.22,
+      0.92,
+      0.42
+     ]
     ],
-    "demo": {
-      "kind": "recorded",
-      "source": "Michael, own clip (two-hand grip), pose tracking",
-      "speed": 1.034,
-      "data": {
-        "sL": [
-          [
-            0.217,
-            1.474,
-            -0.01
-          ],
-          [
-            0.227,
-            1.475,
-            -0.005
-          ],
-          [
-            0.227,
-            1.476,
-            0.001
-          ],
-          [
-            0.219,
-            1.477,
-            0.005
-          ],
-          [
-            0.21,
-            1.475,
-            0.007
-          ],
-          [
-            0.204,
-            1.47,
-            0.007
-          ],
-          [
-            0.202,
-            1.463,
-            0.007
-          ],
-          [
-            0.201,
-            1.457,
-            0.007
-          ],
-          [
-            0.199,
-            1.452,
-            0.008
-          ],
-          [
-            0.196,
-            1.449,
-            0.008
-          ],
-          [
-            0.194,
-            1.444,
-            0.006
-          ],
-          [
-            0.196,
-            1.437,
-            0.002
-          ],
-          [
-            0.2,
-            1.428,
-            -0.002
-          ],
-          [
-            0.201,
-            1.418,
-            -0.005
-          ],
-          [
-            0.2,
-            1.411,
-            -0.007
-          ],
-          [
-            0.196,
-            1.406,
-            -0.009
-          ],
-          [
-            0.193,
-            1.403,
-            -0.01
-          ],
-          [
-            0.19,
-            1.402,
-            -0.011
-          ],
-          [
-            0.187,
-            1.406,
-            -0.011
-          ],
-          [
-            0.183,
-            1.415,
-            -0.011
-          ],
-          [
-            0.178,
-            1.431,
-            -0.011
-          ],
-          [
-            0.178,
-            1.448,
-            -0.011
-          ],
-          [
-            0.186,
-            1.462,
-            -0.012
-          ],
-          [
-            0.201,
-            1.471,
-            -0.012
-          ]
-        ],
-        "sR": [
-          [
-            -0.184,
-            1.463,
-            -0.027
-          ],
-          [
-            -0.176,
-            1.461,
-            -0.024
-          ],
-          [
-            -0.175,
-            1.456,
-            -0.019
-          ],
-          [
-            -0.18,
-            1.45,
-            -0.013
-          ],
-          [
-            -0.188,
-            1.446,
-            -0.007
-          ],
-          [
-            -0.195,
-            1.444,
-            0.001
-          ],
-          [
-            -0.198,
-            1.444,
-            0.012
-          ],
-          [
-            -0.2,
-            1.446,
-            0.024
-          ],
-          [
-            -0.203,
-            1.448,
-            0.034
-          ],
-          [
-            -0.206,
-            1.451,
-            0.039
-          ],
-          [
-            -0.209,
-            1.455,
-            0.038
-          ],
-          [
-            -0.211,
-            1.459,
-            0.033
-          ],
-          [
-            -0.21,
-            1.462,
-            0.028
-          ],
-          [
-            -0.21,
-            1.463,
-            0.024
-          ],
-          [
-            -0.211,
-            1.462,
-            0.021
-          ],
-          [
-            -0.211,
-            1.461,
-            0.018
-          ],
-          [
-            -0.209,
-            1.459,
-            0.012
-          ],
-          [
-            -0.205,
-            1.458,
-            0.003
-          ],
-          [
-            -0.201,
-            1.458,
-            -0.007
-          ],
-          [
-            -0.199,
-            1.459,
-            -0.016
-          ],
-          [
-            -0.201,
-            1.459,
-            -0.022
-          ],
-          [
-            -0.203,
-            1.46,
-            -0.026
-          ],
-          [
-            -0.202,
-            1.461,
-            -0.028
-          ],
-          [
-            -0.195,
-            1.463,
-            -0.028
-          ]
-        ],
-        "eL": [
-          [
-            0.235,
-            1.766,
-            -0.014
-          ],
-          [
-            0.233,
-            1.81,
-            -0.005
-          ],
-          [
-            0.226,
-            1.842,
-            0.008
-          ],
-          [
-            0.218,
-            1.848,
-            0.022
-          ],
-          [
-            0.213,
-            1.833,
-            0.037
-          ],
-          [
-            0.211,
-            1.812,
-            0.051
-          ],
-          [
-            0.21,
-            1.799,
-            0.061
-          ],
-          [
-            0.214,
-            1.796,
-            0.066
-          ],
-          [
-            0.225,
-            1.796,
-            0.066
-          ],
-          [
-            0.244,
-            1.788,
-            0.063
-          ],
-          [
-            0.266,
-            1.773,
-            0.058
-          ],
-          [
-            0.287,
-            1.758,
-            0.052
-          ],
-          [
-            0.299,
-            1.745,
-            0.046
-          ],
-          [
-            0.303,
-            1.731,
-            0.04
-          ],
-          [
-            0.298,
-            1.708,
-            0.034
-          ],
-          [
-            0.284,
-            1.676,
-            0.026
-          ],
-          [
-            0.261,
-            1.646,
-            0.018
-          ],
-          [
-            0.23,
-            1.633,
-            0.009
-          ],
-          [
-            0.198,
-            1.642,
-            0.001
-          ],
-          [
-            0.173,
-            1.665,
-            -0.007
-          ],
-          [
-            0.167,
-            1.688,
-            -0.013
-          ],
-          [
-            0.18,
-            1.7,
-            -0.018
-          ],
-          [
-            0.203,
-            1.709,
-            -0.02
-          ],
-          [
-            0.224,
-            1.729,
-            -0.019
-          ]
-        ],
-        "eR": [
-          [
-            -0.358,
-            1.77,
-            -0.04
-          ],
-          [
-            -0.353,
-            1.764,
-            -0.037
-          ],
-          [
-            -0.35,
-            1.757,
-            -0.03
-          ],
-          [
-            -0.341,
-            1.747,
-            -0.015
-          ],
-          [
-            -0.324,
-            1.735,
-            0.008
-          ],
-          [
-            -0.298,
-            1.726,
-            0.036
-          ],
-          [
-            -0.269,
-            1.722,
-            0.064
-          ],
-          [
-            -0.245,
-            1.726,
-            0.084
-          ],
-          [
-            -0.231,
-            1.738,
-            0.096
-          ],
-          [
-            -0.223,
-            1.756,
-            0.097
-          ],
-          [
-            -0.219,
-            1.776,
-            0.092
-          ],
-          [
-            -0.214,
-            1.793,
-            0.084
-          ],
-          [
-            -0.212,
-            1.803,
-            0.077
-          ],
-          [
-            -0.213,
-            1.806,
-            0.072
-          ],
-          [
-            -0.217,
-            1.805,
-            0.066
-          ],
-          [
-            -0.223,
-            1.802,
-            0.057
-          ],
-          [
-            -0.23,
-            1.798,
-            0.043
-          ],
-          [
-            -0.242,
-            1.795,
-            0.024
-          ],
-          [
-            -0.262,
-            1.792,
-            0.003
-          ],
-          [
-            -0.291,
-            1.79,
-            -0.017
-          ],
-          [
-            -0.323,
-            1.787,
-            -0.032
-          ],
-          [
-            -0.348,
-            1.783,
-            -0.039
-          ],
-          [
-            -0.362,
-            1.779,
-            -0.042
-          ],
-          [
-            -0.363,
-            1.775,
-            -0.041
-          ]
-        ],
-        "wL": [
-          [
-            0.033,
-            1.802,
-            -0.104
-          ],
-          [
-            -0.009,
-            1.837,
-            -0.094
-          ],
-          [
-            -0.051,
-            1.87,
-            -0.077
-          ],
-          [
-            -0.078,
-            1.903,
-            -0.048
-          ],
-          [
-            -0.088,
-            1.945,
-            -0.006
-          ],
-          [
-            -0.085,
-            2.0,
-            0.039
-          ],
-          [
-            -0.073,
-            2.059,
-            0.074
-          ],
-          [
-            -0.049,
-            2.108,
-            0.092
-          ],
-          [
-            -0.004,
-            2.138,
-            0.095
-          ],
-          [
-            0.06,
-            2.153,
-            0.09
-          ],
-          [
-            0.129,
-            2.159,
-            0.084
-          ],
-          [
-            0.179,
-            2.162,
-            0.079
-          ],
-          [
-            0.198,
-            2.156,
-            0.073
-          ],
-          [
-            0.195,
-            2.134,
-            0.061
-          ],
-          [
-            0.186,
-            2.094,
-            0.046
-          ],
-          [
-            0.182,
-            2.041,
-            0.028
-          ],
-          [
-            0.177,
-            1.99,
-            0.007
-          ],
-          [
-            0.16,
-            1.946,
-            -0.017
-          ],
-          [
-            0.124,
-            1.907,
-            -0.047
-          ],
-          [
-            0.08,
-            1.865,
-            -0.078
-          ],
-          [
-            0.05,
-            1.819,
-            -0.104
-          ],
-          [
-            0.044,
-            1.781,
-            -0.118
-          ],
-          [
-            0.051,
-            1.764,
-            -0.119
-          ],
-          [
-            0.053,
-            1.773,
-            -0.113
-          ]
-        ],
-        "wR": [
-          [
-            -0.073,
-            1.888,
-            -0.15
-          ],
-          [
-            -0.086,
-            1.899,
-            -0.145
-          ],
-          [
-            -0.108,
-            1.904,
-            -0.13
-          ],
-          [
-            -0.134,
-            1.914,
-            -0.099
-          ],
-          [
-            -0.16,
-            1.941,
-            -0.05
-          ],
-          [
-            -0.175,
-            1.993,
-            0.009
-          ],
-          [
-            -0.17,
-            2.059,
-            0.06
-          ],
-          [
-            -0.148,
-            2.118,
-            0.091
-          ],
-          [
-            -0.109,
-            2.156,
-            0.101
-          ],
-          [
-            -0.06,
-            2.172,
-            0.094
-          ],
-          [
-            -0.01,
-            2.175,
-            0.082
-          ],
-          [
-            0.033,
-            2.172,
-            0.07
-          ],
-          [
-            0.062,
-            2.163,
-            0.06
-          ],
-          [
-            0.079,
-            2.141,
-            0.049
-          ],
-          [
-            0.087,
-            2.103,
-            0.035
-          ],
-          [
-            0.093,
-            2.05,
-            0.015
-          ],
-          [
-            0.099,
-            1.997,
-            -0.012
-          ],
-          [
-            0.1,
-            1.951,
-            -0.045
-          ],
-          [
-            0.089,
-            1.915,
-            -0.082
-          ],
-          [
-            0.063,
-            1.885,
-            -0.117
-          ],
-          [
-            0.024,
-            1.863,
-            -0.144
-          ],
-          [
-            -0.015,
-            1.851,
-            -0.157
-          ],
-          [
-            -0.045,
-            1.853,
-            -0.158
-          ],
-          [
-            -0.063,
-            1.868,
-            -0.154
-          ]
-        ],
-        "hL": [
-          [
-            0.126,
-            0.569,
-            0.018
-          ],
-          [
-            0.141,
-            0.568,
-            0.019
-          ],
-          [
-            0.148,
-            0.565,
-            0.019
-          ],
-          [
-            0.149,
-            0.56,
-            0.02
-          ],
-          [
-            0.148,
-            0.557,
-            0.019
-          ],
-          [
-            0.148,
-            0.555,
-            0.018
-          ],
-          [
-            0.149,
-            0.553,
-            0.015
-          ],
-          [
-            0.15,
-            0.551,
-            0.012
-          ],
-          [
-            0.148,
-            0.549,
-            0.01
-          ],
-          [
-            0.143,
-            0.548,
-            0.008
-          ],
-          [
-            0.137,
-            0.548,
-            0.007
-          ],
-          [
-            0.132,
-            0.549,
-            0.007
-          ],
-          [
-            0.129,
-            0.55,
-            0.007
-          ],
-          [
-            0.124,
-            0.549,
-            0.007
-          ],
-          [
-            0.119,
-            0.546,
-            0.007
-          ],
-          [
-            0.113,
-            0.544,
-            0.007
-          ],
-          [
-            0.11,
-            0.543,
-            0.009
-          ],
-          [
-            0.108,
-            0.543,
-            0.011
-          ],
-          [
-            0.107,
-            0.544,
-            0.013
-          ],
-          [
-            0.103,
-            0.546,
-            0.015
-          ],
-          [
-            0.097,
-            0.549,
-            0.016
-          ],
-          [
-            0.093,
-            0.553,
-            0.016
-          ],
-          [
-            0.097,
-            0.559,
-            0.016
-          ],
-          [
-            0.109,
-            0.565,
-            0.017
-          ]
-        ],
-        "hR": [
-          [
-            -0.157,
-            0.581,
-            -0.007
-          ],
-          [
-            -0.143,
-            0.58,
-            -0.007
-          ],
-          [
-            -0.136,
-            0.576,
-            -0.008
-          ],
-          [
-            -0.134,
-            0.573,
-            -0.009
-          ],
-          [
-            -0.136,
-            0.569,
-            -0.008
-          ],
-          [
-            -0.136,
-            0.567,
-            -0.007
-          ],
-          [
-            -0.135,
-            0.565,
-            -0.004
-          ],
-          [
-            -0.134,
-            0.563,
-            -0.001
-          ],
-          [
-            -0.136,
-            0.561,
-            0.002
-          ],
-          [
-            -0.142,
-            0.559,
-            0.004
-          ],
-          [
-            -0.148,
-            0.559,
-            0.005
-          ],
-          [
-            -0.153,
-            0.56,
-            0.005
-          ],
-          [
-            -0.157,
-            0.561,
-            0.005
-          ],
-          [
-            -0.162,
-            0.561,
-            0.005
-          ],
-          [
-            -0.168,
-            0.56,
-            0.005
-          ],
-          [
-            -0.173,
-            0.559,
-            0.004
-          ],
-          [
-            -0.175,
-            0.559,
-            0.002
-          ],
-          [
-            -0.175,
-            0.561,
-            0.0
-          ],
-          [
-            -0.175,
-            0.563,
-            -0.002
-          ],
-          [
-            -0.177,
-            0.565,
-            -0.004
-          ],
-          [
-            -0.183,
-            0.568,
-            -0.005
-          ],
-          [
-            -0.186,
-            0.571,
-            -0.005
-          ],
-          [
-            -0.183,
-            0.575,
-            -0.005
-          ],
-          [
-            -0.172,
-            0.579,
-            -0.006
-          ]
-        ]
-      }
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=YETT86EXfyA",
-        "title": "Aufguss.it – Helicopter (Helikopter)"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=L1gMSjO0PmQ",
-        "title": "Aufguss Towel Waving Basics"
-      }
+    [
+     0.6,
+     [
+      0.45,
+      1.1,
+      0.2
+     ],
+     [
+      0,
+      1.05,
+      0.25
+     ]
+    ],
+    [
+     0.8,
+     [
+      0.4,
+      1.72,
+      0
+     ],
+     [
+      -0.05,
+      1.78,
+      0.05
+     ]
     ]
+   ]
   },
-  {
-    "no": 2,
-    "id": "flag",
-    "code": "F1",
-    "level": 1,
-    "family": "sweep",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute",
-      "peak"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Side flag",
-      "de": "Seitliche Fahne"
-    },
-    "aka": [
-      "Flag",
-      "Fahne",
-      "Bandiera laterale",
-      "Zijslag? (NL, to verify)",
-      "Flaga (PL)"
-    ],
-    "desc": {
-      "en": "Open towel held almost upright, one hand at the top, one at the bottom, swept left and right. Keep it flowing, or swap hands at each end. Tutorial variants: Single Flag (right or left hand up, the other hand low on the same long edge) and Double Flag (both hands above the head). Easy to learn, moves a lot of air.",
-      "de": "Offenes Tuch fast senkrecht, eine Hand oben, eine unten, nach links und rechts geschwenkt. Fließend halten oder an jedem Ende die Hände tauschen. Varianten im Tutorial: Single Flag (rechte oder linke Hand oben, die andere unten an derselben langen Kante) und Double Flag (beide Hände über dem Kopf). Leicht zu lernen, bewegt viel Luft."
-    },
-    "use": {
-      "en": "One of the most efficient ways to push air towards the guests.",
-      "de": "Eine der wirksamsten Bewegungen, um Luft zu den Gästen zu schieben."
-    },
-    "related": [
-      "Color guard flag",
-      "Sbandieratori",
-      "Fan dance"
-    ],
-    "demo": {
-      "kind": "sweep",
-      "speed": 0.9
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=8v8GQ9QxDtM",
-        "title": "Aufguss.it 2 – Flag (Zijslag)"
-      }
-    ],
-    "clip": {
-      "id": "8v8GQ9QxDtM",
-      "start": 48,
-      "end": 54,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 3,
-    "id": "shovel",
-    "code": "F2",
-    "level": 1,
-    "family": "sweep",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 3,
-    "show": 1,
-    "phase": [
-      "distribute",
-      "peak"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Parachute / Shovel",
-      "de": "Fallschirm / Schaufel"
-    },
-    "aka": [
-      "Parachute",
-      "Schaufel",
-      "Pala",
-      "Spadochron (PL)",
-      "Bovenklap? (NL, to verify)"
-    ],
-    "desc": {
-      "en": "Towel spread above the head like a parachute, both hands on the top corners. Bring it down in one wide movement in front of you to your feet, then back up along the side to the top. The whole column of air from ceiling to floor moves (tutorial: difficulty +, air +++).",
-      "de": "Tuch über dem Kopf ausgebreitet wie ein Fallschirm, beide Hände an den oberen Ecken. In einer weiten Bewegung vor dir bis zu den Füßen bringen, dann seitlich wieder nach oben. Die ganze Luftsäule von der Decke bis zum Boden bewegt sich (Tutorial: Schwierigkeit +, Luft +++)."
-    },
-    "use": {
-      "en": "Moves the largest volume of air, from top to bottom.",
-      "de": "Bewegt die größte Luftmenge, von oben nach unten."
-    },
-    "related": [
-      "Volleyball overhead pass",
-      "Rowing stroke"
-    ],
-    "demo": {
-      "kind": "keys",
-      "grip": "spread",
-      "speed": 0.8,
-      "cloth": [
-        0.85,
-        0.6
-      ],
-      "source": "Aufguss.it 4 Parachute, watched and keyframed by hand",
-      "keys": [
-        [
-          0.0,
-          [
-            0.3,
-            2.0,
-            0.05
-          ],
-          [
-            -0.3,
-            2.0,
-            0.05
-          ]
-        ],
-        [
-          0.22,
-          [
-            0.28,
-            1.5,
-            0.5
-          ],
-          [
-            -0.28,
-            1.5,
-            0.5
-          ]
-        ],
-        [
-          0.4,
-          [
-            0.22,
-            0.92,
-            0.42
-          ],
-          [
-            -0.22,
-            0.92,
-            0.42
-          ]
-        ],
-        [
-          0.6,
-          [
-            0.45,
-            1.1,
-            0.2
-          ],
-          [
-            0.0,
-            1.05,
-            0.25
-          ]
-        ],
-        [
-          0.8,
-          [
-            0.4,
-            1.72,
-            0.0
-          ],
-          [
-            -0.05,
-            1.78,
-            0.05
-          ]
-        ]
-      ]
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=uqz_wpzrpvA",
-        "title": "Aufguss.it – Bovenklap (via Dutch sauna master association)"
-      }
-    ],
-    "clip": {
-      "id": "uqz_wpzrpvA",
-      "start": 37.8,
-      "end": 40.9,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 4,
-    "id": "comb",
-    "code": "F3",
-    "level": 1,
-    "family": "sweep",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 2,
-    "heat": 1,
-    "show": 1,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Comb",
-      "de": "Kamm"
-    },
-    "aka": [
-      "Pettine"
-    ],
-    "desc": {
-      "en": "Both hands on the top corners. Gather the towel at the chest, then snap the hands apart so it bursts open and throws a puff of air: low in front for the bottom benches, flung up over the head for the top benches. Variant: swing it beside you.",
-      "de": "Beide Hände an den oberen Ecken. Das Tuch vor der Brust sammeln, dann die Hände schnell auseinanderziehen, sodass es aufplatzt und einen Luftstoß wirft: tief vorne für die unteren Bänke, über den Kopf geschleudert für die oberen. Variante: neben dir schwingen."
-    },
-    "use": {
-      "en": "Evens out the temperature. Not at the start of a round: it can't carry the rising scented steam.",
-      "de": "Gleicht die Temperatur aus. Nicht am Anfang einer Runde: Er trägt den aufsteigenden Duftdampf nicht."
-    },
-    "related": [
-      "Reverse parachute"
-    ],
-    "demo": {
-      "kind": "comb",
-      "speed": 0.9
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=pzGbE27Oh9s",
-        "title": "Aufguss.it 3 – Comb"
-      }
-    ],
-    "clip": {
-      "id": "pzGbE27Oh9s",
-      "start": 30.8,
-      "end": 32.8,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 5,
-    "id": "eight",
-    "code": "X1",
-    "level": 1,
-    "family": "eight",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute",
-      "peak"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Figure eight",
-      "de": "Acht"
-    },
-    "aka": [
-      "Achter",
-      "Otto",
-      "Tecnica a 8",
-      "Ósemka (PL)"
-    ],
-    "desc": {
-      "en": "The towel draws a lying 8 in front of you, crossing in the middle. A classic expected at championships.",
-      "de": "Das Tuch zeichnet eine liegende 8 vor dem Körper und kreuzt in der Mitte. Ein Klassiker, der auch bei Meisterschaften erwartet wird."
-    },
-    "use": {
-      "en": "Even distribution towards both sides of the room.",
-      "de": "Gleichmäßige Verteilung zu beiden Seiten des Raums."
-    },
-    "related": [
-      "Nunchaku figure eight",
-      "Poi weave",
-      "Ribbon figure eight"
-    ],
-    "demo": {
-      "kind": "eight",
-      "speed": 1
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=aH5VBpaSJsk",
-        "title": "Achter-Technik einfach erklärt"
-      }
-    ]
-  },
-  {
-    "no": 6,
-    "id": "circles",
-    "code": "R2",
-    "level": 1,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Circles",
-      "de": "Kreise"
-    },
-    "aka": [
-      "Windmill",
-      "Windmühle"
-    ],
-    "desc": {
-      "en": "The towel turns in a circle beside or in front of the body, like a wheel.",
-      "de": "Das Tuch dreht sich wie ein Rad neben oder vor dem Körper im Kreis."
-    },
-    "use": {
-      "en": "Simple distribution, easy to keep up for a long time.",
-      "de": "Einfache Verteilung, lange durchzuhalten."
-    },
-    "related": [
-      "Nunchaku wheel",
-      "Poi wall plane",
-      "Arm circles"
-    ],
-    "demo": {
-      "kind": "rotate",
-      "plane": "wall",
-      "speed": 1.2
-    }
-  },
-  {
-    "no": 7,
-    "id": "sail",
-    "code": "F4",
-    "level": 1,
-    "family": "sweep",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 1,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Sail",
-      "de": "Segel"
-    },
-    "aka": [],
-    "desc": {
-      "en": "A gentle, slow sweep with the open towel. Softer than the flag.",
-      "de": "Ein sanfter, langsamer Schwung mit offenem Tuch. Weicher als die Fahne."
-    },
-    "use": {
-      "en": "Small saunas and gentle rounds.",
-      "de": "Kleine Saunen und sanfte Runden."
-    },
-    "related": [
-      "Sailing",
-      "Tai chi cloud hands"
-    ],
-    "demo": {
-      "kind": "sweep",
-      "speed": 0.5
-    }
-  },
-  {
-    "no": 8,
-    "id": "abschlagen",
-    "code": "S1",
-    "level": 1,
-    "family": "whip",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 3,
-    "show": 1,
-    "phase": [
-      "abschlag"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Abschlagen (heat strike)",
-      "de": "Abschlagen"
-    },
-    "aka": [
-      "Strike",
-      "Abschlag"
-    ],
-    "desc": {
-      "en": "Lift the towel and snap it sharply downwards towards one guest or one row. The wave runs from your hand to the end of the towel.",
-      "de": "Tuch anheben und kräftig nach unten zu einem Gast oder einer Reihe schlagen. Die Welle läuft von der Hand bis ans Tuchende."
-    },
-    "use": {
-      "en": "Short after a round so everyone feels the heat; the real one at the very end.",
-      "de": "Kurz nach einer Runde, damit jeder die Hitze spürt; das richtige Abschlagen ganz am Schluss."
-    },
-    "related": [
-      "Tennis serve",
-      "Volleyball spike",
-      "Whip crack"
-    ],
-    "demo": {
-      "kind": "whip",
-      "speed": 0.9
-    }
-  },
-  {
-    "no": 9,
-    "id": "fan",
-    "code": "F1·Fan",
-    "level": 1,
-    "family": "sweep",
-    "tool": "fan",
-    "hands": 1,
-    "towels": 0,
-    "air": 1,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute",
-      "abschlag"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Sauna fan",
-      "de": "Fächer"
-    },
-    "aka": [
-      "Fächeraufguss"
-    ],
-    "desc": {
-      "en": "A sauna fan instead of the towel, waved towards the guests.",
-      "de": "Ein Saunafächer statt des Tuchs, zu den Gästen gewedelt."
-    },
-    "use": {
-      "en": "Home saunas, small rooms, easy start, aimed heat for each guest.",
-      "de": "Heimsauna, kleine Räume, leichter Einstieg, gezielte Hitze für jeden Gast."
-    },
-    "related": [
-      "Fan dance"
-    ],
-    "demo": {
-      "kind": "fan",
-      "speed": 1.2
-    }
-  },
-  {
-    "no": 10,
-    "id": "x-swing",
-    "code": "X2",
-    "level": 1,
-    "family": "eight",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute",
-      "peak"
-    ],
-    "status": "described",
-    "name": {
-      "en": "X swing",
-      "de": "X-Schwung"
-    },
-    "aka": [
-      "X"
-    ],
-    "desc": {
-      "en": "The towel swings in an X across the body. With the helicopter, one of the two standard moves that are all you really need.",
-      "de": "Das Tuch schwingt in einem X über den Körper. Mit dem Hubschrauber eine der zwei Grundbewegungen, die eigentlich reichen."
-    },
-    "use": {
-      "en": "Everyday waving, easy to learn in a short time with a little guidance.",
-      "de": "Alltägliches Wedeln, mit etwas Anleitung schnell gelernt."
-    },
-    "related": [
-      "Nunchaku figure eight",
-      "Tennis forehand/backhand"
-    ],
-    "demo": {
-      "kind": "eight",
-      "speed": 0.9,
-      "x": true
-    }
-  },
-  {
-    "no": 11,
-    "id": "holzfaeller",
-    "code": "S2",
-    "level": 1,
-    "family": "whip",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Lumberjack",
-      "de": "Holzfäller"
-    },
-    "aka": [
-      "Lumberjack",
-      "Spaccalegna"
-    ],
-    "desc": {
-      "en": "Open towel held by both top corners in front at the hips. Swing it up past the face and over the head until the hands are behind the neck and the towel hangs down the back, then up again and chop it down to the front like an axe. Keep it off your body. Moves a lot of air (tutorial: difficulty +, air ++++).",
-      "de": "Offenes Tuch an beiden oberen Ecken vor der Hüfte halten. Am Gesicht vorbei über den Kopf schwingen, bis die Hände hinter dem Nacken sind und das Tuch den Rücken hinunterhängt, dann wieder hoch und wie eine Axt nach vorne unten schlagen. Das Tuch berührt den Körper nicht. Bewegt sehr viel Luft (Tutorial: Schwierigkeit +, Luft ++++)."
-    },
-    "use": {
-      "en": "Pushes heat down towards the guests; simple and strong.",
-      "de": "Drückt die Hitze nach unten zu den Gästen; einfach und kräftig."
-    },
-    "related": [
-      "Wood chopping"
-    ],
-    "demo": {
-      "kind": "keys",
-      "grip": "spread",
-      "speed": 0.5,
-      "source": "Aufguss.it 22 Lumberjack, watched and keyframed by hand",
-      "keys": [
-        [
-          0,
-          [
-            0.25,
-            1.0,
-            0.35
-          ],
-          [
-            -0.25,
-            1.0,
-            0.35
-          ]
-        ],
-        [
-          0.18,
-          [
-            0.25,
-            1.5,
-            0.3
-          ],
-          [
-            -0.25,
-            1.5,
-            0.3
-          ]
-        ],
-        [
-          0.32,
-          [
-            0.22,
-            1.98,
-            0.02
-          ],
-          [
-            -0.22,
-            1.98,
-            0.02
-          ]
-        ],
-        [
-          0.46,
-          [
-            0.2,
-            1.72,
-            -0.2
-          ],
-          [
-            -0.2,
-            1.72,
-            -0.2
-          ]
-        ],
-        [
-          0.56,
-          [
-            0.22,
-            1.98,
-            0.02
-          ],
-          [
-            -0.22,
-            1.98,
-            0.02
-          ]
-        ],
-        [
-          0.72,
-          [
-            0.25,
-            1.4,
-            0.55
-          ],
-          [
-            -0.25,
-            1.4,
-            0.55
-          ]
-        ],
-        [
-          0.84,
-          [
-            0.25,
-            1.02,
-            0.45
-          ],
-          [
-            -0.25,
-            1.02,
-            0.45
-          ]
-        ]
-      ]
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=6dSv-wg8PXs",
-        "title": "Aufguss.it 22 – Lumberjack"
-      }
-    ],
-    "clip": {
-      "id": "6dSv-wg8PXs",
-      "start": 38.4,
-      "end": 40.8,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 12,
-    "id": "windmill",
-    "code": "R?",
-    "level": 1,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Windmill",
-      "de": "Windmühle"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Classic technique (teaching video series no. 1). Likely large wheel circles. (Details to verify.)",
-      "de": "Klassische Technik (Lernvideo-Reihe Nr. 1). Vermutlich große Radkreise. (Details noch prüfen.)"
-    },
-    "use": {
-      "en": "Classic distribution.",
-      "de": "Klassische Verteilung."
-    },
-    "related": [
-      "Arm circles",
-      "Poi windmill"
-    ],
-    "demo": {
-      "kind": "rotate",
-      "plane": "wall",
-      "speed": 1,
-      "big": true
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=f-mNQ6mTVl8",
-        "title": "Classic-Aufgüsse Lernvideo Nr. 1 – Windmühle"
-      }
-    ]
-  },
-  {
-    "no": 13,
-    "id": "delphin",
-    "code": "W?",
-    "level": 1,
-    "family": "wave",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Dolphin",
-      "de": "Delphin"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Classic technique (teaching video series no. 4). (Description to verify.)",
-      "de": "Klassische Technik (Lernvideo-Reihe Nr. 4). (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "related": [],
-    "demo": {
-      "kind": "wave",
-      "speed": 0.8
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=6SD0Dz3Vm2c",
-        "title": "Classic-Aufgüsse Lernvideo Nr. 4 – Delphin"
-      }
-    ]
-  },
-  {
-    "no": 14,
-    "id": "spoon",
-    "code": "F1+F2",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 2,
-    "show": 1,
-    "phase": [
-      "distribute",
-      "peak"
-    ],
-    "status": "named",
-    "related": [],
-    "aka": [
-      "Cucchiaio"
-    ],
-    "videos": [],
-    "level": 1,
-    "family": "sweep",
-    "name": {
-      "en": "Spoon",
-      "de": "Löffel"
-    },
-    "desc": {
-      "en": "Alternating shovel and flag to reach guests far away. (Some English sources use “spoon” for one of the classic four; to verify.)",
-      "de": "Schaufel und Fahne im Wechsel, um auch weit entfernte Gäste zu erreichen. (Manche englische Quellen nennen eine der klassischen vier „Spoon“; noch prüfen.)"
-    },
-    "use": {
-      "en": "Large saunas, far benches.",
-      "de": "Große Saunen, entfernte Bänke."
-    },
-    "demo": {
-      "kind": "shovel",
-      "speed": 0.8
-    }
-  },
-  {
-    "no": 15,
-    "id": "double-eight",
-    "code": "X3",
-    "level": 2,
-    "family": "eight",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Double eight",
-      "de": "Doppelacht"
-    },
-    "aka": [
-      "Doppel 8"
-    ],
-    "desc": {
-      "en": "Two figure eights in a row, one high and one low, or one in front and one beside you.",
-      "de": "Zwei Achten hintereinander, eine hoch und eine tief, oder eine vor und eine neben dem Körper."
-    },
-    "use": {
-      "en": "More coverage of the room than a single eight.",
-      "de": "Deckt mehr vom Raum ab als eine einfache Acht."
-    },
-    "related": [
-      "Nunchaku continuous figure eights",
-      "Poi"
-    ],
-    "demo": {
-      "kind": "eight",
-      "speed": 1.1,
-      "double": true
-    }
-  },
-  {
-    "no": 16,
-    "id": "pizza",
-    "code": "P1",
-    "level": 2,
-    "family": "flatspin",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 1,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Pizza",
-      "de": "Pizza"
-    },
-    "aka": [
-      "Pizza verticale (vertical, sunflower) = figure eight variant"
-    ],
-    "desc": {
-      "en": "The open towel spins flat like pizza dough being twirled; the spin keeps it open. A vertical version (“sunflower”) draws an 8; it only sends air if the arm also moves forward.",
-      "de": "Das offene Tuch dreht sich flach wie ein geschwungener Pizzateig; die Drehung hält es offen. Eine senkrechte Variante („Sonnenblume“) zeichnet eine 8; sie schickt nur Luft, wenn der Arm dabei nach vorn geht."
-    },
-    "use": {
-      "en": "A trendy second-tier move: added effect and style.",
-      "de": "Beliebte Technik der zweiten Stufe: mehr Wirkung und Stil."
-    },
-    "related": [
-      "Pizza dough tossing",
-      "Spinning skirt",
-      "Plate spinning"
-    ],
-    "demo": {
-      "kind": "flatspin",
-      "speed": 1.6
-    }
-  },
-  {
-    "no": 17,
-    "id": "helicopter-variants",
-    "code": "R3",
-    "level": 2,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Helicopter variants",
-      "de": "Hubschrauber-Varianten"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Variations on the helicopter that add show elements without being excessive: changing height, tilt, hand and direction.",
-      "de": "Varianten des Hubschraubers, die Show-Elemente hinzufügen, ohne zu übertreiben: wechselnde Höhe, Neigung, Hand und Richtung."
-    },
-    "use": {
-      "en": "More show while keeping the steam moving.",
-      "de": "Mehr Show, während der Dampf in Bewegung bleibt."
-    },
-    "related": [
-      "Color guard 45° plane",
-      "Poi planes"
-    ],
-    "demo": {
-      "kind": "rotate",
-      "plane": "tilted",
-      "speed": 1.4
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=VvHrrlI4CEo",
-        "title": "Aufguss.it 5 – The Helicopter: variations"
-      }
-    ]
-  },
-  {
-    "no": 18,
-    "id": "flag-variants",
-    "code": "F6",
-    "level": 2,
-    "family": "sweep",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Flag variants",
-      "de": "Fahnen-Varianten"
-    },
-    "aka": [],
-    "desc": {
-      "en": "The side flag with turns, hand changes and height changes. Not for classic or meditative infusions.",
-      "de": "Die seitliche Fahne mit Drehungen, Handwechseln und Höhenwechseln. Nicht für klassische oder meditative Aufgüsse."
-    },
-    "use": {
-      "en": "Show element with strong air movement.",
-      "de": "Show-Element mit kräftiger Luftbewegung."
-    },
-    "related": [
-      "Color guard drop spin",
-      "Sbandieratori"
-    ],
-    "demo": {
-      "kind": "sweep",
-      "speed": 1.1
-    },
-    "clip": {
-      "id": "8v8GQ9QxDtM",
-      "start": 34,
-      "end": 40,
-      "credit": "Aufguss.it",
-      "check": true
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=8v8GQ9QxDtM",
-        "title": "Aufguss.it 2 – Flag (Double Flag)"
-      }
-    ]
-  },
-  {
-    "no": 19,
-    "id": "unfolding",
-    "code": "W1",
-    "level": 2,
-    "family": "wave",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 2,
-    "heat": 1,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Unfolding",
-      "de": "Entfaltung"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Hold two adjacent corners, hands about shoulder-width apart. Circle the towel up the side, let it spread flat above your head like a parachute, then pull it down the side so it unfolds into a full sheet. Keep it flowing without a pause (tutorial: difficulty ++, air ++).",
-      "de": "Zwei benachbarte Ecken halten, Hände etwa schulterbreit. Das Tuch seitlich nach oben kreisen, über dem Kopf flach wie einen Fallschirm aufgehen lassen, dann an der Seite nach unten ziehen, sodass es sich ganz entfaltet. Ohne Pause fließen lassen (Tutorial: Schwierigkeit ++, Luft ++)."
-    },
-    "use": {
-      "en": "Mainly show and highlight infusions.",
-      "de": "Vor allem Show- und Highlight-Aufgüsse."
-    },
-    "related": [
-      "Chinese water sleeves",
-      "Ribbon snakes"
-    ],
-    "demo": {
-      "kind": "keys",
-      "grip": "spread",
-      "speed": 0.75,
-      "source": "Aufguss.it 7 Unfolding, watched and keyframed by hand",
-      "keys": [
-        [
-          0.0,
-          [
-            0.05,
-            1.1,
-            0.4
-          ],
-          [
-            -0.45,
-            1.08,
-            0.35
-          ]
-        ],
-        [
-          0.14,
-          [
-            0.2,
-            1.55,
-            0.32
-          ],
-          [
-            -0.25,
-            1.65,
-            0.25
-          ]
-        ],
-        [
-          0.3,
-          [
-            0.27,
-            2.0,
-            -0.05
-          ],
-          [
-            -0.22,
-            2.0,
-            -0.08
-          ]
-        ],
-        [
-          0.48,
-          [
-            0.22,
-            1.95,
-            0.1
-          ],
-          [
-            -0.25,
-            1.9,
-            0.08
-          ]
-        ],
-        [
-          0.66,
-          [
-            0.0,
-            1.6,
-            0.3
-          ],
-          [
-            -0.45,
-            1.35,
-            0.25
-          ]
-        ],
-        [
-          0.84,
-          [
-            -0.02,
-            1.2,
-            0.4
-          ],
-          [
-            -0.5,
-            1.1,
-            0.32
-          ]
-        ]
-      ],
-      "cloth": [
-        0.95,
-        0.75
-      ]
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=r2BRLXQRSu4",
-        "title": "Aufguss.it 7 – Unfolding"
-      }
-    ],
-    "clip": {
-      "id": "r2BRLXQRSu4",
-      "start": 44.0,
-      "end": 46.6,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 20,
-    "id": "slap",
-    "code": "S3",
-    "level": 2,
-    "family": "whip",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 3,
-    "show": 2,
-    "phase": [
-      "abschlag",
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Slap",
-      "de": "Slap"
-    },
-    "aka": [
-      "Schiaffo"
-    ],
-    "desc": {
-      "en": "Hold the towel like the oblique flag, hands apart on the same edge. Lift it over the head and slap it down across the front, so it cracks flat towards the guests; let it swing back and repeat (about one slap per second).",
-      "de": "Das Tuch wie bei der schrägen Fahne halten, die Hände auseinander an derselben Kante. Über den Kopf heben und vorne quer nach unten schlagen, sodass es flach zu den Gästen knallt; zurückschwingen lassen und wiederholen (etwa ein Schlag pro Sekunde)."
-    },
-    "use": {
-      "en": "Accents and heat pushes.",
-      "de": "Akzente und Hitzestöße."
-    },
-    "related": [
-      "Whip crack",
-      "Tennis smash"
-    ],
-    "demo": {
-      "kind": "keys",
-      "grip": "vertical",
-      "speed": 1.0,
-      "source": "Aufguss.it 26 Slaps, watched and keyframed by hand",
-      "keys": [
-        [
-          0.0,
-          [
-            -0.3,
-            1.75,
-            0.25
-          ],
-          [
-            -0.12,
-            1.15,
-            0.25
-          ]
-        ],
-        [
-          0.28,
-          [
-            0.08,
-            2.0,
-            0.05
-          ],
-          [
-            -0.02,
-            1.6,
-            0.12
-          ]
-        ],
-        [
-          0.42,
-          [
-            0.38,
-            1.45,
-            0.5
-          ],
-          [
-            0.18,
-            1.05,
-            0.42
-          ]
-        ],
-        [
-          0.6,
-          [
-            0.15,
-            1.3,
-            0.4
-          ],
-          [
-            0.02,
-            0.95,
-            0.32
-          ]
-        ],
-        [
-          0.8,
-          [
-            -0.2,
-            1.5,
-            0.3
-          ],
-          [
-            -0.12,
-            1.0,
-            0.28
-          ]
-        ]
-      ]
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=RTUyyz0JPLE",
-        "title": "Aufguss.it 26 – Slaps"
-      }
-    ],
-    "clip": {
-      "id": "RTUyyz0JPLE",
-      "start": 34.0,
-      "end": 36.0,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 21,
-    "id": "throw-catch",
-    "code": "T1",
-    "level": 2,
-    "family": "throw",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Throw and catch",
-      "de": "Werfen und Fangen"
-    },
-    "aka": [
-      "Toss"
-    ],
-    "desc": {
-      "en": "Easy throws: from two hands to one, from one hand to the other. Dropping the towel costs points at championships.",
-      "de": "Einfache Würfe: von zwei Händen in eine, von einer Hand in die andere. Ein fallendes Tuch kostet bei Meisterschaften Punkte."
-    },
-    "use": {
-      "en": "Show effect early in the infusion, while it's not too hot yet.",
-      "de": "Show-Effekt früh im Aufguss, solange es noch nicht zu heiß ist."
-    },
-    "related": [
-      "Color guard tosses",
-      "Ribbon échappé",
-      "Frisbee",
-      "Juggling"
-    ],
-    "demo": {
-      "kind": "throw",
-      "speed": 0.8
-    }
-  },
-  {
-    "no": 22,
-    "id": "affenschaukel",
-    "code": "F?",
-    "level": 2,
-    "family": "sweep",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Monkey swing",
-      "de": "Affenschaukel"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Named among the classic techniques. (Description to verify.)",
-      "de": "Unter den klassischen Techniken genannt. (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "related": [],
-    "demo": {
-      "kind": "sweep",
-      "speed": 0.8
-    }
-  },
-  {
-    "no": 23,
-    "id": "libelle",
-    "code": "R?·2T",
-    "level": 2,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 2,
-    "air": 2,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Dragonfly",
-      "de": "Libelle"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Event technique (teaching video series no. 12). (Description to verify.)",
-      "de": "Event-Technik (Lernvideo-Reihe Nr. 12). (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "related": [],
-    "demo": {
-      "kind": "rotate",
-      "plane": "horizontal",
-      "speed": 1.3,
-      "twoTowels": true
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=AhzU6AE06rI",
-        "title": "Event-Aufgüsse Lernvideo Nr. 12 – Libelle"
-      }
-    ]
-  },
-  {
-    "no": 24,
-    "id": "raute",
-    "code": "X?",
-    "level": 2,
-    "family": "eight",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Diamond",
-      "de": "Raute"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Event technique (teaching video series no. 13). (Description to verify.)",
-      "de": "Event-Technik (Lernvideo-Reihe Nr. 13). (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "related": [],
-    "demo": {
-      "kind": "eight",
-      "speed": 0.9
-    }
-  },
-  {
-    "no": 25,
-    "id": "flag-to-back",
-    "code": "F5",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "related": [],
-    "aka": [
-      "Rotazione a bandiera fino alla schiena"
-    ],
-    "videos": [],
-    "level": 2,
-    "family": "sweep",
-    "name": {
-      "en": "Flag rotation to the back",
-      "de": "Fahnen-Drehung bis zum Rücken"
-    },
-    "desc": {
-      "en": "A flag movement where the towel rotates all the way to your back, using the arms from behind to move air around the heater. (Details to verify.)",
-      "de": "Eine Fahnenbewegung, bei der das Tuch bis zum Rücken dreht und die Arme von hinten Luft um den Ofen bewegen. (Details noch prüfen.)"
-    },
-    "use": {
-      "en": "Moves air around the heater.",
-      "de": "Bewegt Luft um den Ofen herum."
-    },
-    "demo": {
-      "kind": "sweep",
-      "speed": 0.9
-    }
-  },
-  {
-    "no": 26,
-    "id": "double-pizza",
-    "code": "P1·2T",
-    "level": 3,
-    "family": "flatspin",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 2,
-    "air": 2,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Double pizza",
-      "de": "Doppel-Pizza"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Pizza with two towels at once. (Details to verify.)",
-      "de": "Pizza mit zwei Tüchern gleichzeitig. (Details noch prüfen.)"
-    },
-    "use": {
-      "en": "Show highlight.",
-      "de": "Show-Höhepunkt."
-    },
-    "related": [
-      "Poi butterfly",
-      "Double plate spinning"
-    ],
-    "demo": {
-      "kind": "flatspin",
-      "speed": 1.6,
-      "twoTowels": true
-    }
-  },
-  {
-    "no": 27,
-    "id": "super-eight",
-    "code": "X1·XL",
-    "level": 3,
-    "family": "eight",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 2,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Super eight",
-      "de": "Super-Acht"
-    },
-    "aka": [
-      "Super 8",
-      "Super Otto"
-    ],
-    "desc": {
-      "en": "Aufguss.it version: a big towel held at one end, swung in a huge sideways figure eight. One loop on each side of the body: up across the front past the head, down on the outside. Elsewhere 'Super eight' also means two smaller towels in figure eights, one hand half a turn behind. To decide: which one we call Super 8.",
-      "de": "Version von Aufguss.it: ein großes Tuch an einem Ende gehalten und in einer riesigen liegenden Acht geschwungen. Je eine Schleife auf jeder Körperseite: vorne am Kopf vorbei nach oben, außen nach unten. Anderswo heißt „Super-Acht“ auch: zwei kleinere Tücher in Achten, eine Hand eine halbe Drehung hinterher. Zu entscheiden: was wir Super 8 nennen."
-    },
-    "use": {
-      "en": "Show highlight with lots of air.",
-      "de": "Show-Höhepunkt mit viel Luft."
-    },
-    "related": [
-      "Poi split-time figure eight",
-      "Double nunchaku"
-    ],
-    "demo": {
-      "kind": "keys",
-      "grip": "corner",
-      "big": true,
-      "speed": 0.55,
-      "source": "Aufguss.it 9 Super 8, watched and keyframed by hand",
-      "keys": [
-        [
-          0.0,
-          [
-            0.05,
-            1.72,
-            0.44
-          ],
-          null
-        ],
-        [
-          0.0833,
-          [
-            0.26,
-            1.962,
-            0.385
-          ],
-          null
-        ],
-        [
-          0.1667,
-          [
-            0.414,
-            1.962,
-            0.275
-          ],
-          null
-        ],
-        [
-          0.25,
-          [
-            0.47,
-            1.72,
-            0.22
-          ],
-          null
-        ],
-        [
-          0.3333,
-          [
-            0.414,
-            1.478,
-            0.275
-          ],
-          null
-        ],
-        [
-          0.4167,
-          [
-            0.26,
-            1.478,
-            0.385
-          ],
-          null
-        ],
-        [
-          0.5,
-          [
-            0.05,
-            1.72,
-            0.44
-          ],
-          null
-        ],
-        [
-          0.5833,
-          [
-            -0.16,
-            1.962,
-            0.385
-          ],
-          null
-        ],
-        [
-          0.6667,
-          [
-            -0.314,
-            1.962,
-            0.275
-          ],
-          null
-        ],
-        [
-          0.75,
-          [
-            -0.37,
-            1.72,
-            0.22
-          ],
-          null
-        ],
-        [
-          0.8333,
-          [
-            -0.314,
-            1.478,
-            0.275
-          ],
-          null
-        ],
-        [
-          0.9167,
-          [
-            -0.16,
-            1.478,
-            0.385
-          ],
-          null
-        ]
-      ]
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=Un7K5BZAVz8",
-        "title": "Aufguss.it 9 – Super 8"
-      }
-    ],
-    "clip": {
-      "id": "Un7K5BZAVz8",
-      "start": 32.8,
-      "end": 35.2,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 28,
-    "id": "japanese-snake",
-    "code": "W3",
-    "level": 3,
-    "family": "wave",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 2,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Japanese snake",
-      "de": "Japanische Schlange"
-    },
-    "aka": [],
-    "desc": {
-      "en": "A set sequence: the rolled towel is released, each hand holds two corners, the arms swing sideways and back and unroll the towel into a double pizza. Towel size matters.",
-      "de": "Eine feste Abfolge: Das gerollte Tuch wird freigegeben, jede Hand hält zwei Ecken, die Arme schwingen seitlich und zurück und rollen das Tuch zu einer Doppel-Pizza aus. Die Tuchgröße ist entscheidend."
-    },
-    "use": {
-      "en": "Show only; not for classic or meditative infusions.",
-      "de": "Nur Show; nicht für klassische oder meditative Aufgüsse."
-    },
-    "related": [
-      "Ribbon snakes",
-      "Water sleeves"
-    ],
-    "demo": {
-      "kind": "wave",
-      "speed": 1
-    }
-  },
-  {
-    "no": 29,
-    "id": "snake",
-    "code": "W2",
-    "level": 3,
-    "family": "wave",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Snake",
-      "de": "Schlange"
-    },
-    "aka": [],
-    "desc": {
-      "en": "An undulating wave of the towel in front of the body.",
-      "de": "Eine wellenförmige Bewegung des Tuchs vor dem Körper."
-    },
-    "use": {
-      "en": "Show element.",
-      "de": "Show-Element."
-    },
-    "related": [
-      "Ribbon snakes"
-    ],
-    "demo": {
-      "kind": "wave",
-      "speed": 1.1,
-      "oneHand": true
-    }
-  },
-  {
-    "no": 30,
-    "id": "angelo",
-    "code": "X4",
-    "level": 3,
-    "family": "eight",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 2,
-    "air": 2,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Angel wings",
-      "de": "Engelsflügel (Angelo)"
-    },
-    "aka": [
-      "Angelo",
-      "Angel wings",
-      "Skrzydła anioła (PL)",
-      "Tecnica a infinito"
-    ],
-    "desc": {
-      "en": "The towel is opened at the shoulder and unrolls like a wing as you move. Its path draws an infinity sign (∞). Often with two towels.",
-      "de": "Das Tuch wird an der Schulter geöffnet und rollt sich in der Bewegung wie ein Flügel aus. Die Bahn zeichnet ein Unendlich-Zeichen (∞). Oft mit zwei Tüchern."
-    },
-    "use": {
-      "en": "Show element.",
-      "de": "Show-Element."
-    },
-    "related": [
-      "Poi butterfly"
-    ],
-    "demo": {
-      "kind": "sweep",
-      "speed": 0.9,
-      "twoTowels": true
-    }
-  },
-  {
-    "no": 31,
-    "id": "disco",
-    "code": "R?",
-    "level": 3,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Disco",
-      "de": "Disco"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Modern technique, dance-style. (Details to verify.)",
-      "de": "Moderne Technik im Tanzstil. (Details noch prüfen.)"
-    },
-    "use": {
-      "en": "Show element.",
-      "de": "Show-Element."
-    },
-    "related": [
-      "Disco dance"
-    ],
-    "demo": {
-      "kind": "rotate",
-      "plane": "tilted",
-      "speed": 1.3
-    }
-  },
-  {
-    "no": 32,
-    "id": "around-the-moon",
-    "code": "T2",
-    "level": 3,
-    "family": "throw",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Around the moon / sun",
-      "de": "Um den Mond / die Sonne"
-    },
-    "aka": [],
-    "desc": {
-      "en": "A toss and catch with a turn; seen at the world championships. (Details to verify.)",
-      "de": "Wurf und Fang mit Drehung; bei der WM gesehen. (Details noch prüfen.)"
-    },
-    "use": {
-      "en": "Show highlight.",
-      "de": "Show-Höhepunkt."
-    },
-    "related": [
-      "Color guard flip toss"
-    ],
-    "demo": {
-      "kind": "throw",
-      "speed": 0.8,
-      "spin": true
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
-        "title": "Show Aufguss: advanced towel waving techniques"
-      }
-    ]
-  },
-  {
-    "no": 33,
-    "id": "dirty-copter",
-    "code": "R4",
-    "level": 3,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 2,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Dirty copter",
-      "de": "Dirty Copter"
-    },
-    "aka": [],
-    "desc": {
-      "en": "A helicopter that rescues a towel that has folded on itself, so you keep momentum and look good.",
-      "de": "Ein Hubschrauber, der ein in sich zusammengefallenes Tuch rettet, damit der Schwung bleibt."
-    },
-    "use": {
-      "en": "Recovery move inside flows.",
-      "de": "Rettungsbewegung in Flows."
-    },
-    "related": [],
-    "demo": {
-      "kind": "rotate",
-      "plane": "horizontal",
-      "speed": 1.5
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
-        "title": "The Dirty copter (+ tier list)"
-      }
-    ]
-  },
-  {
-    "no": 34,
-    "id": "maikaefer",
-    "code": "R?·2T",
-    "level": 3,
-    "family": "rotation",
-    "tool": "towel",
-    "hands": 2,
-    "towels": 2,
-    "air": 2,
-    "heat": 2,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "name": {
-      "en": "Cockchafer",
-      "de": "Maikäfer"
-    },
-    "aka": [],
-    "desc": {
-      "en": "Show technique (teaching video series no. 28). (Description to verify.)",
-      "de": "Show-Technik (Lernvideo-Reihe Nr. 28). (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "related": [],
-    "demo": {
-      "kind": "rotate",
-      "plane": "wall",
-      "speed": 1.2,
-      "twoTowels": true
-    },
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=LuS99UsRARs",
-        "title": "Show-Aufgüsse Lernvideo Nr. 28 – Maikäfer"
-      }
-    ]
-  },
-  {
-    "no": 35,
-    "id": "big-towel",
-    "code": "F1·XL",
-    "level": 3,
-    "family": "sweep",
-    "tool": "big towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 3,
-    "show": 2,
-    "phase": [
-      "distribute",
-      "peak"
-    ],
-    "status": "described",
-    "name": {
-      "en": "Big towel (150×100)",
-      "de": "Großes Tuch (150×100)"
-    },
-    "aka": [],
-    "desc": {
-      "en": "The same techniques with a large towel: more strength and body movement, more air.",
-      "de": "Dieselben Techniken mit großem Tuch: mehr Kraft und Körpereinsatz, mehr Luft."
-    },
-    "use": {
-      "en": "Big saunas.",
-      "de": "Große Saunen."
-    },
-    "related": [
-      "Sbandieratori"
-    ],
-    "demo": {
-      "kind": "sweep",
-      "speed": 0.8,
-      "big": true
-    }
-  },
-  {
-    "no": 36,
-    "id": "twirl",
-    "code": "D1",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "related": [
-      "Ballet pirouette (spotting)",
-      "Baton twirling"
-    ],
-    "aka": [
-      "Piroetta"
-    ],
-    "videos": [],
-    "level": 3,
-    "family": "pass",
-    "name": {
-      "en": "Twirl (pirouette)",
-      "de": "Pirouette (Twirl)"
-    },
-    "desc": {
-      "en": "You turn your body once around while the towel keeps flying; one hand ends up behind your back. Base for the combined moves Twirl Angel and Twirl Pizza.",
-      "de": "Du drehst dich einmal um dich selbst, während das Tuch weiterfliegt; eine Hand landet hinter dem Rücken. Grundlage für die Kombinationen Twirl-Engel und Twirl-Pizza."
-    },
-    "use": {
-      "en": "Show only.",
-      "de": "Nur Show."
-    },
-    "demo": {
-      "kind": "rotate",
-      "plane": "horizontal",
-      "speed": 1.4
-    }
-  },
-  {
-    "no": 37,
-    "id": "twirl-angel",
-    "code": "D1+X4",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "related": [],
-    "aka": [
-      "Angelo – Piroetta"
-    ],
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=_FGsVbxjGh8",
-        "title": "Aufguss.it 15 – Twirl Angel"
-      }
-    ],
-    "level": 3,
-    "family": "pass",
-    "name": {
-      "en": "Twirl angel",
-      "de": "Twirl-Engel"
-    },
-    "desc": {
-      "en": "Hold two adjacent corners at your side: one hand at the chest, the other arm stretched out like a wing. Turn your whole body once around (a twirl) and keep the towel open, so it flies flat around you. Spot like a dancer so you don't get dizzy (tutorial: difficulty ++, air ++).",
-      "de": "Zwei benachbarte Ecken an der Seite halten: eine Hand an der Brust, der andere Arm ausgestreckt wie ein Flügel. Den ganzen Körper einmal herumdrehen (Twirl) und das Tuch offen halten, sodass es flach um dich fliegt. Mit dem Blick einen Punkt fixieren wie beim Tanzen, damit dir nicht schwindlig wird (Tutorial: Schwierigkeit ++, Luft ++)."
-    },
-    "use": {
-      "en": "Very showy; for show infusions only.",
-      "de": "Sehr showreich; nur für Show-Aufgüsse."
-    },
-    "demo": {
-      "kind": "keys",
-      "grip": "spread",
-      "speed": 0.6,
-      "spin": 1,
-      "cloth": [
-        0.85,
-        0.6
-      ],
-      "source": "Aufguss.it 15 Twirl Angel, watched and keyframed by hand",
-      "keys": [
-        [
-          0.0,
-          [
-            0.55,
-            1.5,
-            0.1
-          ],
-          [
-            0.05,
-            1.38,
-            0.25
-          ]
-        ],
-        [
-          0.5,
-          [
-            0.56,
-            1.56,
-            0.05
-          ],
-          [
-            0.06,
-            1.42,
-            0.22
-          ]
-        ]
-      ]
-    },
-    "clip": {
-      "id": "_FGsVbxjGh8",
-      "start": 43.8,
-      "end": 46.0,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 38,
-    "id": "twirl-pizza",
-    "code": "D1+P1",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "related": [],
-    "aka": [
-      "Piroetta – Pizza"
-    ],
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=n60EEXnAYhc",
-        "title": "Aufguss.it 17 – Twirl Pizza"
-      }
-    ],
-    "level": 3,
-    "family": "flatspin",
-    "name": {
-      "en": "Twirl pizza",
-      "de": "Twirl-Pizza"
-    },
-    "desc": {
-      "en": "Start like the oblique flag at your side, two adjacent corners. Turn your whole body once around and let the towel spin flat around you at shoulder height like a pizza; finish facing the guests with the towel spread overhead, then let it drop in front.",
-      "de": "Wie die schräge Fahne an der Seite beginnen, zwei benachbarte Ecken. Den ganzen Körper einmal herumdrehen und das Tuch auf Schulterhöhe flach um dich kreisen lassen wie eine Pizza; zu den Gästen gewandt mit dem Tuch ausgebreitet über dem Kopf enden, dann vorne fallen lassen."
-    },
-    "use": {
-      "en": "Show only.",
-      "de": "Nur Show."
-    },
-    "demo": {
-      "kind": "keys",
-      "grip": "spread",
-      "speed": 0.5,
-      "spin": 1,
-      "cloth": [
-        0.85,
-        0.65
-      ],
-      "source": "Aufguss.it 17 Twirl Pizza, watched and keyframed by hand",
-      "keys": [
-        [
-          0.0,
-          [
-            0.45,
-            1.6,
-            0.1
-          ],
-          [
-            0.05,
-            1.45,
-            0.25
-          ]
-        ],
-        [
-          0.45,
-          [
-            0.5,
-            1.82,
-            0.05
-          ],
-          [
-            0.1,
-            1.7,
-            0.2
-          ]
-        ],
-        [
-          0.78,
-          [
-            0.3,
-            2.0,
-            0.0
-          ],
-          [
-            -0.3,
-            2.0,
-            0.0
-          ]
-        ],
-        [
-          0.92,
-          [
-            0.42,
-            1.62,
-            0.12
-          ],
-          [
-            0.02,
-            1.47,
-            0.24
-          ]
-        ]
-      ]
-    },
-    "clip": {
-      "id": "n60EEXnAYhc",
-      "start": 30.0,
-      "end": 37.0,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 39,
-    "id": "open-close-big",
-    "code": "W1·XL",
-    "tool": "big towel",
-    "hands": 2,
-    "towels": 1,
-    "air": 3,
-    "heat": 2,
-    "show": 2,
-    "phase": [
-      "distribute"
-    ],
-    "status": "described",
-    "related": [],
-    "aka": [],
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=rDgSMBsU1sg",
-        "title": "Aufguss.it 51 – Open & Close big towel"
-      }
-    ],
-    "level": 3,
-    "family": "wave",
-    "name": {
-      "en": "Open & close (big towel)",
-      "de": "Öffnen & Schließen (großes Tuch)"
-    },
-    "desc": {
-      "en": "Big towel, both hands on one edge, beside the body. Open it up into a full vertical sheet, flip it flat like a tabletop, sweep it low and gather it again, then repeat. The big surface pushes a lot of air sideways along the benches.",
-      "de": "Großes Tuch, beide Hände an einer Kante, neben dem Körper. Zu einer vollen senkrechten Fläche öffnen, flach wie eine Tischplatte kippen, tief durchziehen und wieder sammeln, dann wiederholen. Die große Fläche schiebt viel Luft seitlich an den Bänken entlang."
-    },
-    "use": {
-      "en": "Moves a lot of air with elegance.",
-      "de": "Bewegt viel Luft mit Eleganz."
-    },
-    "demo": {
-      "kind": "keys",
-      "grip": "spread",
-      "speed": 0.8,
-      "cloth": [
-        0.72,
-        1.0
-      ],
-      "source": "Aufguss.it 51 Open&Close big towel, watched and keyframed by hand",
-      "keys": [
-        [
-          0.0,
-          [
-            0.05,
-            1.25,
-            0.25
-          ],
-          [
-            -0.5,
-            1.2,
-            0.25
-          ]
-        ],
-        [
-          0.2,
-          [
-            0.1,
-            1.85,
-            0.15
-          ],
-          [
-            -0.58,
-            1.75,
-            0.1
-          ]
-        ],
-        [
-          0.38,
-          [
-            0.12,
-            1.7,
-            0.6
-          ],
-          [
-            -0.55,
-            1.6,
-            0.55
-          ]
-        ],
-        [
-          0.6,
-          [
-            0.05,
-            1.15,
-            0.5
-          ],
-          [
-            -0.58,
-            1.1,
-            0.4
-          ]
-        ],
-        [
-          0.82,
-          [
-            0.0,
-            1.2,
-            0.3
-          ],
-          [
-            -0.48,
-            1.15,
-            0.28
-          ]
-        ]
-      ]
-    },
-    "clip": {
-      "id": "rDgSMBsU1sg",
-      "start": 44.8,
-      "end": 46.8,
-      "credit": "Aufguss.it",
-      "check": true
-    }
-  },
-  {
-    "no": 40,
-    "id": "finger-twirl",
-    "code": "P2",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "related": [],
-    "aka": [],
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=J5-KKZZsc7M",
-        "title": "Finger twirl – Aufguss waving (with slow motion)"
-      }
-    ],
-    "level": 3,
-    "family": "flatspin",
-    "name": {
-      "en": "Finger twirl",
-      "de": "Finger-Twirl"
-    },
-    "desc": {
-      "en": "The towel is spun on the fingers. (Details to verify.)",
-      "de": "Das Tuch wird auf den Fingern gedreht. (Details noch prüfen.)"
-    },
-    "use": {
-      "en": "Show element.",
-      "de": "Show-Element."
-    },
-    "demo": {
-      "kind": "flatspin",
-      "speed": 1.8
-    }
-  },
-  {
-    "no": 41,
-    "id": "curls",
-    "code": "W?",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "related": [],
-    "aka": [],
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
-        "title": "The Dirty copter (+ tier list)"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
-        "title": "Show Aufguss: advanced techniques"
-      }
-    ],
-    "level": 3,
-    "family": "wave",
-    "name": {
-      "en": "Curls",
-      "de": "Curls"
-    },
-    "desc": {
-      "en": "Named in the advanced tier list. (Description to verify.)",
-      "de": "In der Profi-Rangliste genannt. (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "demo": {
-      "kind": "wave",
-      "speed": 1
-    }
-  },
-  {
-    "no": 42,
-    "id": "flips",
-    "code": "T?",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "related": [],
-    "aka": [],
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
-        "title": "The Dirty copter (+ tier list)"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
-        "title": "Show Aufguss: advanced techniques"
-      }
-    ],
-    "level": 3,
-    "family": "throw",
-    "name": {
-      "en": "Flips",
-      "de": "Flips"
-    },
-    "desc": {
-      "en": "Named in the advanced tier list. (Description to verify.)",
-      "de": "In der Profi-Rangliste genannt. (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "demo": {
-      "kind": "throw",
-      "speed": 1
-    }
-  },
-  {
-    "no": 43,
-    "id": "fishing",
-    "code": "S?",
-    "tool": "towel",
-    "hands": 1,
-    "towels": 1,
-    "air": 1,
-    "heat": 1,
-    "show": 3,
-    "phase": [
-      "distribute"
-    ],
-    "status": "named",
-    "related": [],
-    "aka": [],
-    "videos": [
-      {
-        "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
-        "title": "The Dirty copter (+ tier list)"
-      },
-      {
-        "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
-        "title": "Show Aufguss: advanced techniques"
-      }
-    ],
-    "level": 3,
-    "family": "whip",
-    "name": {
-      "en": "Fishing",
-      "de": "Angeln (Fishing)"
-    },
-    "desc": {
-      "en": "Named in the advanced tier list. (Description to verify.)",
-      "de": "In der Profi-Rangliste genannt. (Beschreibung noch prüfen.)"
-    },
-    "use": {
-      "en": "To verify.",
-      "de": "Noch prüfen."
-    },
-    "demo": {
-      "kind": "whip",
-      "speed": 1
-    }
+  "clip": {
+   "id": "uqz_wpzrpvA",
+   "start": 37.8,
+   "end": 40.9,
+   "credit": "Aufguss.it",
+   "check": true
   }
+ },
+ {
+  "no": 2,
+  "id": "side-open",
+  "code": "S2",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Side open and collect",
+   "de": "Seitlich öffnen und sammeln"
+  },
+  "aka": [
+   "Lesson 3 and 4 (no name) (Bogdan)",
+   "Wave ? (Loylymasters, by name only)"
+  ],
+  "desc": {
+   "en": "From a collected towel at the side, open, pass behind the back, open on the other side. Two pops. Single or double.",
+   "de": "Aus dem gesammelten Tuch an der Seite öffnen, hinter dem Rücken vorbei, auf der anderen Seite öffnen. Zwei „Plopps“. Einfach oder doppelt."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ⌒D mirror",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=6Nb6QPIW5V4",
+    "title": "Bogdan Albu, lesson 3"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=nndLmsA3hSQ",
+    "title": "Bogdan Albu, lesson 4"
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "id": "half-stroke",
+  "code": "S3",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Fast half-stroke",
+   "de": "Schneller halber Schlag"
+  },
+  "aka": [
+   "Lesson 5 (no name) (Bogdan)",
+   "Shortened Parachute ? (Loylymasters, by name only)",
+   "Beats ? (Loylymasters, by name only)"
+  ],
+  "desc": {
+   "en": "The stroke stops at mid height and opens there. Faster air, fits the beats of the music.",
+   "de": "Der Schlag stoppt auf halber Höhe und öffnet sich dort. Schnellere Luft, passt auf die Beats der Musik."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ⌒S mirror, stop",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "ACCENT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=xCWftOGsx88",
+    "title": "Bogdan Albu, lesson 5"
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "id": "delphin",
+  "code": "S4",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Dolphin",
+   "de": "Delphin"
+  },
+  "aka": [
+   "Delphin (Visar B)",
+   "Dolphin (app)"
+  ],
+  "desc": {
+   "en": "Continuous loop: up over the head, forward and down with a snap toward the guests, scoop back up. A heat strike, effectiveness 4 of 5.",
+   "de": "Durchgehende Schleife: über den Kopf, nach vorn unten mit einem Schnapp zu den Gästen, wieder hochschaufeln. Ein Abschlag, Wirkung 4 von 5."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ○S mirror",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "LOOP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=6SD0Dz3Vm2c",
+    "title": "Visar B, Classic 4: Delphin"
+   }
+  ]
+ },
+ {
+  "no": 5,
+  "id": "bagger",
+  "code": "S5",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Excavator",
+   "de": "Bagger"
+  },
+  "aka": [
+   "Bagger (Visar B)",
+   "Shovel, Pala ? (Aufguss.it)"
+  ],
+  "desc": {
+   "en": "The dolphin loop with a smaller, folded towel in front of face and chest.",
+   "de": "Die Delphin-Schleife mit kleinerem, gefaltetem Tuch vor Gesicht und Brust."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "H·CC ○S mirror",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "delphin",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=hMbukTAlwkI",
+    "title": "Visar B, Event 7: Bagger (excavator)"
+   }
+  ]
+ },
+ {
+  "no": 6,
+  "id": "holzfaeller",
+  "code": "S6",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Lumberjack",
+   "de": "Holzfäller"
+  },
+  "aka": [
+   "Lumberjack (app, Aufguss.it)",
+   "Holzfäller (app (DE))"
+  ],
+  "desc": {
+   "en": "Swing back over the head and chop. AUFGUSS Now 17 names the fist grip as right for these strong winds.",
+   "de": "Über den Kopf zurückschwingen und hacken. Für solche kräftigen Winde passt der Faustgriff."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Wood chopping"
+  ],
+  "formal": "O·CC ⌒S mirror, stop",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "ACCENT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=f7coDy7PCqQ",
+    "title": "AUFGUSS Now #17"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=6dSv-wg8PXs",
+    "title": "Aufguss.it 22 – Lumberjack"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.5,
+   "source": "Aufguss.it 22 Lumberjack, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      0.25,
+      1,
+      0.35
+     ],
+     [
+      -0.25,
+      1,
+      0.35
+     ]
+    ],
+    [
+     0.18,
+     [
+      0.25,
+      1.5,
+      0.3
+     ],
+     [
+      -0.25,
+      1.5,
+      0.3
+     ]
+    ],
+    [
+     0.32,
+     [
+      0.22,
+      1.98,
+      0.02
+     ],
+     [
+      -0.22,
+      1.98,
+      0.02
+     ]
+    ],
+    [
+     0.46,
+     [
+      0.2,
+      1.72,
+      -0.2
+     ],
+     [
+      -0.2,
+      1.72,
+      -0.2
+     ]
+    ],
+    [
+     0.56,
+     [
+      0.22,
+      1.98,
+      0.02
+     ],
+     [
+      -0.22,
+      1.98,
+      0.02
+     ]
+    ],
+    [
+     0.72,
+     [
+      0.25,
+      1.4,
+      0.55
+     ],
+     [
+      -0.25,
+      1.4,
+      0.55
+     ]
+    ],
+    [
+     0.84,
+     [
+      0.25,
+      1.02,
+      0.45
+     ],
+     [
+      -0.25,
+      1.02,
+      0.45
+     ]
+    ]
+   ]
+  },
+  "clip": {
+   "id": "6dSv-wg8PXs",
+   "start": 38.4,
+   "end": 40.8,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 7,
+  "id": "neppa",
+  "code": "S7",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Neppa strike",
+   "de": "Neppa-Schlag"
+  },
+  "aka": [
+   "熱波 (Neppa) (Japan)"
+  ],
+  "desc": {
+   "en": "The Japanese heat-wave stroke. Hooked grip with ring and little finger. A loop forms behind the back; flick it flat; lower the hands at the speed the towel falls.",
+   "de": "Der japanische Hitzewellen-Schlag. Hakengriff mit Ring- und kleinem Finger. Hinter dem Rücken bildet sich eine Schlaufe; flach ausschnippen; die Hände so schnell senken, wie das Tuch fällt."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC !S mirror, fist grip",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "holzfaeller",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=122-RbP8ThI",
+    "title": "Aufguss vs Neppa: grips and parachute (JP)"
+   }
+  ]
+ },
+ {
+  "no": 8,
+  "id": "comb",
+  "code": "S8",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 1,
+  "show": 1,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Comb",
+   "de": "Kamm"
+  },
+  "aka": [
+   "Comb (app, Aufguss.it, Loylymasters)",
+   "Kamm (app (DE))"
+  ],
+  "desc": {
+   "en": "Gather at the chest, snap the hands apart so the sheet bursts open.",
+   "de": "Vor der Brust sammeln, dann die Hände auseinanderschnappen, sodass das Tuch aufplatzt."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Reverse parachute"
+  ],
+  "formal": "O·CC hands apart",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=Nc-3e1x6XdE",
+    "title": "Loylymasters: Comb"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=pzGbE27Oh9s",
+    "title": "Aufguss.it 3 – Comb"
+   }
+  ],
+  "demo": {
+   "kind": "comb",
+   "speed": 0.9
+  },
+  "clip": {
+   "id": "pzGbE27Oh9s",
+   "start": 30.8,
+   "end": 32.8,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 9,
+  "id": "unfolding",
+  "code": "S9",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 1,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Unfolding",
+   "de": "Entfaltung"
+  },
+  "aka": [
+   "Unfolding (app)",
+   "Entfaltung (app (DE))"
+  ],
+  "desc": {
+   "en": "The spread towel goes round in front instead of reversing.",
+   "de": "Das gespannte Tuch läuft vorn im Kreis, statt umzukehren."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Chinese water sleeves",
+   "Ribbon snakes"
+  ],
+  "formal": "O·CC ○F mirror",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "LOOP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=r2BRLXQRSu4",
+    "title": "Aufguss.it 7 – Unfolding"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.75,
+   "source": "Aufguss.it 7 Unfolding, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      0.05,
+      1.1,
+      0.4
+     ],
+     [
+      -0.45,
+      1.08,
+      0.35
+     ]
+    ],
+    [
+     0.14,
+     [
+      0.2,
+      1.55,
+      0.32
+     ],
+     [
+      -0.25,
+      1.65,
+      0.25
+     ]
+    ],
+    [
+     0.3,
+     [
+      0.27,
+      2,
+      -0.05
+     ],
+     [
+      -0.22,
+      2,
+      -0.08
+     ]
+    ],
+    [
+     0.48,
+     [
+      0.22,
+      1.95,
+      0.1
+     ],
+     [
+      -0.25,
+      1.9,
+      0.08
+     ]
+    ],
+    [
+     0.66,
+     [
+      0,
+      1.6,
+      0.3
+     ],
+     [
+      -0.45,
+      1.35,
+      0.25
+     ]
+    ],
+    [
+     0.84,
+     [
+      -0.02,
+      1.2,
+      0.4
+     ],
+     [
+      -0.5,
+      1.1,
+      0.32
+     ]
+    ]
+   ],
+   "cloth": [
+    0.95,
+    0.75
+   ]
+  },
+  "clip": {
+   "id": "r2BRLXQRSu4",
+   "start": 44,
+   "end": 46.6,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 10,
+  "id": "fallschirm-vb",
+  "code": "S10",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Canopy circle",
+   "de": "Baldachin-Kreis"
+  },
+  "aka": [
+   "Fallschirm (Visar B)"
+  ],
+  "desc": {
+   "en": "Both arms up, the open towel circles above and behind the head like a canopy. Not the same as other schools' Parachute.",
+   "de": "Beide Arme oben, das offene Tuch kreist über und hinter dem Kopf wie ein Baldachin. Bei Visar B heißt das Fallschirm; andere Schulen meinen damit etwas anderes."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ○H mirror",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "unfolding",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=X_S23Le76TA",
+    "title": "Visar B, Event 18: Fallschirm (parachute)"
+   }
+  ]
+ },
+ {
+  "no": 11,
+  "id": "riesenrad",
+  "code": "S11",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Ferris wheel",
+   "de": "Riesenrad"
+  },
+  "aka": [
+   "Riesenrad (Visar B)"
+  ],
+  "desc": {
+   "en": "A diagonally folded towel held at both ends turns over in an upright plane above the head.",
+   "de": "Ein diagonal gefaltetes Tuch, an beiden Enden gehalten, dreht sich aufrecht über dem Kopf."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "D·CC ○ upright, overhead, mirror",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "fallschirm-vb",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=j2nqsGsHd-g",
+    "title": "Visar B, Event 20: Riesenrad (Ferris wheel)"
+   }
+  ]
+ },
+ {
+  "no": 12,
+  "id": "open-close-big",
+  "code": "S12",
+  "level": 3,
+  "family": "sail",
+  "tool": "big towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Open and close (big towel)",
+   "de": "Öffnen & Schließen (großes Tuch)"
+  },
+  "aka": [
+   "Open & close (app)",
+   "Öffnen & Schließen (app (DE))"
+  ],
+  "desc": {
+   "en": "Big towel, both hands on one edge, beside the body. Open it up into a full vertical sheet, flip it flat like a tabletop, sweep it low and gather it again, then repeat. The big surface pushes a lot of air sideways along the benches.",
+   "de": "Großes Tuch, beide Hände an einer Kante, neben dem Körper. Zu einer vollen senkrechten Fläche öffnen, flach wie eine Tischplatte kippen, tief durchziehen und wieder sammeln, dann wiederholen. Die große Fläche schiebt viel Luft seitlich an den Bänken entlang."
+  },
+  "use": {
+   "en": "Moves a lot of air with elegance.",
+   "de": "Bewegt viel Luft mit Eleganz."
+  },
+  "related": [],
+  "formal": "O·CC ○ beside, big",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "unfolding",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=rDgSMBsU1sg",
+    "title": "Aufguss.it 51 – Open & Close big towel"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.8,
+   "cloth": [
+    0.72,
+    1
+   ],
+   "source": "Aufguss.it 51 Open&Close big towel, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      0.05,
+      1.25,
+      0.25
+     ],
+     [
+      -0.5,
+      1.2,
+      0.25
+     ]
+    ],
+    [
+     0.2,
+     [
+      0.1,
+      1.85,
+      0.15
+     ],
+     [
+      -0.58,
+      1.75,
+      0.1
+     ]
+    ],
+    [
+     0.38,
+     [
+      0.12,
+      1.7,
+      0.6
+     ],
+     [
+      -0.55,
+      1.6,
+      0.55
+     ]
+    ],
+    [
+     0.6,
+     [
+      0.05,
+      1.15,
+      0.5
+     ],
+     [
+      -0.58,
+      1.1,
+      0.4
+     ]
+    ],
+    [
+     0.82,
+     [
+      0,
+      1.2,
+      0.3
+     ],
+     [
+      -0.48,
+      1.15,
+      0.28
+     ]
+    ]
+   ]
+  },
+  "clip": {
+   "id": "rDgSMBsU1sg",
+   "start": 44.8,
+   "end": 46.8,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 13,
+  "id": "flag",
+  "code": "S13",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Flag",
+   "de": "Fahne"
+  },
+  "aka": [
+   "Flag (Bogdan, Aufguss.it, Loylymasters)",
+   "フラッグ (Japan)",
+   "Fahne (DE)",
+   "Bandiera (IT)",
+   "Side flag (app)"
+  ],
+  "desc": {
+   "en": "One hand high, one low, the towel upright like a flag. Japan: a parachute done at the side; the upper hand leading gives a soft wind. One of the three basics there, with Parachute and Angel.",
+   "de": "Eine Hand oben, eine unten, das Tuch steht wie eine Fahne. In Japan: ein Fallschirm an der Seite; führt die obere Hand, wird der Wind weich. Dort eine der drei Grundtechniken."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Color guard flag",
+   "Sbandieratori",
+   "Fan dance"
+  ],
+  "formal": "O·CC ⌒ side, alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=7sdVOeogack",
+    "title": "Kechichi: Flag in 5 minutes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=8v8GQ9QxDtM",
+    "title": "Aufguss.it 2 – Flag (Zijslag)"
+   }
+  ],
+  "demo": {
+   "kind": "sweep",
+   "speed": 0.9
+  },
+  "clip": {
+   "id": "8v8GQ9QxDtM",
+   "start": 48,
+   "end": 54,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 14,
+  "id": "sail",
+  "code": "S14",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 1,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Sail",
+   "de": "Segel"
+  },
+  "aka": [
+   "Sail (app)",
+   "Segel (app (DE))"
+  ],
+  "desc": {
+   "en": "No source uses this name. Probably a slow flag.",
+   "de": "Diesen Namen nutzt keine Quelle. Vermutlich eine langsame Fahne."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Sailing",
+   "Tai chi cloud hands"
+  ],
+  "formal": "O·CC ⌒H alternate, slow",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "none",
+  "from": {
+   "id": "flag",
+   "op": "SCALE"
+  },
+  "videos": []
+ },
+ {
+  "no": 15,
+  "id": "slap",
+  "code": "S15",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 3,
+  "show": 2,
+  "phase": [
+   "abschlag",
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Slap",
+   "de": "Slap"
+  },
+  "aka": [
+   "Slap (app)"
+  ],
+  "desc": {
+   "en": "Hold the towel like the oblique flag, hands apart on the same edge. Lift it over the head and slap it down across the front, so it cracks flat towards the guests; let it swing back and repeat (about one slap per second).",
+   "de": "Das Tuch wie bei der schrägen Fahne halten, die Hände auseinander an derselben Kante. Über den Kopf heben und vorne quer nach unten schlagen, sodass es flach zu den Gästen knallt; zurückschwingen lassen und wiederholen (etwa ein Schlag pro Sekunde)."
+  },
+  "use": {
+   "en": "Accents and heat pushes.",
+   "de": "Akzente und Hitzestöße."
+  },
+  "related": [
+   "Whip crack",
+   "Tennis smash"
+  ],
+  "formal": "O·CC !D alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "flag",
+   "op": "ACCENT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=RTUyyz0JPLE",
+    "title": "Aufguss.it 26 – Slaps"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "vertical",
+   "speed": 1,
+   "source": "Aufguss.it 26 Slaps, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      -0.3,
+      1.75,
+      0.25
+     ],
+     [
+      -0.12,
+      1.15,
+      0.25
+     ]
+    ],
+    [
+     0.28,
+     [
+      0.08,
+      2,
+      0.05
+     ],
+     [
+      -0.02,
+      1.6,
+      0.12
+     ]
+    ],
+    [
+     0.42,
+     [
+      0.38,
+      1.45,
+      0.5
+     ],
+     [
+      0.18,
+      1.05,
+      0.42
+     ]
+    ],
+    [
+     0.6,
+     [
+      0.15,
+      1.3,
+      0.4
+     ],
+     [
+      0.02,
+      0.95,
+      0.32
+     ]
+    ],
+    [
+     0.8,
+     [
+      -0.2,
+      1.5,
+      0.3
+     ],
+     [
+      -0.12,
+      1,
+      0.28
+     ]
+    ]
+   ]
+  },
+  "clip": {
+   "id": "RTUyyz0JPLE",
+   "start": 34,
+   "end": 36,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 16,
+  "id": "flag-variants",
+  "code": "S16",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Flag with crossing hands",
+   "de": "Fahne mit kreuzenden Händen"
+  },
+  "aka": [
+   "The Flag: variations (Aufguss.it)",
+   "Flag variants (app)"
+  ],
+  "desc": {
+   "en": "Big arcs in front and overhead; the hands pass each other each cycle. Knees and torso carry it.",
+   "de": "Große Bögen vorn und über Kopf; die Hände gehen in jedem Zyklus aneinander vorbei. Knie und Rumpf tragen die Bewegung."
+  },
+  "use": {
+   "en": "Hands cross. Held as: two corners.",
+   "de": "Hände kreuzen. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Color guard drop spin",
+   "Sbandieratori"
+  ],
+  "formal": "O·CC ⌒F crossed",
+  "hold": "CC",
+  "rule": "crossed",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "flag",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=-7g1S3D1WPI",
+    "title": "Aufguss.it 6: The Flag: variations"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=8v8GQ9QxDtM",
+    "title": "Aufguss.it 2 – Flag (Double Flag)"
+   }
+  ],
+  "clip": {
+   "id": "8v8GQ9QxDtM",
+   "start": 34,
+   "end": 40,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 17,
+  "id": "flag-to-back",
+  "code": "S17",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Flag to the back",
+   "de": "Fahne bis zum Rücken"
+  },
+  "aka": [
+   "Flag rotation to the back (app)",
+   "Backwards Flag extended ? (Loylymasters, by name only)"
+  ],
+  "desc": {
+   "en": "A flag movement where the towel rotates all the way to your back, using the arms from behind to move air around the heater. (Details to verify.)",
+   "de": "Eine Fahnenbewegung, bei der das Tuch bis zum Rücken dreht und die Arme von hinten Luft um den Ofen bewegen. (Details noch prüfen.)"
+  },
+  "use": {
+   "en": "Moves air around the heater.",
+   "de": "Bewegt Luft um den Ofen herum."
+  },
+  "related": [],
+  "formal": "O·CC ⌒ wrap, alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "name",
+  "from": {
+   "id": "flag",
+   "op": "TURN"
+  },
+  "videos": []
+ },
+ {
+  "no": 18,
+  "id": "yin",
+  "code": "S18",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Yin",
+   "de": "Yin"
+  },
+  "aka": [
+   "Yin (Visar B)"
+  ],
+  "desc": {
+   "en": "One hand high while the other passes low at the hip, crossing diagonally and swapping each cycle.",
+   "de": "Eine Hand hoch, die andere tief an der Hüfte, diagonal kreuzend und in jedem Zyklus wechselnd."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ○D alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "delphin",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=fWU44po2WFw",
+    "title": "Visar B, Classic 5: Yin"
+   }
+  ]
+ },
+ {
+  "no": 19,
+  "id": "yang",
+  "code": "S19",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Yang",
+   "de": "Yang"
+  },
+  "aka": [
+   "Yang (Visar B)"
+  ],
+  "desc": {
+   "en": "The towel sweeps diagonally down and across the torso in a continuous eight.",
+   "de": "Das Tuch fährt diagonal über den Rumpf nach unten, in einer durchgehenden Acht."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ∞D alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "yin",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=C5WxYxshIMw",
+    "title": "Visar B, Classic 6: Yang"
+   }
+  ]
+ },
+ {
+  "no": 20,
+  "id": "x-swing",
+  "code": "S20",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "X swing",
+   "de": "X-Schwung"
+  },
+  "aka": [
+   "X (Nordic Health & Living)",
+   "X swing (app)",
+   "X-Schwung (app (DE))"
+  ],
+  "desc": {
+   "en": "Diagonal overhead sweeps that cross in front. In the Nordic videos it is the hub from which one-hand moves start and end.",
+   "de": "Diagonale Schwünge über Kopf, die sich vorn kreuzen. In den nordischen Videos der Knoten, an dem Einhand-Techniken beginnen und enden."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Nunchaku figure eight",
+   "Tennis forehand/backhand"
+  ],
+  "formal": "O·CC ∞D overhead, alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "flag",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=uC2O0l2fzgY",
+    "title": "Nordic Health & Living: X to one-hand transitions"
+   }
+  ]
+ },
+ {
+  "no": 21,
+  "id": "schmetterling",
+  "code": "S21",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Butterfly",
+   "de": "Schmetterling"
+  },
+  "aka": [
+   "Schmetterling (Visar B)"
+  ],
+  "desc": {
+   "en": "A lying eight in front of the body and beside the head.",
+   "de": "Eine liegende Acht vor dem Körper und neben dem Kopf."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ∞F alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "yang",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=tz8AydXR-NE",
+    "title": "Visar B, Event 11: Schmetterling (butterfly)"
+   }
+  ]
+ },
+ {
+  "no": 22,
+  "id": "libelle",
+  "code": "S22",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 2,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Dragonfly",
+   "de": "Libelle"
+  },
+  "aka": [
+   "Libelle (Visar B)",
+   "Dragonfly (app)"
+  ],
+  "desc": {
+   "en": "One towel, two hands, a wide eight across the front and overhead. The app had guessed two towels.",
+   "de": "Ein Tuch, zwei Hände, eine weite Acht vor dem Körper und über Kopf. Die App hatte zwei Tücher vermutet."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ∞H/D alternate, arms cross",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "schmetterling",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=AhzU6AE06rI",
+    "title": "Visar B, Event 12: Libelle (dragonfly)"
+   }
+  ]
+ },
+ {
+  "no": 23,
+  "id": "engel-vb",
+  "code": "S23",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Angel (behind the back)",
+   "de": "Engel (hinter dem Rücken)"
+  },
+  "aka": [
+   "Engel (Visar B)"
+  ],
+  "desc": {
+   "en": "One arm goes over the head and behind the back while the other sweeps down and out. A heat strike, effectiveness 5.",
+   "de": "Ein Arm geht über den Kopf und hinter den Rücken, der andere fährt nach unten außen. Ein Abschlag, Wirkung 5."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ⌒ wrap, alternate",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "flag",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=LIjxZXjWE4I",
+    "title": "Visar B, Event 10: Engel (angel)"
+   }
+  ]
+ },
+ {
+  "no": 24,
+  "id": "angelo",
+  "code": "S24",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Angel (pivot at the shoulder)",
+   "de": "Engel (Drehpunkt an der Schulter)"
+  },
+  "aka": [
+   "Angel (Aufguss.it, Loylymasters)",
+   "Angel wings (Bogdan, app)",
+   "エンジェル (Japan)",
+   "Engelsflügel (app (DE))"
+  ],
+  "desc": {
+   "en": "One hand rests on the opposite shoulder as a pivot; the other arm sweeps the open sheet forward. Then the other side. Give the first impulse, then follow the towel.",
+   "de": "Eine Hand liegt als Drehpunkt auf der gegenüberliegenden Schulter; der andere Arm schwingt das offene Tuch nach vorn. Dann die andere Seite. Den ersten Impuls geben, dann dem Tuch folgen."
+  },
+  "use": {
+   "en": "One hand holds, one leads. Held as: two corners.",
+   "de": "Eine Hand hält, eine führt. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Poi butterfly"
+  ],
+  "formal": "O·CC ⌒D anchor + lead",
+  "hold": "CC",
+  "rule": "anchor",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "flag",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=koMBFmkIC8s",
+    "title": "Aufguss.it 11: Angel"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=-2r3yqL0ecM",
+    "title": "Bogdan Albu, lesson 8"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=7TEES9A-Y0k",
+    "title": "Loylymasters: Angel v1"
+   }
+  ]
+ },
+ {
+  "no": 25,
+  "id": "achter",
+  "code": "S25",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Two-hand eight",
+   "de": "Zweihand-Acht"
+  },
+  "aka": [
+   "Achter, liegende Acht (Gerald Gärtner)"
+  ],
+  "desc": {
+   "en": "One hand holds, one hand leads. A spiral carries air from the floor up, with the sauna's own convection. His base for every two-hand strike.",
+   "de": "Eine Hand hält, eine führt. Eine Spirale trägt Luft von unten nach oben, mit der Thermik der Sauna. Gärtners Grundlage für alle Zweihand-Abschläge."
+  },
+  "use": {
+   "en": "One hand holds, one leads. Held as: two corners.",
+   "de": "Eine Hand hält, eine führt. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ∞ upright or lying, anchor + lead",
+  "hold": "CC",
+  "rule": "anchor",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "angelo",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=aH5VBpaSJsk",
+    "title": "Gerald Gärtner: Achter-Technik"
+   }
+  ]
+ },
+ {
+  "no": 26,
+  "id": "spirale",
+  "code": "S26",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 2,
+  "phase": [
+   "peak",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Spiral",
+   "de": "Spirale"
+  },
+  "aka": [
+   "Spirale (Visar B)"
+  ],
+  "desc": {
+   "en": "The hands circle over and under each other in a tight orbit in front of the face.",
+   "de": "Die Hände kreisen über- und untereinander in einer engen Bahn vor dem Gesicht."
+  },
+  "use": {
+   "en": "Hands cross. Held as: two corners.",
+   "de": "Hände kreuzen. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ○F crossed",
+  "hold": "CC",
+  "rule": "crossed",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "flag-variants",
+   "op": "LOOP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=dnbetFn41Sc",
+    "title": "Visar B, Event 9: Spirale"
+   }
+  ]
+ },
+ {
+  "no": 27,
+  "id": "shoulder-wrap",
+  "code": "S27",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Three-step shoulder wrap",
+   "de": "Schulterwickel in drei Schritten"
+  },
+  "aka": [
+   "Lesson 29 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Left hand to the right shoulder, head between the arms, arms twist and come back. Learn the one-hand version first.",
+   "de": "Linke Hand an die rechte Schulter, Kopf zwischen die Arme, Arme verdrehen und zurück. Zuerst die Einhand-Version lernen."
+  },
+  "use": {
+   "en": "Hands cross. Held as: two corners.",
+   "de": "Hände kreuzen. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC wrap, crossed",
+  "hold": "CC",
+  "rule": "crossed",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "engel-vb",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=mAvqJK5q2zE",
+    "title": "Bogdan Albu, lesson 29"
+   }
+  ]
+ },
+ {
+  "no": 28,
+  "id": "in-out",
+  "code": "S28",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "In and out sequences",
+   "de": "Rein-Raus-Folgen"
+  },
+  "aka": [
+   "Lessons 67 and 70 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Counted sequences of inside-out turns ending in a parachute. A clear stop and reverse; steps merge when fast.",
+   "de": "Gezählte Folgen von Innen-außen-Drehungen, die im Fallschirm enden. Klarer Stopp und Umkehr; schnell verschmelzen die Schritte."
+  },
+  "use": {
+   "en": "Hands cross. Held as: two corners.",
+   "de": "Hände kreuzen. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC in, out, up",
+  "hold": "CC",
+  "rule": "crossed",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shoulder-wrap",
+   "op": "SEQ"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=c5Mu5TYNUzo",
+    "title": "Bogdan Albu, lesson 67"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=1aUbaRbJuTA",
+    "title": "Bogdan Albu, lesson 70"
+   }
+  ]
+ },
+ {
+  "no": 29,
+  "id": "release-steer",
+  "code": "S29",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Release one corner and steer",
+   "de": "Eine Ecke loslassen und steuern"
+  },
+  "aka": [
+   "Lesson 30 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Let one corner go and keep the towel flat with the other hand alone by steering against the free corner. Catch the corner when it comes up.",
+   "de": "Eine Ecke loslassen und das Tuch mit der anderen Hand allein flach halten, indem man gegen die freie Ecke steuert. Die Ecke fangen, wenn sie hochkommt."
+  },
+  "use": {
+   "en": "One hand lets go and comes back. Held as: two corners.",
+   "de": "Eine Hand lässt los und kommt zurück. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC → C → CC",
+  "hold": "CC",
+  "rule": "bridge",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=bJynzrnMlaE",
+    "title": "Bogdan Albu, lesson 30"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=j_beh3NG9uQ",
+    "title": "Bogdan Albu, lesson 72"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=-lAOF23-B2U",
+    "title": "Bogdan Albu, lesson 73"
+   }
+  ]
+ },
+ {
+  "no": 30,
+  "id": "half-glitch",
+  "code": "S30",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Half-Glitch",
+   "de": "Half-Glitch"
+  },
+  "aka": [
+   "The Half-Glitch (Bogdan (his own))"
+  ],
+  "desc": {
+   "en": "In normal waving, let one corner go on the way up and catch it again as if nothing happened. A hand gesture makes it read as intended.",
+   "de": "Im normalen Wedeln auf dem Weg nach oben eine Ecke loslassen und wieder fangen, als wäre nichts gewesen. Eine Handgeste zeigt, dass es Absicht war."
+  },
+  "use": {
+   "en": "One hand lets go and comes back. Held as: two corners.",
+   "de": "Eine Hand lässt los und kommt zurück. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC → C → CC, mid-stroke",
+  "hold": "CC",
+  "rule": "bridge",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "release-steer",
+   "op": "ACCENT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=ONaIwb9vJe0",
+    "title": "Bogdan Albu, lesson 64"
+   }
+  ]
+ },
+ {
+  "no": 31,
+  "id": "resting",
+  "code": "S31",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 3,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Resting and connecting move",
+   "de": "Ruhe- und Verbindungsbewegung"
+  },
+  "aka": [
+   "Lesson 21 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Put extra speed on the towel on the way down; it opens and stays open, and you only follow. Used to connect moves and rest the arms.",
+   "de": "Auf dem Weg nach unten extra Tempo geben; das Tuch öffnet sich, bleibt offen, und man folgt nur. Verbindet Techniken und entlastet die Arme."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC, extra pressure down",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=VVU-nT7lNKQ",
+    "title": "Bogdan Albu, lesson 21"
+   }
+  ]
+ },
+ {
+  "no": 32,
+  "id": "twirl-angel",
+  "code": "S32",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Twirl angel",
+   "de": "Twirl-Engel"
+  },
+  "aka": [
+   "Twirl angel (app)"
+  ],
+  "desc": {
+   "en": "Hold two adjacent corners at your side: one hand at the chest, the other arm stretched out like a wing. Turn your whole body once around (a twirl) and keep the towel open, so it flies flat around you. Spot like a dancer so you don't get dizzy (tutorial: difficulty ++, air ++).",
+   "de": "Zwei benachbarte Ecken an der Seite halten: eine Hand an der Brust, der andere Arm ausgestreckt wie ein Flügel. Den ganzen Körper einmal herumdrehen (Twirl) und das Tuch offen halten, sodass es flach um dich fliegt. Mit dem Blick einen Punkt fixieren wie beim Tanzen, damit dir nicht schwindlig wird (Tutorial: Schwierigkeit ++, Luft ++)."
+  },
+  "use": {
+   "en": "Very showy; for show infusions only.",
+   "de": "Sehr showreich; nur für Show-Aufgüsse."
+  },
+  "related": [],
+  "formal": "O·CC + body turn",
+  "hold": "CC",
+  "rule": "anchor",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "angelo",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=_FGsVbxjGh8",
+    "title": "Aufguss.it 15 – Twirl Angel"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.6,
+   "spin": 1,
+   "cloth": [
+    0.85,
+    0.6
+   ],
+   "source": "Aufguss.it 15 Twirl Angel, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      0.55,
+      1.5,
+      0.1
+     ],
+     [
+      0.05,
+      1.38,
+      0.25
+     ]
+    ],
+    [
+     0.5,
+     [
+      0.56,
+      1.56,
+      0.05
+     ],
+     [
+      0.06,
+      1.42,
+      0.22
+     ]
+    ]
+   ]
+  },
+  "clip": {
+   "id": "_FGsVbxjGh8",
+   "start": 43.8,
+   "end": 46,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 33,
+  "id": "twirl-pizza",
+  "code": "S33",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Twirl pizza",
+   "de": "Twirl-Pizza"
+  },
+  "aka": [
+   "Twirl pizza (app)"
+  ],
+  "desc": {
+   "en": "Held at two corners throughout; the body turns. Looks like a pizza, is a sail.",
+   "de": "Die ganze Zeit an zwei Ecken gehalten; der Körper dreht sich. Sieht aus wie eine Pizza, ist ein Segel."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC ○H + body turn",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": {
+   "id": "fallschirm-vb",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=n60EEXnAYhc",
+    "title": "Aufguss.it 17 – Twirl Pizza"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.5,
+   "spin": 1,
+   "cloth": [
+    0.85,
+    0.65
+   ],
+   "source": "Aufguss.it 17 Twirl Pizza, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      0.45,
+      1.6,
+      0.1
+     ],
+     [
+      0.05,
+      1.45,
+      0.25
+     ]
+    ],
+    [
+     0.45,
+     [
+      0.5,
+      1.82,
+      0.05
+     ],
+     [
+      0.1,
+      1.7,
+      0.2
+     ]
+    ],
+    [
+     0.78,
+     [
+      0.3,
+      2,
+      0
+     ],
+     [
+      -0.3,
+      2,
+      0
+     ]
+    ],
+    [
+     0.92,
+     [
+      0.42,
+      1.62,
+      0.12
+     ],
+     [
+      0.02,
+      1.47,
+      0.24
+     ]
+    ]
+   ]
+  },
+  "clip": {
+   "id": "n60EEXnAYhc",
+   "start": 30,
+   "end": 37,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 34,
+  "id": "raute-bogen",
+  "code": "S34",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Diamond and bow",
+   "de": "Raute & Bogen"
+  },
+  "aka": [
+   "Raute & Bogen (Visar B)"
+  ],
+  "desc": {
+   "en": "Seen only in a vague description.",
+   "de": "Nur aus einer vagen Beschreibung bekannt."
+  },
+  "use": {
+   "en": "Hands take turns. Held as: two corners.",
+   "de": "Hände abwechselnd. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "O·CC angular sweeps",
+  "hold": "CC",
+  "rule": "alternate",
+  "state": "c2",
+  "source": "name",
+  "from": {
+   "id": "x-swing",
+   "op": "SEQ"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=nQKP7Xjs5O0",
+    "title": "Visar B, Event 22: Raute & Bogen (diamond & bow)"
+   }
+  ]
+ },
+ {
+  "no": 35,
+  "id": "spoon",
+  "code": "S35",
+  "level": 1,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Spoon",
+   "de": "Löffel"
+  },
+  "aka": [
+   "Spoon (app)",
+   "Löffel (app (DE))"
+  ],
+  "desc": {
+   "en": "No source found.",
+   "de": "Keine Quelle gefunden."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "?",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "none",
+  "from": {
+   "id": "shovel",
+   "op": "SEQ"
+  },
+  "videos": []
+ },
+ {
+  "no": 36,
+  "id": "affenschaukel",
+  "code": "S36",
+  "level": 2,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Monkey swing",
+   "de": "Affenschaukel"
+  },
+  "aka": [
+   "Monkey swing (app)",
+   "Affenschaukel (app (DE))"
+  ],
+  "desc": {
+   "en": "No source found.",
+   "de": "Keine Quelle gefunden."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [],
+  "formal": "?",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "none",
+  "from": null,
+  "videos": []
+ },
+ {
+  "no": 37,
+  "id": "fan",
+  "code": "S37",
+  "level": 1,
+  "family": "sail",
+  "tool": "fan",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "abschlag"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Fan and Welling",
+   "de": "Fächer und Welling"
+  },
+  "aka": [
+   "Fächer (DE)",
+   "Welling (W4) (Gerald Gärtner)",
+   "Sauna fan (app)"
+  ],
+  "desc": {
+   "en": "A continuous slow wave of air with no tear-off edge, always in one direction. Strokes from below bring cooler air. Also shown with a towel.",
+   "de": "Eine durchgehende, langsame Luftwelle ohne Abrisskante, immer in dieselbe Richtung. Schläge von unten bringen kühlere Luft. Geht auch mit dem Tuch."
+  },
+  "use": {
+   "en": "Hands together. Held as: two corners.",
+   "de": "Hände gemeinsam. Griff: Zwei Ecken."
+  },
+  "related": [
+   "Fan dance"
+  ],
+  "formal": "rigid fan, ⌒ or ∞, slow",
+  "hold": "CC",
+  "rule": "mirror",
+  "state": "c2",
+  "source": "sourced",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=h8GVdh-ZPWU",
+    "title": "Gerald Gärtner: W4 Welling"
+   }
+  ],
+  "demo": {
+   "kind": "fan",
+   "speed": 1.2
+  }
+ },
+ {
+  "no": 38,
+  "id": "propeller",
+  "code": "R1",
+  "level": 1,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "spread",
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Helicopter",
+   "de": "Helikopter"
+  },
+  "aka": [
+   "Helicopter (Bogdan, Aufguss.it, Canada)",
+   "Windmühle (Visar B)",
+   "Propeller / Hubschrauber (app)",
+   "Elicottero (IT)"
+  ],
+  "desc": {
+   "en": "Spreads scent and heat after pouring. The towel must not wrap around the hand: a counter-rotation in the wrist prevents it. The grip is a launch pad into the Pizza or the two-hand basics.",
+   "de": "Verteilt Duft und Hitze nach dem Aufguss. Das Tuch darf sich nicht um die Hand wickeln: eine Gegendrehung im Handgelenk verhindert das. Der Griff ist der Startpunkt für die Pizza oder die Zweihand-Grundtechniken."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, gathered.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, gerafft."
+  },
+  "related": [
+   "Nunchaku upper wheel",
+   "Color guard parallel plane",
+   "Poi",
+   "Lasso",
+   "Rope flow propeller"
+  ],
+  "formal": "G·M ○H cone",
+  "hold": "M",
+  "rule": "cone",
+  "state": "g1",
+  "source": "sourced",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=L1gMSjO0PmQ",
+    "title": "Bogdan Albu, lesson 1"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=f-mNQ6mTVl8",
+    "title": "Visar B, Classic 1: Windmühle"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=OmhDskeVANg",
+    "title": "PortaSauna: What is Aufguss?"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=YETT86EXfyA",
+    "title": "Aufguss.it – Helicopter (Helikopter)"
+   }
+  ],
+  "demo": {
+   "kind": "recorded",
+   "source": "Michael, own clip (two-hand grip), pose tracking",
+   "speed": 1.034,
+   "data": {
+    "sL": [
+     [
+      0.217,
+      1.474,
+      -0.01
+     ],
+     [
+      0.227,
+      1.475,
+      -0.005
+     ],
+     [
+      0.227,
+      1.476,
+      0.001
+     ],
+     [
+      0.219,
+      1.477,
+      0.005
+     ],
+     [
+      0.21,
+      1.475,
+      0.007
+     ],
+     [
+      0.204,
+      1.47,
+      0.007
+     ],
+     [
+      0.202,
+      1.463,
+      0.007
+     ],
+     [
+      0.201,
+      1.457,
+      0.007
+     ],
+     [
+      0.199,
+      1.452,
+      0.008
+     ],
+     [
+      0.196,
+      1.449,
+      0.008
+     ],
+     [
+      0.194,
+      1.444,
+      0.006
+     ],
+     [
+      0.196,
+      1.437,
+      0.002
+     ],
+     [
+      0.2,
+      1.428,
+      -0.002
+     ],
+     [
+      0.201,
+      1.418,
+      -0.005
+     ],
+     [
+      0.2,
+      1.411,
+      -0.007
+     ],
+     [
+      0.196,
+      1.406,
+      -0.009
+     ],
+     [
+      0.193,
+      1.403,
+      -0.01
+     ],
+     [
+      0.19,
+      1.402,
+      -0.011
+     ],
+     [
+      0.187,
+      1.406,
+      -0.011
+     ],
+     [
+      0.183,
+      1.415,
+      -0.011
+     ],
+     [
+      0.178,
+      1.431,
+      -0.011
+     ],
+     [
+      0.178,
+      1.448,
+      -0.011
+     ],
+     [
+      0.186,
+      1.462,
+      -0.012
+     ],
+     [
+      0.201,
+      1.471,
+      -0.012
+     ]
+    ],
+    "sR": [
+     [
+      -0.184,
+      1.463,
+      -0.027
+     ],
+     [
+      -0.176,
+      1.461,
+      -0.024
+     ],
+     [
+      -0.175,
+      1.456,
+      -0.019
+     ],
+     [
+      -0.18,
+      1.45,
+      -0.013
+     ],
+     [
+      -0.188,
+      1.446,
+      -0.007
+     ],
+     [
+      -0.195,
+      1.444,
+      0.001
+     ],
+     [
+      -0.198,
+      1.444,
+      0.012
+     ],
+     [
+      -0.2,
+      1.446,
+      0.024
+     ],
+     [
+      -0.203,
+      1.448,
+      0.034
+     ],
+     [
+      -0.206,
+      1.451,
+      0.039
+     ],
+     [
+      -0.209,
+      1.455,
+      0.038
+     ],
+     [
+      -0.211,
+      1.459,
+      0.033
+     ],
+     [
+      -0.21,
+      1.462,
+      0.028
+     ],
+     [
+      -0.21,
+      1.463,
+      0.024
+     ],
+     [
+      -0.211,
+      1.462,
+      0.021
+     ],
+     [
+      -0.211,
+      1.461,
+      0.018
+     ],
+     [
+      -0.209,
+      1.459,
+      0.012
+     ],
+     [
+      -0.205,
+      1.458,
+      0.003
+     ],
+     [
+      -0.201,
+      1.458,
+      -0.007
+     ],
+     [
+      -0.199,
+      1.459,
+      -0.016
+     ],
+     [
+      -0.201,
+      1.459,
+      -0.022
+     ],
+     [
+      -0.203,
+      1.46,
+      -0.026
+     ],
+     [
+      -0.202,
+      1.461,
+      -0.028
+     ],
+     [
+      -0.195,
+      1.463,
+      -0.028
+     ]
+    ],
+    "eL": [
+     [
+      0.235,
+      1.766,
+      -0.014
+     ],
+     [
+      0.233,
+      1.81,
+      -0.005
+     ],
+     [
+      0.226,
+      1.842,
+      0.008
+     ],
+     [
+      0.218,
+      1.848,
+      0.022
+     ],
+     [
+      0.213,
+      1.833,
+      0.037
+     ],
+     [
+      0.211,
+      1.812,
+      0.051
+     ],
+     [
+      0.21,
+      1.799,
+      0.061
+     ],
+     [
+      0.214,
+      1.796,
+      0.066
+     ],
+     [
+      0.225,
+      1.796,
+      0.066
+     ],
+     [
+      0.244,
+      1.788,
+      0.063
+     ],
+     [
+      0.266,
+      1.773,
+      0.058
+     ],
+     [
+      0.287,
+      1.758,
+      0.052
+     ],
+     [
+      0.299,
+      1.745,
+      0.046
+     ],
+     [
+      0.303,
+      1.731,
+      0.04
+     ],
+     [
+      0.298,
+      1.708,
+      0.034
+     ],
+     [
+      0.284,
+      1.676,
+      0.026
+     ],
+     [
+      0.261,
+      1.646,
+      0.018
+     ],
+     [
+      0.23,
+      1.633,
+      0.009
+     ],
+     [
+      0.198,
+      1.642,
+      0.001
+     ],
+     [
+      0.173,
+      1.665,
+      -0.007
+     ],
+     [
+      0.167,
+      1.688,
+      -0.013
+     ],
+     [
+      0.18,
+      1.7,
+      -0.018
+     ],
+     [
+      0.203,
+      1.709,
+      -0.02
+     ],
+     [
+      0.224,
+      1.729,
+      -0.019
+     ]
+    ],
+    "eR": [
+     [
+      -0.358,
+      1.77,
+      -0.04
+     ],
+     [
+      -0.353,
+      1.764,
+      -0.037
+     ],
+     [
+      -0.35,
+      1.757,
+      -0.03
+     ],
+     [
+      -0.341,
+      1.747,
+      -0.015
+     ],
+     [
+      -0.324,
+      1.735,
+      0.008
+     ],
+     [
+      -0.298,
+      1.726,
+      0.036
+     ],
+     [
+      -0.269,
+      1.722,
+      0.064
+     ],
+     [
+      -0.245,
+      1.726,
+      0.084
+     ],
+     [
+      -0.231,
+      1.738,
+      0.096
+     ],
+     [
+      -0.223,
+      1.756,
+      0.097
+     ],
+     [
+      -0.219,
+      1.776,
+      0.092
+     ],
+     [
+      -0.214,
+      1.793,
+      0.084
+     ],
+     [
+      -0.212,
+      1.803,
+      0.077
+     ],
+     [
+      -0.213,
+      1.806,
+      0.072
+     ],
+     [
+      -0.217,
+      1.805,
+      0.066
+     ],
+     [
+      -0.223,
+      1.802,
+      0.057
+     ],
+     [
+      -0.23,
+      1.798,
+      0.043
+     ],
+     [
+      -0.242,
+      1.795,
+      0.024
+     ],
+     [
+      -0.262,
+      1.792,
+      0.003
+     ],
+     [
+      -0.291,
+      1.79,
+      -0.017
+     ],
+     [
+      -0.323,
+      1.787,
+      -0.032
+     ],
+     [
+      -0.348,
+      1.783,
+      -0.039
+     ],
+     [
+      -0.362,
+      1.779,
+      -0.042
+     ],
+     [
+      -0.363,
+      1.775,
+      -0.041
+     ]
+    ],
+    "wL": [
+     [
+      0.033,
+      1.802,
+      -0.104
+     ],
+     [
+      -0.009,
+      1.837,
+      -0.094
+     ],
+     [
+      -0.051,
+      1.87,
+      -0.077
+     ],
+     [
+      -0.078,
+      1.903,
+      -0.048
+     ],
+     [
+      -0.088,
+      1.945,
+      -0.006
+     ],
+     [
+      -0.085,
+      2,
+      0.039
+     ],
+     [
+      -0.073,
+      2.059,
+      0.074
+     ],
+     [
+      -0.049,
+      2.108,
+      0.092
+     ],
+     [
+      -0.004,
+      2.138,
+      0.095
+     ],
+     [
+      0.06,
+      2.153,
+      0.09
+     ],
+     [
+      0.129,
+      2.159,
+      0.084
+     ],
+     [
+      0.179,
+      2.162,
+      0.079
+     ],
+     [
+      0.198,
+      2.156,
+      0.073
+     ],
+     [
+      0.195,
+      2.134,
+      0.061
+     ],
+     [
+      0.186,
+      2.094,
+      0.046
+     ],
+     [
+      0.182,
+      2.041,
+      0.028
+     ],
+     [
+      0.177,
+      1.99,
+      0.007
+     ],
+     [
+      0.16,
+      1.946,
+      -0.017
+     ],
+     [
+      0.124,
+      1.907,
+      -0.047
+     ],
+     [
+      0.08,
+      1.865,
+      -0.078
+     ],
+     [
+      0.05,
+      1.819,
+      -0.104
+     ],
+     [
+      0.044,
+      1.781,
+      -0.118
+     ],
+     [
+      0.051,
+      1.764,
+      -0.119
+     ],
+     [
+      0.053,
+      1.773,
+      -0.113
+     ]
+    ],
+    "wR": [
+     [
+      -0.073,
+      1.888,
+      -0.15
+     ],
+     [
+      -0.086,
+      1.899,
+      -0.145
+     ],
+     [
+      -0.108,
+      1.904,
+      -0.13
+     ],
+     [
+      -0.134,
+      1.914,
+      -0.099
+     ],
+     [
+      -0.16,
+      1.941,
+      -0.05
+     ],
+     [
+      -0.175,
+      1.993,
+      0.009
+     ],
+     [
+      -0.17,
+      2.059,
+      0.06
+     ],
+     [
+      -0.148,
+      2.118,
+      0.091
+     ],
+     [
+      -0.109,
+      2.156,
+      0.101
+     ],
+     [
+      -0.06,
+      2.172,
+      0.094
+     ],
+     [
+      -0.01,
+      2.175,
+      0.082
+     ],
+     [
+      0.033,
+      2.172,
+      0.07
+     ],
+     [
+      0.062,
+      2.163,
+      0.06
+     ],
+     [
+      0.079,
+      2.141,
+      0.049
+     ],
+     [
+      0.087,
+      2.103,
+      0.035
+     ],
+     [
+      0.093,
+      2.05,
+      0.015
+     ],
+     [
+      0.099,
+      1.997,
+      -0.012
+     ],
+     [
+      0.1,
+      1.951,
+      -0.045
+     ],
+     [
+      0.089,
+      1.915,
+      -0.082
+     ],
+     [
+      0.063,
+      1.885,
+      -0.117
+     ],
+     [
+      0.024,
+      1.863,
+      -0.144
+     ],
+     [
+      -0.015,
+      1.851,
+      -0.157
+     ],
+     [
+      -0.045,
+      1.853,
+      -0.158
+     ],
+     [
+      -0.063,
+      1.868,
+      -0.154
+     ]
+    ],
+    "hL": [
+     [
+      0.126,
+      0.569,
+      0.018
+     ],
+     [
+      0.141,
+      0.568,
+      0.019
+     ],
+     [
+      0.148,
+      0.565,
+      0.019
+     ],
+     [
+      0.149,
+      0.56,
+      0.02
+     ],
+     [
+      0.148,
+      0.557,
+      0.019
+     ],
+     [
+      0.148,
+      0.555,
+      0.018
+     ],
+     [
+      0.149,
+      0.553,
+      0.015
+     ],
+     [
+      0.15,
+      0.551,
+      0.012
+     ],
+     [
+      0.148,
+      0.549,
+      0.01
+     ],
+     [
+      0.143,
+      0.548,
+      0.008
+     ],
+     [
+      0.137,
+      0.548,
+      0.007
+     ],
+     [
+      0.132,
+      0.549,
+      0.007
+     ],
+     [
+      0.129,
+      0.55,
+      0.007
+     ],
+     [
+      0.124,
+      0.549,
+      0.007
+     ],
+     [
+      0.119,
+      0.546,
+      0.007
+     ],
+     [
+      0.113,
+      0.544,
+      0.007
+     ],
+     [
+      0.11,
+      0.543,
+      0.009
+     ],
+     [
+      0.108,
+      0.543,
+      0.011
+     ],
+     [
+      0.107,
+      0.544,
+      0.013
+     ],
+     [
+      0.103,
+      0.546,
+      0.015
+     ],
+     [
+      0.097,
+      0.549,
+      0.016
+     ],
+     [
+      0.093,
+      0.553,
+      0.016
+     ],
+     [
+      0.097,
+      0.559,
+      0.016
+     ],
+     [
+      0.109,
+      0.565,
+      0.017
+     ]
+    ],
+    "hR": [
+     [
+      -0.157,
+      0.581,
+      -0.007
+     ],
+     [
+      -0.143,
+      0.58,
+      -0.007
+     ],
+     [
+      -0.136,
+      0.576,
+      -0.008
+     ],
+     [
+      -0.134,
+      0.573,
+      -0.009
+     ],
+     [
+      -0.136,
+      0.569,
+      -0.008
+     ],
+     [
+      -0.136,
+      0.567,
+      -0.007
+     ],
+     [
+      -0.135,
+      0.565,
+      -0.004
+     ],
+     [
+      -0.134,
+      0.563,
+      -0.001
+     ],
+     [
+      -0.136,
+      0.561,
+      0.002
+     ],
+     [
+      -0.142,
+      0.559,
+      0.004
+     ],
+     [
+      -0.148,
+      0.559,
+      0.005
+     ],
+     [
+      -0.153,
+      0.56,
+      0.005
+     ],
+     [
+      -0.157,
+      0.561,
+      0.005
+     ],
+     [
+      -0.162,
+      0.561,
+      0.005
+     ],
+     [
+      -0.168,
+      0.56,
+      0.005
+     ],
+     [
+      -0.173,
+      0.559,
+      0.004
+     ],
+     [
+      -0.175,
+      0.559,
+      0.002
+     ],
+     [
+      -0.175,
+      0.561,
+      0
+     ],
+     [
+      -0.175,
+      0.563,
+      -0.002
+     ],
+     [
+      -0.177,
+      0.565,
+      -0.004
+     ],
+     [
+      -0.183,
+      0.568,
+      -0.005
+     ],
+     [
+      -0.186,
+      0.571,
+      -0.005
+     ],
+     [
+      -0.183,
+      0.575,
+      -0.005
+     ],
+     [
+      -0.172,
+      0.579,
+      -0.006
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "no": 39,
+  "id": "windrad",
+  "code": "R2",
+  "level": 1,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "spread",
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Two-hand overhead circle",
+   "de": "Windrad"
+  },
+  "aka": [
+   "Windrad (Visar B)"
+  ],
+  "desc": {
+   "en": "The same circle with both hands side by side.",
+   "de": "Derselbe Kreis mit beiden Händen nebeneinander."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, gathered.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, gerafft."
+  },
+  "related": [],
+  "formal": "G·M ○H cone, hands together",
+  "hold": "M",
+  "rule": "cone",
+  "state": "g1",
+  "source": "sourced",
+  "from": {
+   "id": "propeller",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=Wz4A9fopnHI",
+    "title": "Visar B, Classic 2: Windrad"
+   }
+  ]
+ },
+ {
+  "no": 40,
+  "id": "lasso",
+  "code": "R3",
+  "level": 1,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "spread",
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Lasso",
+   "de": "Lasso"
+  },
+  "aka": [
+   "Lasso (Visar B)"
+  ],
+  "desc": {
+   "en": "The towel rolled into a rope. Longer reach forward.",
+   "de": "Das Tuch zu einem Seil gerollt. Mehr Reichweite nach vorn."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, gathered.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, gerafft."
+  },
+  "related": [],
+  "formal": "R·C ○H cone",
+  "hold": "C",
+  "rule": "cone",
+  "state": "g1",
+  "source": "sourced",
+  "from": {
+   "id": "propeller",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=OQRDv77WmME",
+    "title": "Visar B, Classic 3: Lasso"
+   }
+  ]
+ },
+ {
+  "no": 41,
+  "id": "helicopter-variants",
+  "code": "R4",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Helicopter variations",
+   "de": "Helikopter-Varianten"
+  },
+  "aka": [
+   "The Helicopter: variations, W helicopter (Aufguss.it)",
+   "Helicopter variants (app)"
+  ],
+  "desc": {
+   "en": "The hand alternates between a circle overhead and a circle in front of the body.",
+   "de": "Die Hand wechselt zwischen einem Kreis über Kopf und einem Kreis vor dem Körper."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, gathered.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, gerafft."
+  },
+  "related": [
+   "Color guard 45° plane",
+   "Poi planes"
+  ],
+  "formal": "G·M ○H ↔ ○F",
+  "hold": "M",
+  "rule": "cone",
+  "state": "g1",
+  "source": "sourced",
+  "from": {
+   "id": "propeller",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=VvHrrlI4CEo",
+    "title": "Aufguss.it 5: The Helicopter: variations"
+   }
+  ]
+ },
+ {
+  "no": 42,
+  "id": "circles",
+  "code": "R5",
+  "level": 1,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Upright circle",
+   "de": "Aufrechter Kreis"
+  },
+  "aka": [
+   "Lesson 1.1 (no name) (Bogdan)",
+   "Circles (app)",
+   "Kreise (app (DE))"
+  ],
+  "desc": {
+   "en": "The helicopter turned upright, low to high. Bogdan uses it in a doorway to pull in cool air. It is also the wind-up for Visar B's throw.",
+   "de": "Der Helikopter aufrecht, von unten nach oben. Bogdan nutzt ihn in der Tür, um kühle Luft hereinzuholen. Bei Visar B auch der Anlauf für den Wurf."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, gathered.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, gerafft."
+  },
+  "related": [
+   "Nunchaku wheel",
+   "Poi wall plane",
+   "Arm circles"
+  ],
+  "formal": "G·M ○S cone",
+  "hold": "M",
+  "rule": "cone",
+  "state": "g1",
+  "source": "sourced",
+  "from": {
+   "id": "propeller",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=7CmumaLiBh4",
+    "title": "Bogdan Albu, lesson 1.1"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=AFK72PbLQPU",
+    "title": "Visar B, Show 29: Handtuch geworfen (towel thrown)"
+   }
+  ],
+  "demo": {
+   "kind": "rotate",
+   "plane": "wall",
+   "speed": 1.2
+  }
+ },
+ {
+  "no": 43,
+  "id": "dirty-copter",
+  "code": "R6",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Dirty copter",
+   "de": "Dirty Copter"
+  },
+  "aka": [
+   "Dirty copter (app)"
+  ],
+  "desc": {
+   "en": "No source found.",
+   "de": "Keine Quelle gefunden."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, gathered.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, gerafft."
+  },
+  "related": [],
+  "formal": "?",
+  "hold": "M",
+  "rule": "cone",
+  "state": "g1",
+  "source": "none",
+  "from": {
+   "id": "propeller",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
+    "title": "The Dirty copter (+ tier list)"
+   }
+  ]
+ },
+ {
+  "no": 44,
+  "id": "wheel",
+  "code": "R7",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Wheel",
+   "de": "Rad"
+  },
+  "aka": [
+   "Wheel (Aufguss.it)",
+   "ホイール (Japan)",
+   "Towel turning (Canada)"
+  ],
+  "desc": {
+   "en": "An upright circle in front of the chest; the hands swap at the same spot every turn. Let go a moment before the other hand grabs. Build speed until the towel stands in its plane.",
+   "de": "Ein aufrechter Kreis vor der Brust; die Hände wechseln bei jeder Drehung an derselben Stelle. Einen Moment loslassen, bevor die andere Hand greift. Tempo aufbauen, bis das Tuch in seiner Ebene steht."
+  },
+  "use": {
+   "en": "Handover. Held as: one hand, at the end.",
+   "de": "Handwechsel. Griff: Eine Hand, am Ende."
+  },
+  "related": [],
+  "formal": "O·C ○F handover",
+  "hold": "C",
+  "rule": "handover",
+  "state": "c1",
+  "source": "sourced",
+  "from": {
+   "id": "circles",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=F818K3-yWz4",
+    "title": "AUFGUSS Now #16"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=hVyT9fQ6C18",
+    "title": "Aufguss.it 14: The Wheel"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=jGcCsha3t4U",
+    "title": "Great Canadian Aufguss Society: Towel turning"
+   }
+  ]
+ },
+ {
+  "no": 45,
+  "id": "eight",
+  "code": "R8",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 1,
+  "phase": [
+   "distribute",
+   "peak"
+  ],
+  "status": "described",
+  "name": {
+   "en": "One-hand eight",
+   "de": "Einhand-Acht"
+  },
+  "aka": [
+   "Acht (Visar B)",
+   "Figure eight (app)"
+  ],
+  "desc": {
+   "en": "A figure eight in front of the body. The wrist turns the towel through each crossing. Visar B rates it 5 of 5 in difficulty; the app had it at level 1.",
+   "de": "Eine Acht vor dem Körper. Das Handgelenk dreht das Tuch durch jede Kreuzung. Visar B gibt Schwierigkeit 5 von 5."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: one hand, at the end.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Eine Hand, am Ende."
+  },
+  "related": [
+   "Nunchaku figure eight",
+   "Poi weave",
+   "Ribbon figure eight"
+  ],
+  "formal": "H·C ∞F reverse",
+  "hold": "C",
+  "rule": "reverse",
+  "state": "c1",
+  "source": "sourced",
+  "from": {
+   "id": "circles",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=8LsmeGkWcTM",
+    "title": "Visar B, Event 15: Acht (eight)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=aH5VBpaSJsk",
+    "title": "Achter-Technik einfach erklärt"
+   }
+  ],
+  "demo": {
+   "kind": "eight",
+   "speed": 1
+  }
+ },
+ {
+  "no": 46,
+  "id": "brezel",
+  "code": "R9",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Pretzel",
+   "de": "Brezel"
+  },
+  "aka": [
+   "Brezel (Visar B)"
+  ],
+  "desc": {
+   "en": "A tight twisting eight beside the head; the wrist turns the towel over itself.",
+   "de": "Eine enge, verdrehte Acht neben dem Kopf; das Handgelenk dreht das Tuch über sich selbst."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: one hand, at the end.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Eine Hand, am Ende."
+  },
+  "related": [],
+  "formal": "H·C ∞ beside the head, reverse",
+  "hold": "C",
+  "rule": "reverse",
+  "state": "c1",
+  "source": "sourced",
+  "from": {
+   "id": "eight",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=C5PRnJlNZjU",
+    "title": "Visar B, Event 14: Brezel (pretzel)"
+   }
+  ]
+ },
+ {
+  "no": 47,
+  "id": "schleife",
+  "code": "R10",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Bow",
+   "de": "Schleife"
+  },
+  "aka": [
+   "Schleife (Visar B)"
+  ],
+  "desc": {
+   "en": "A lying eight at waist to shoulder height. Description only.",
+   "de": "Eine liegende Acht auf Hüft- bis Schulterhöhe. Nur aus der Beschreibung."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: one hand, at the end.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Eine Hand, am Ende."
+  },
+  "related": [],
+  "formal": "H·C ∞H/D reverse",
+  "hold": "C",
+  "rule": "reverse",
+  "state": "c1",
+  "source": "name",
+  "from": {
+   "id": "eight",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=2Pu1cQiV1LA",
+    "title": "Visar B, Event 19: Schleife (bow/loop)"
+   }
+  ]
+ },
+ {
+  "no": 48,
+  "id": "raute",
+  "code": "R11",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Diamond",
+   "de": "Raute"
+  },
+  "aka": [
+   "Raute (Visar B)",
+   "Diamond (app)"
+  ],
+  "desc": {
+   "en": "Loops overhead and to the side in a tilted plane. The diamond shape itself is not resolved.",
+   "de": "Schleifen über Kopf und zur Seite in einer gekippten Ebene. Die Rautenform selbst ist nicht geklärt."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, at the end.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, am Ende."
+  },
+  "related": [],
+  "formal": "H·C ○ tilted",
+  "hold": "C",
+  "rule": "cone",
+  "state": "c1",
+  "source": "name",
+  "from": {
+   "id": "circles",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=QwxICN5xE5A",
+    "title": "Visar B, Event 13: Raute (diamond)"
+   }
+  ]
+ },
+ {
+  "no": 49,
+  "id": "schildkroete",
+  "code": "R12",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Turtle",
+   "de": "Schildkröte"
+  },
+  "aka": [
+   "Schildkröte (Visar B)"
+  ],
+  "desc": {
+   "en": "Big loops around the body: behind the back, over the shoulder, out to the front. The torso leans to let it pass.",
+   "de": "Große Schleifen um den Körper: hinter dem Rücken, über die Schulter, nach vorn. Der Rumpf neigt sich, damit das Tuch vorbeikommt."
+  },
+  "use": {
+   "en": "Body turn or wrap. Held as: one hand, at the end.",
+   "de": "Körperdrehung oder Wickel. Griff: Eine Hand, am Ende."
+  },
+  "related": [],
+  "formal": "H·C ○ wrap",
+  "hold": "C",
+  "rule": "body",
+  "state": "c1",
+  "source": "sourced",
+  "from": {
+   "id": "circles",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=40oNF97X4lc",
+    "title": "Visar B, Show 25: Schildkröte (turtle)"
+   }
+  ]
+ },
+ {
+  "no": 50,
+  "id": "around-the-moon",
+  "code": "R13",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "All around the sun",
+   "de": "Rund um die Sonne"
+  },
+  "aka": [
+   "All around the sun (Aufguss.it (Czech version, Kačka Šmídová))",
+   "Kolem slunce (CZ)",
+   "Around the moon / sun (app)"
+  ],
+  "desc": {
+   "en": "A circle around the head with the hand change exactly behind it. A Danish version changes hands elsewhere. Not a throw, as the app had it.",
+   "de": "Ein Kreis um den Kopf mit Handwechsel genau dahinter (tschechische Version, Kačka Šmídová). Eine dänische Version wechselt woanders. Kein Wurf."
+  },
+  "use": {
+   "en": "Handover. Held as: one hand, at the end.",
+   "de": "Handwechsel. Griff: Eine Hand, am Ende."
+  },
+  "related": [
+   "Color guard flip toss"
+  ],
+  "formal": "O·C ○ wrap, handover behind the head",
+  "hold": "C",
+  "rule": "handover",
+  "state": "c1",
+  "source": "sourced",
+  "from": {
+   "id": "schildkroete",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=2U2ZuxoQZic",
+    "title": "Aufguss.it 52: All around the sun (Czech version)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
+    "title": "Show Aufguss: advanced towel waving techniques"
+   }
+  ]
+ },
+ {
+  "no": 51,
+  "id": "pizza",
+  "code": "R14",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Pizza",
+   "de": "Pizza"
+  },
+  "aka": [
+   "Pizza (Bogdan, Aufguss.it, Canada)",
+   "ピザ (Japan)"
+  ],
+  "desc": {
+   "en": "Bogdan's first one-hand lesson; AUFGUSS Now calls it the basics of the basics. Throw the short edge to the inside and lift; the towel forms the pizza by itself. Hand up, the towel turns above; the hand enters from its back, the towel turns below; pull up. Holding the very end makes it ugly.",
+   "de": "Bogdans erste Einhand-Lektion; in Japan „die Basis der Basis“. Die kurze Kante nach innen werfen und anheben; das Tuch formt die Pizza von selbst. Hand hoch, das Tuch dreht oben; die Hand geht mit dem Handrücken hinein, das Tuch dreht unten; hochziehen. Ganz am Ende gegriffen wird sie unsauber."
+  },
+  "use": {
+   "en": "Over-under: two turns per cycle. Held as: one hand, quarter hold.",
+   "de": "Drüber-drunter: zwei Drehungen pro Zyklus. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q ○○H over-under",
+  "hold": "Q",
+  "rule": "over-under",
+  "state": "q1",
+  "source": "sourced",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=u8_AlnP02bw",
+    "title": "Bogdan Albu, lesson 7"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=5D6s4F5S5gM",
+    "title": "AUFGUSS Now #7"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=bturAlyvaq8",
+    "title": "Aufguss.it 12: Pizza"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Go2RFJUoV_w",
+    "title": "Aufguss.it 18: 1 hand 2 hands"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=vsEpoz5hSRA",
+    "title": "Great Canadian Aufguss Society: Pizza"
+   }
+  ]
+ },
+ {
+  "no": 52,
+  "id": "pizza-rev",
+  "code": "R15",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Reverse pizza",
+   "de": "Umgekehrte Pizza"
+  },
+  "aka": [
+   "逆ピザ (reverse pizza) (Japan)"
+  ],
+  "desc": {
+   "en": "Named as the base of the first throw in AUFGUSS Now 21. Its own lesson (#10) is not read yet.",
+   "de": "In Japan die Basis für den ersten Wurf. Die eigene Lektion ist noch nicht gelesen."
+  },
+  "use": {
+   "en": "Over-under: two turns per cycle. Held as: one hand, quarter hold.",
+   "de": "Drüber-drunter: zwei Drehungen pro Zyklus. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q ○○H over-under, other sense",
+  "hold": "Q",
+  "rule": "over-under",
+  "state": "q1",
+  "source": "name",
+  "from": {
+   "id": "pizza",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=hUHqmJTJ4Bg",
+    "title": "AUFGUSS Now #21"
+   }
+  ]
+ },
+ {
+  "no": 53,
+  "id": "double-spin",
+  "code": "R16",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Double spin",
+   "de": "Doppeldrehung"
+  },
+  "aka": [
+   "Lesson 10 and 15 (no name) (Bogdan)",
+   "double eight ? (Bogdan's word, probably this)"
+  ],
+  "desc": {
+   "en": "Spin once, twice; the hand ends twisted, which is correct. Always work the short edge; the long edge follows. First spin beside you, second over or behind the head.",
+   "de": "Einmal drehen, zweimal; die Hand endet verdreht, das ist richtig. Immer mit der kurzen Kante arbeiten, die lange folgt. Erste Drehung neben dir, zweite über oder hinter dem Kopf."
+  },
+  "use": {
+   "en": "Over-under: two turns per cycle. Held as: one hand, quarter hold.",
+   "de": "Drüber-drunter: zwei Drehungen pro Zyklus. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q ○○ any zone, over-under",
+  "hold": "Q",
+  "rule": "over-under",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "pizza",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=R0DhSE33zbk",
+    "title": "Bogdan Albu, lesson 10"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=YJf_xiTEy9c",
+    "title": "Bogdan Albu, lesson 15"
+   }
+  ]
+ },
+ {
+  "no": 54,
+  "id": "in-back",
+  "code": "R17",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "In, back, in, back",
+   "de": "Rein, zurück, rein, zurück"
+  },
+  "aka": [
+   "Lesson 11 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Throw the short edge in, turn, throw it in again. Push the edge one way while the hand goes the other. The towel keeps rotating by itself when the hand stops.",
+   "de": "Die kurze Kante hineinwerfen, drehen, wieder hinein. Die Kante in eine Richtung schieben, während die Hand in die andere geht. Das Tuch dreht von selbst weiter, wenn die Hand stoppt."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: one hand, quarter hold.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q ∞ reverse",
+  "hold": "Q",
+  "rule": "reverse",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "pizza",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=apgEfC4CJ0g",
+    "title": "Bogdan Albu, lesson 11"
+   }
+  ]
+ },
+ {
+  "no": 55,
+  "id": "fold-in",
+  "code": "R18",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Folding the towel into itself",
+   "de": "Das Tuch in sich falten"
+  },
+  "aka": [
+   "Lesson 19 and 26 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "An extra spin tangles the towel on the hand. Untangle by turning back, or by letting go and catching again.",
+   "de": "Eine zusätzliche Drehung verheddert das Tuch an der Hand. Lösen durch Zurückdrehen oder durch Loslassen und neu Fangen."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: one hand, quarter hold.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q reverse, tangle and untangle",
+  "hold": "Q",
+  "rule": "reverse",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "in-back",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=tgLsYGSsH7U",
+    "title": "Bogdan Albu, lesson 19"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=WDJqNi7zYRc",
+    "title": "Bogdan Albu, lesson 26"
+   }
+  ]
+ },
+ {
+  "no": 56,
+  "id": "super-eight",
+  "code": "R19",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 3,
+  "heat": 2,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Super 8",
+   "de": "Super-Acht"
+  },
+  "aka": [
+   "Super 8 (Aufguss.it)",
+   "スーパー8 (Japan)",
+   "Super eight (app)",
+   "Hungarian 8 ? (Canada)"
+  ],
+  "desc": {
+   "en": "Two turns on one side, and on the second turn carry the towel across the body; mirror. Learn it with the towel rolled, then open. The carry across is the hard part.",
+   "de": "Zwei Drehungen auf einer Seite, und bei der zweiten das Tuch vor dem Körper hinübertragen; spiegeln. Erst mit gerolltem Tuch lernen, dann offen. Das Hinübertragen ist der schwere Teil."
+  },
+  "use": {
+   "en": "Over-under: two turns per cycle. Held as: one hand, quarter hold.",
+   "de": "Drüber-drunter: zwei Drehungen pro Zyklus. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [
+   "Poi split-time figure eight",
+   "Double nunchaku"
+  ],
+  "formal": "O·Q ∞S over-under, carried across",
+  "hold": "Q",
+  "rule": "over-under",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "double-spin",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=aEvYlvmNIjA",
+    "title": "AUFGUSS Now #11"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=MdU5UZeHAGc",
+    "title": "Kechichi: Super 8 in 5 minutes"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=s5ISGmDGMFE",
+    "title": "Great Canadian Aufguss Society: Hungarian 8"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Un7K5BZAVz8",
+    "title": "Aufguss.it 9 – Super 8"
+   }
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "corner",
+   "big": true,
+   "speed": 0.55,
+   "source": "Aufguss.it 9 Super 8, watched and keyframed by hand",
+   "keys": [
+    [
+     0,
+     [
+      0.05,
+      1.72,
+      0.44
+     ],
+     null
+    ],
+    [
+     0.0833,
+     [
+      0.26,
+      1.962,
+      0.385
+     ],
+     null
+    ],
+    [
+     0.1667,
+     [
+      0.414,
+      1.962,
+      0.275
+     ],
+     null
+    ],
+    [
+     0.25,
+     [
+      0.47,
+      1.72,
+      0.22
+     ],
+     null
+    ],
+    [
+     0.3333,
+     [
+      0.414,
+      1.478,
+      0.275
+     ],
+     null
+    ],
+    [
+     0.4167,
+     [
+      0.26,
+      1.478,
+      0.385
+     ],
+     null
+    ],
+    [
+     0.5,
+     [
+      0.05,
+      1.72,
+      0.44
+     ],
+     null
+    ],
+    [
+     0.5833,
+     [
+      -0.16,
+      1.962,
+      0.385
+     ],
+     null
+    ],
+    [
+     0.6667,
+     [
+      -0.314,
+      1.962,
+      0.275
+     ],
+     null
+    ],
+    [
+     0.75,
+     [
+      -0.37,
+      1.72,
+      0.22
+     ],
+     null
+    ],
+    [
+     0.8333,
+     [
+      -0.314,
+      1.478,
+      0.275
+     ],
+     null
+    ],
+    [
+     0.9167,
+     [
+      -0.16,
+      1.478,
+      0.385
+     ],
+     null
+    ]
+   ]
+  },
+  "clip": {
+   "id": "Un7K5BZAVz8",
+   "start": 32.8,
+   "end": 35.2,
+   "credit": "Aufguss.it",
+   "check": true
+  }
+ },
+ {
+  "no": 57,
+  "id": "shachi",
+  "code": "R20",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Shachi (orca)",
+   "de": "Shachi (Orca)"
+  },
+  "aka": [
+   "シャチ (Japan)"
+  ],
+  "desc": {
+   "en": "Named only: Super 8 is said to unlock it.",
+   "de": "Nur genannt: Die Super-Acht soll sie freischalten."
+  },
+  "use": {
+   "en": "Over-under: two turns per cycle. Held as: one hand, quarter hold.",
+   "de": "Drüber-drunter: zwei Drehungen pro Zyklus. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "?",
+  "hold": "Q",
+  "rule": "over-under",
+  "state": "q1",
+  "source": "name",
+  "from": {
+   "id": "super-eight",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=aEvYlvmNIjA",
+    "title": "AUFGUSS Now #11"
+   }
+  ]
+ },
+ {
+  "no": 58,
+  "id": "finger-twirl",
+  "code": "R21",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Twirling",
+   "de": "Twirling"
+  },
+  "aka": [
+   "トワリング (Twirling) (Japan)",
+   "Lesson 27 (no name) (Bogdan)",
+   "Finger twirl (app)"
+  ],
+  "desc": {
+   "en": "The towel turns around the index finger while the fingers change sides. Only two hand shapes alternate. Three in a row for a beginner, ten for an advanced waver.",
+   "de": "Das Tuch dreht um den Zeigefinger, während die Finger die Seite wechseln. Nur zwei Handformen wechseln sich ab. Drei am Stück für Einsteiger, zehn für Fortgeschrittene."
+  },
+  "use": {
+   "en": "Fingers as the swivel. Held as: one hand, quarter hold.",
+   "de": "Finger als Drehgelenk. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q ○ fingers",
+  "hold": "Q",
+  "rule": "fingers",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "pizza",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=k6o3zRlHOMY",
+    "title": "AUFGUSS Now #22"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ZkyMIK1DQ38",
+    "title": "Bogdan Albu, lesson 27"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=J5-KKZZsc7M",
+    "title": "Finger twirl – Aufguss waving (with slow motion)"
+   }
+  ]
+ },
+ {
+  "no": 59,
+  "id": "pre-wind",
+  "code": "R22",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Pre-wound spin behind the back",
+   "de": "Vorgespannte Drehung hinter dem Rücken"
+  },
+  "aka": [
+   "Lesson 33 and 34 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "The hand would end badly twisted behind the back, so add a twist the other way first. Unwind afterwards with one more spin in front.",
+   "de": "Die Hand würde hinter dem Rücken stark verdreht enden, also zuerst eine Drehung in die Gegenrichtung geben. Danach mit einer weiteren Drehung vorn auflösen."
+  },
+  "use": {
+   "en": "Pre-wind. Held as: one hand, quarter hold.",
+   "de": "Vorspannen. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q ○○ wrap, pre-wind",
+  "hold": "Q",
+  "rule": "pre-wind",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "double-spin",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=jRwHI4brpis",
+    "title": "Bogdan Albu, lesson 33"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=PgdZdDmWN94",
+    "title": "Bogdan Albu, lesson 34"
+   }
+  ]
+ },
+ {
+  "no": 60,
+  "id": "hand-to-hand",
+  "code": "R23",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Hand-to-hand spin with a body turn",
+   "de": "Drehung von Hand zu Hand mit Körperdrehung"
+  },
+  "aka": [
+   "Lesson 12 and 66 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Catch with the other hand while the towel keeps spinning in its plane and the body turns. The helping hand only bridges.",
+   "de": "Mit der anderen Hand fangen, während das Tuch in seiner Ebene weiterdreht und der Körper sich dreht. Die helfende Hand überbrückt nur."
+  },
+  "use": {
+   "en": "Handover. Held as: one hand, quarter hold.",
+   "de": "Handwechsel. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q ○ handover + body turn",
+  "hold": "Q",
+  "rule": "handover",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "double-spin",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=tzdcje3MC0c",
+    "title": "Bogdan Albu, lesson 12"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=DEDT4nW3aNk",
+    "title": "Bogdan Albu, lesson 66"
+   }
+  ]
+ },
+ {
+  "no": 61,
+  "id": "under-leg",
+  "code": "R24",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Under the leg",
+   "de": "Unter dem Bein"
+  },
+  "aka": [
+   "Lesson 28 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Take the towel under a raised straight leg and catch with the other hand. An extra spin behind opens it for the next grip.",
+   "de": "Das Tuch unter dem gestreckten, gehobenen Bein durchführen und mit der anderen Hand fangen. Eine Extradrehung hinten öffnet es für den nächsten Griff."
+  },
+  "use": {
+   "en": "Handover. Held as: one hand, quarter hold.",
+   "de": "Handwechsel. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q pass under the leg",
+  "hold": "Q",
+  "rule": "handover",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "hand-to-hand",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=KeFXD9O2C3I",
+    "title": "Bogdan Albu, lesson 28"
+   }
+  ]
+ },
+ {
+  "no": 62,
+  "id": "finger-corner",
+  "code": "R25",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Finger-guided corner",
+   "de": "Ecke mit den Fingern führen"
+  },
+  "aka": [
+   "Lesson 20 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Hold further in, and guide a corner inside or outside with the fingers.",
+   "de": "Weiter innen greifen und eine Ecke mit den Fingern nach innen oder außen führen."
+  },
+  "use": {
+   "en": "Fingers as the swivel. Held as: one hand, quarter hold.",
+   "de": "Finger als Drehgelenk. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [],
+  "formal": "O·Q + corner on the fingers",
+  "hold": "Q",
+  "rule": "fingers",
+  "state": "q1",
+  "source": "sourced",
+  "from": {
+   "id": "finger-twirl",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=7hGA44NiwgY",
+    "title": "Bogdan Albu, lesson 20"
+   }
+  ]
+ },
+ {
+  "no": 63,
+  "id": "centre-spin",
+  "code": "R26",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Centred spin",
+   "de": "Zentrierte Drehung"
+  },
+  "aka": [
+   "Lesson 25 (no name) (Bogdan)",
+   "time-stopping spin (Bogdan's phrase)"
+  ],
+  "desc": {
+   "en": "Caught 30 to 40% in, the towel spins around one centre. Near the short side it wobbles. Used for fast waving, and slowly to make the music seem to stop.",
+   "de": "30 bis 40 % von der Kante gefangen, dreht das Tuch um einen Punkt. Nahe der kurzen Seite eiert es. Für schnelles Wedeln, und langsam, damit die Musik stillzustehen scheint."
+  },
+  "use": {
+   "en": "Over-under: two turns per cycle. Held as: one hand, near the middle.",
+   "de": "Drüber-drunter: zwei Drehungen pro Zyklus. Griff: Eine Hand, nahe der Mitte."
+  },
+  "related": [],
+  "formal": "O·T ○ in one spot",
+  "hold": "T",
+  "rule": "over-under",
+  "state": "t1",
+  "source": "sourced",
+  "from": {
+   "id": "pizza",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=H96nnpg6HZE",
+    "title": "Bogdan Albu, lesson 25"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Q6t9j-vHizk",
+    "title": "Bogdan Albu, lesson 32"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=PgdZdDmWN94",
+    "title": "Bogdan Albu, lesson 34"
+   }
+  ]
+ },
+ {
+  "no": 64,
+  "id": "plate",
+  "code": "R27",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 1,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Plate",
+   "de": "Jonglierteller"
+  },
+  "aka": [
+   "Jonglierteller (Visar B)",
+   "Pizza (app)"
+  ],
+  "desc": {
+   "en": "The open towel spins flat on the raised fingers like a plate on a stick, started by a small toss. This is what the app calls Pizza.",
+   "de": "Das offene Tuch dreht flach auf den erhobenen Fingern wie ein Teller auf einem Stab, gestartet mit einem kleinen Wurf. Das nannte die App bisher Pizza."
+  },
+  "use": {
+   "en": "Fingers as the swivel. Held as: one hand, near the middle.",
+   "de": "Finger als Drehgelenk. Griff: Eine Hand, nahe der Mitte."
+  },
+  "related": [
+   "Pizza dough tossing",
+   "Spinning skirt",
+   "Plate spinning"
+  ],
+  "formal": "O·X ○H point",
+  "hold": "X",
+  "rule": "fingers",
+  "state": "t1",
+  "source": "sourced",
+  "from": {
+   "id": "centre-spin",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=KVtsNNJJV5I",
+    "title": "Visar B, Show 23: Jonglierteller (juggling plate)"
+   }
+  ],
+  "demo": {
+   "kind": "flatspin",
+   "speed": 1.6
+  }
+ },
+ {
+  "no": 65,
+  "id": "pizza-vb",
+  "code": "R28",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Upright dough spin",
+   "de": "Teig-Drehung aufrecht"
+  },
+  "aka": [
+   "Pizza (Visar B)"
+  ],
+  "desc": {
+   "en": "A folded towel spun about its own centre in an upright plane in front of the chest; one hand supports, the other flicks the edge.",
+   "de": "Ein gefaltetes Tuch dreht aufrecht vor der Brust um die eigene Mitte; eine Hand stützt, die andere schnippt die Kante. Bei Visar B heißt das Pizza."
+  },
+  "use": {
+   "en": "Handover. Held as: one hand, near the middle.",
+   "de": "Handwechsel. Griff: Eine Hand, nahe der Mitte."
+  },
+  "related": [],
+  "formal": "H·X ○F, two hands flick",
+  "hold": "X",
+  "rule": "handover",
+  "state": "t1",
+  "source": "sourced",
+  "from": {
+   "id": "plate",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=ha-zhNKo5wU",
+    "title": "Visar B, Show 24: Pizza"
+   }
+  ]
+ },
+ {
+  "no": 66,
+  "id": "propeller-vb",
+  "code": "R29",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Baton",
+   "de": "Stab-Propeller"
+  },
+  "aka": [
+   "Propeller (Visar B)"
+  ],
+  "desc": {
+   "en": "The towel rolled into a baton and spun around both hands; wrists roll over and under each other.",
+   "de": "Das Tuch zum Stab gerollt und um beide Hände gedreht; die Handgelenke rollen über- und untereinander. Bei Visar B heißt das Propeller."
+  },
+  "use": {
+   "en": "Handover. Held as: one hand, near the middle.",
+   "de": "Handwechsel. Griff: Eine Hand, nahe der Mitte."
+  },
+  "related": [],
+  "formal": "R·M ○ two hands at the middle",
+  "hold": "M",
+  "rule": "handover",
+  "state": "t1",
+  "source": "sourced",
+  "from": {
+   "id": "pizza-vb",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=d5hFZ8SABgs",
+    "title": "Visar B, Event 8: Propeller"
+   }
+  ]
+ },
+ {
+  "no": 67,
+  "id": "twirl",
+  "code": "R30",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Twirl (pirouette)",
+   "de": "Pirouette (Twirl)"
+  },
+  "aka": [
+   "Twirl (app)",
+   "Pirouette (app (DE))"
+  ],
+  "desc": {
+   "en": "The app's entry does not say whether the body or the towel turns. Bogdan 37 and 50 cover the body turn.",
+   "de": "Der App-Eintrag sagt nicht, ob sich Körper oder Tuch dreht. Die Körperdrehung zeigt Bogdan in Lektion 37 und 50."
+  },
+  "use": {
+   "en": "Body turn or wrap. Held as: one hand, quarter hold.",
+   "de": "Körperdrehung oder Wickel. Griff: Eine Hand, Viertelgriff."
+  },
+  "related": [
+   "Ballet pirouette (spotting)",
+   "Baton twirling"
+  ],
+  "formal": "?",
+  "hold": "Q",
+  "rule": "body",
+  "state": "q1",
+  "source": "none",
+  "from": null,
+  "videos": []
+ },
+ {
+  "no": 68,
+  "id": "disco",
+  "code": "R31",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 2,
+  "heat": 2,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Disco",
+   "de": "Disco"
+  },
+  "aka": [
+   "Disco (app)"
+  ],
+  "desc": {
+   "en": "No source found.",
+   "de": "Keine Quelle gefunden."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, at the end.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, am Ende."
+  },
+  "related": [
+   "Disco dance"
+  ],
+  "formal": "?",
+  "hold": "C",
+  "rule": "cone",
+  "state": "c1",
+  "source": "none",
+  "from": null,
+  "videos": []
+ },
+ {
+  "no": 69,
+  "id": "curls",
+  "code": "R32",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Curls",
+   "de": "Curls"
+  },
+  "aka": [
+   "Curls (app, Nordic tier list)"
+  ],
+  "desc": {
+   "en": "A name from a tier list. The Nordic video shows one-hand curls toward the hip out of the X.",
+   "de": "Ein Name aus einer Rangliste. Das nordische Video zeigt Einhand-Curls zur Hüfte aus dem X."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: one hand, at the end.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Eine Hand, am Ende."
+  },
+  "related": [],
+  "formal": "?",
+  "hold": "C",
+  "rule": "reverse",
+  "state": "c1",
+  "source": "none",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
+    "title": "The Dirty copter (+ tier list)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
+    "title": "Show Aufguss: advanced techniques"
+   }
+  ]
+ },
+ {
+  "no": 70,
+  "id": "snake",
+  "code": "R33",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Snake",
+   "de": "Schlange"
+  },
+  "aka": [
+   "Snake (app)",
+   "Schlange (app (DE))"
+  ],
+  "desc": {
+   "en": "No source found.",
+   "de": "Keine Quelle gefunden."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: one hand, at the end.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Eine Hand, am Ende."
+  },
+  "related": [
+   "Ribbon snakes"
+  ],
+  "formal": "?",
+  "hold": "C",
+  "rule": "reverse",
+  "state": "c1",
+  "source": "none",
+  "from": null,
+  "videos": []
+ },
+ {
+  "no": 71,
+  "id": "fishing",
+  "code": "R34",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Fishing",
+   "de": "Angeln"
+  },
+  "aka": [
+   "Fishing (app)",
+   "Angeln (app (DE))"
+  ],
+  "desc": {
+   "en": "A name from a tier list.",
+   "de": "Ein Name aus einer Rangliste."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: one hand, at the end.",
+   "de": "Kegel: das Tuch als Seil. Griff: Eine Hand, am Ende."
+  },
+  "related": [],
+  "formal": "?",
+  "hold": "C",
+  "rule": "cone",
+  "state": "c1",
+  "source": "none",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
+    "title": "The Dirty copter (+ tier list)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
+    "title": "Show Aufguss: advanced techniques"
+   }
+  ]
+ },
+ {
+  "no": 72,
+  "id": "heli-2",
+  "code": "R35·2T",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 2,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "spread",
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Two helicopters",
+   "de": "Zwei Helikopter"
+  },
+  "aka": [
+   "Helikopter (Visar B)"
+  ],
+  "desc": {
+   "en": "One diagonally folded towel in each hand, both circling overhead.",
+   "de": "Je ein diagonal gefaltetes Tuch pro Hand, beide kreisen über Kopf. Bei Visar B heißt das Helikopter."
+  },
+  "use": {
+   "en": "Cone: the towel as a rope. Held as: two towels.",
+   "de": "Kegel: das Tuch als Seil. Griff: Zwei Tücher."
+  },
+  "related": [],
+  "formal": "D×2·C ○H cone",
+  "hold": "C",
+  "rule": "cone",
+  "state": "two",
+  "source": "sourced",
+  "from": {
+   "id": "propeller",
+   "op": "DOUBLE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=F7OxOAWAOsg",
+    "title": "Visar B, Event 16: Helikopter"
+   }
+  ]
+ },
+ {
+  "no": 73,
+  "id": "acht-kreuz",
+  "code": "R36·2T",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 2,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Eight-cross",
+   "de": "Acht-Kreuz"
+  },
+  "aka": [
+   "Acht-Kreuz (Visar B)"
+  ],
+  "desc": {
+   "en": "Two towels drawing eights at the same time, arms crossing near the chest.",
+   "de": "Zwei Tücher zeichnen gleichzeitig Achten, die Arme kreuzen vor der Brust."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: two towels.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Zwei Tücher."
+  },
+  "related": [],
+  "formal": "D×2·C ∞F reverse, together",
+  "hold": "C",
+  "rule": "reverse",
+  "state": "two",
+  "source": "sourced",
+  "from": {
+   "id": "eight",
+   "op": "DOUBLE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=lmSozrYvsXk",
+    "title": "Visar B, Show 26: Acht-Kreuz (eight-cross)"
+   }
+  ]
+ },
+ {
+  "no": 74,
+  "id": "double-eight",
+  "code": "R37·2T",
+  "level": 2,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 2,
+  "air": 2,
+  "heat": 2,
+  "show": 2,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Double eight (two towels)",
+   "de": "Doppelte Acht (zwei Tücher)"
+  },
+  "aka": [
+   "Doppelte Acht (Visar B)",
+   "Double eight (app)"
+  ],
+  "desc": {
+   "en": "Two towels, the eights out of phase. Not two eights in a row, as the app had it.",
+   "de": "Zwei Tücher, die Achten versetzt. Nicht zwei Achten hintereinander, wie die App es hatte."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: two towels.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Zwei Tücher."
+  },
+  "related": [
+   "Nunchaku continuous figure eights",
+   "Poi"
+  ],
+  "formal": "D×2·C ∞F reverse, half a cycle apart",
+  "hold": "C",
+  "rule": "reverse",
+  "state": "two",
+  "source": "sourced",
+  "from": {
+   "id": "acht-kreuz",
+   "op": "ALT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=pkwemqck_74",
+    "title": "Visar B, Show 27: Doppelte Acht (double eight)"
+   }
+  ]
+ },
+ {
+  "no": 75,
+  "id": "maikaefer",
+  "code": "S38·2T",
+  "level": 3,
+  "family": "sail",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 2,
+  "air": 2,
+  "heat": 2,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Cockchafer",
+   "de": "Maikäfer"
+  },
+  "aka": [
+   "Maikäfer (Visar B)",
+   "Cockchafer (app)"
+  ],
+  "desc": {
+   "en": "Two towels flapping like wings, with a knee bend on each flap.",
+   "de": "Zwei Tücher schlagen wie Flügel, mit Kniebeuge bei jedem Schlag."
+  },
+  "use": {
+   "en": "Hands together. Held as: two towels.",
+   "de": "Hände gemeinsam. Griff: Zwei Tücher."
+  },
+  "related": [],
+  "formal": "D×2·C ⌒ mirrored flaps",
+  "hold": "C",
+  "rule": "mirror",
+  "state": "two",
+  "source": "sourced",
+  "from": {
+   "id": "flag",
+   "op": "DOUBLE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=LuS99UsRARs",
+    "title": "Visar B, Show 28: Maikäfer (cockchafer)"
+   }
+  ]
+ },
+ {
+  "no": 76,
+  "id": "sun-moon",
+  "code": "R38·2T",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 2,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "The Sun and the Moon",
+   "de": "Sonne und Mond"
+  },
+  "aka": [
+   "The Sun and the Moon (Aufguss.it (Riku Suzuki))"
+  ],
+  "desc": {
+   "en": "Two towels taken behind the body in turn. Shown by Riku Suzuki at the Japanese championship.",
+   "de": "Zwei Tücher, abwechselnd hinter den Körper geführt. Von Riku Suzuki bei der japanischen Meisterschaft gezeigt."
+  },
+  "use": {
+   "en": "Body turn or wrap. Held as: two towels.",
+   "de": "Körperdrehung oder Wickel. Griff: Zwei Tücher."
+  },
+  "related": [],
+  "formal": "O×2·C ○ wrap, half a cycle apart",
+  "hold": "C",
+  "rule": "body",
+  "state": "two",
+  "source": "sourced",
+  "from": {
+   "id": "around-the-moon",
+   "op": "DOUBLE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=agd4_WO0fRE",
+    "title": "Aufguss.it 53: The Sun and the Moon"
+   }
+  ]
+ },
+ {
+  "no": 77,
+  "id": "japanese-snake",
+  "code": "R39·2T",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 2,
+  "air": 2,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Japan Snake",
+   "de": "Japanische Schlange"
+  },
+  "aka": [
+   "Japan Snake (Aufguss.it)",
+   "Japanese snake (app)"
+  ],
+  "desc": {
+   "en": "Two towels rolled into one cylinder, an eight with the roll, then both unroll at once.",
+   "de": "Zwei Tücher zu einem Zylinder gerollt, eine Acht mit der Rolle, dann rollen beide gleichzeitig ab."
+  },
+  "use": {
+   "en": "Reverse: wind and unwind. Held as: two towels.",
+   "de": "Umkehr: auf- und abwickeln. Griff: Zwei Tücher."
+  },
+  "related": [
+   "Ribbon snakes",
+   "Water sleeves"
+  ],
+  "formal": "O×2 rolled ∞ → unroll → double pizza",
+  "hold": "M",
+  "rule": "reverse",
+  "state": "two",
+  "source": "sourced",
+  "from": {
+   "id": "eight",
+   "op": "DOUBLE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=hf6EesA_Sbw",
+    "title": "Aufguss.it 8: Japan Snake"
+   }
+  ]
+ },
+ {
+  "no": 78,
+  "id": "double-pizza",
+  "code": "R40·2T",
+  "level": 3,
+  "family": "spin",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 2,
+  "air": 2,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Double pizza",
+   "de": "Doppel-Pizza"
+  },
+  "aka": [
+   "Double Pizza (Aufguss.it)",
+   "Doppel-Pizza (app (DE))"
+  ],
+  "desc": {
+   "en": "One open towel spinning in each hand. The end of the Japan Snake.",
+   "de": "In jeder Hand dreht ein offenes Tuch. Das Ende der Japanischen Schlange."
+  },
+  "use": {
+   "en": "Over-under: two turns per cycle. Held as: two towels.",
+   "de": "Drüber-drunter: zwei Drehungen pro Zyklus. Griff: Zwei Tücher."
+  },
+  "related": [
+   "Poi butterfly",
+   "Double plate spinning"
+  ],
+  "formal": "O×2·Q ○○ over-under",
+  "hold": "Q",
+  "rule": "over-under",
+  "state": "two",
+  "source": "sourced",
+  "from": {
+   "id": "pizza",
+   "op": "DOUBLE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=hf6EesA_Sbw",
+    "title": "Aufguss.it 8: Japan Snake"
+   }
+  ]
+ },
+ {
+  "no": 79,
+  "id": "throw-pizza",
+  "code": "T1",
+  "level": 2,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Throw from the pizza",
+   "de": "Wurf aus der Pizza"
+  },
+  "aka": [
+   "Lesson 13 (no name) (Bogdan)",
+   "ピザ投げ, Pizzara throw (Japan)"
+  ],
+  "desc": {
+   "en": "Release on the way up. Two turns bring the same point back to the hand. A slow spin wobbles. Japan: strike a pose with the arm up and catch with that hand.",
+   "de": "Auf dem Weg nach oben loslassen. Nach zwei Drehungen kommt derselbe Punkt zurück in die Hand. Langsame Drehung eiert. In Japan: Pose mit erhobenem Arm, mit dieser Hand fangen."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·Q ↑2 → Q",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "pizza",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=1m8ydQ_445w",
+    "title": "Bogdan Albu, lesson 13"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=gTryAwrchco",
+    "title": "AUFGUSS Now #24"
+   }
+  ]
+ },
+ {
+  "no": 80,
+  "id": "throw-revpizza",
+  "code": "T2",
+  "level": 2,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Reverse-pizza throw",
+   "de": "Wurf aus der umgekehrten Pizza"
+  },
+  "aka": [
+   "逆ピザ投げ (Japan)"
+  ],
+  "desc": {
+   "en": "The basic throw in Japan. Lay the towel on the finger pads and flick. It should come back in front of you. Released too early it goes behind you; practise at 45 degrees.",
+   "de": "Der Grundwurf in Japan. Das Tuch auf die Fingerkuppen legen und schnippen. Es soll vor dir zurückkommen. Zu früh losgelassen fliegt es hinter dich; im 45-Grad-Winkel üben."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·Q ↑ → front",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "pizza-rev",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=hUHqmJTJ4Bg",
+    "title": "AUFGUSS Now #21"
+   }
+  ]
+ },
+ {
+  "no": 81,
+  "id": "throw-other",
+  "code": "T3",
+  "level": 2,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Throw to the other hand",
+   "de": "Wurf in die andere Hand"
+  },
+  "aka": [
+   "Lesson 14 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "One turn, release on the second; it falls into the other hand at the same spot.",
+   "de": "Eine Drehung, bei der zweiten loslassen; es fällt an derselben Stelle in die andere Hand."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·Q ↑ → Q, other hand",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-pizza",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=cPcWmbGW7gc",
+    "title": "Bogdan Albu, lesson 14"
+   }
+  ]
+ },
+ {
+  "no": 82,
+  "id": "throw-2to1",
+  "code": "T4",
+  "level": 2,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Throw from two hands into one",
+   "de": "Wurf aus zwei Händen in eine"
+  },
+  "aka": [
+   "Lesson 17 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Throw one corner while the towel stays straight; catch at the quarter point. Changes the grip without a stop.",
+   "de": "Eine Ecke werfen, während das Tuch gerade bleibt; am Viertelpunkt fangen. Wechselt den Griff ohne Stopp."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·CC ↑ → Q",
+  "hold": "CC",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "shovel",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=YBf2gsu2Ayc",
+    "title": "Bogdan Albu, lesson 17"
+   }
+  ]
+ },
+ {
+  "no": 83,
+  "id": "release-turn",
+  "code": "T5",
+  "level": 2,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Release behind, catch on the way up",
+   "de": "Hinten loslassen, im Aufsteigen fangen"
+  },
+  "aka": [
+   "Lesson 9 and 18 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "The first release in Bogdan's course. Give an impulse so it spins, or it flops.",
+   "de": "Das erste Loslassen in Bogdans Kurs. Einen Impuls geben, damit es dreht, sonst fällt es zusammen."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·CC → ↑ → CC",
+  "hold": "CC",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "side-open",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=42ODmLUz0nA",
+    "title": "Bogdan Albu, lesson 9"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=oxbPiIwzINQ",
+    "title": "Bogdan Albu, lesson 18"
+   }
+  ]
+ },
+ {
+  "no": 84,
+  "id": "throw-centre",
+  "code": "T6",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Throw from the centred spin",
+   "de": "Wurf aus der zentrierten Drehung"
+  },
+  "aka": [
+   "Lesson 22 and 24 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Release on the second rotation when the short edge is up; catch at the same spot and keep the speed.",
+   "de": "Bei der zweiten Drehung loslassen, wenn die kurze Kante oben ist; an derselben Stelle fangen und das Tempo halten."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·T ↑2 → T",
+  "hold": "T",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "centre-spin",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=NKjBRJyMyxM",
+    "title": "Bogdan Albu, lesson 22"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ScDYVPBSdbA",
+    "title": "Bogdan Albu, lesson 24"
+   }
+  ]
+ },
+ {
+  "no": 85,
+  "id": "catch-two",
+  "code": "T7",
+  "level": 2,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Two-hand catch",
+   "de": "Fangen mit zwei Händen"
+  },
+  "aka": [
+   "Lesson 23 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Throw slower and flat, look for the corners.",
+   "de": "Langsamer und flach werfen, die Ecken suchen."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ flat, slow → CC",
+  "hold": "CC",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-pizza",
+   "op": "REGRIP"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=6X056ifCDrY",
+    "title": "Bogdan Albu, lesson 23"
+   }
+  ]
+ },
+ {
+  "no": 86,
+  "id": "catch-twist",
+  "code": "T8",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Wrist-twist catch and matched catch",
+   "de": "Fangen mit Handgelenkdrehung"
+  },
+  "aka": [
+   "Lesson 39 and 44 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Move the hand with the towel before closing. Or let it run on and take the short edge inside. Sets up the under-arm throw.",
+   "de": "Die Hand kurz mit dem Tuch mitführen, dann schließen. Oder weiterlaufen lassen und die kurze Kante nach innen nehmen. Bereitet den Wurf unter dem Arm vor."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ → Q, wrist twist",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-pizza",
+   "op": "ACCENT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=kmrGzP8_tjo",
+    "title": "Bogdan Albu, lesson 39"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=LFw4cEOpGVc",
+    "title": "Bogdan Albu, lesson 44"
+   }
+  ]
+ },
+ {
+  "no": 87,
+  "id": "throw-shoulder",
+  "code": "T9",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Over-the-shoulder throw from behind",
+   "de": "Wurf über die Schulter von hinten"
+  },
+  "aka": [
+   "Lesson 31 and 48 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Both hands hold until release; one keeps the shape, one throws. Towel taut before the throw. From the corners, let the left hand go half a second before the right.",
+   "de": "Beide Hände halten bis zum Loslassen; eine hält die Form, eine wirft. Tuch vor dem Wurf gespannt. An den Ecken gehalten: links eine halbe Sekunde vor rechts loslassen."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·CC ↑ over the shoulder",
+  "hold": "CC",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-2to1",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=B1vwqG5q_NQ",
+    "title": "Bogdan Albu, lesson 31"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=HknAYG8a4TE",
+    "title": "Bogdan Albu, lesson 48"
+   }
+  ]
+ },
+ {
+  "no": 88,
+  "id": "throw-two",
+  "code": "T10",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Two-hand throw",
+   "de": "Zweihand-Wurf"
+  },
+  "aka": [
+   "Lesson 35 and 52 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Flies flat and parallel to the body. After the catch the towel must go on at the same speed in the same direction.",
+   "de": "Fliegt flach und parallel zum Körper. Nach dem Fangen läuft das Tuch im selben Tempo in dieselbe Richtung weiter."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·CC ↑ flat → other hand",
+  "hold": "CC",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-2to1",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=mR6WOFyyh0g",
+    "title": "Bogdan Albu, lesson 35"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ySos0jXGG-w",
+    "title": "Bogdan Albu, lesson 52"
+   }
+  ]
+ },
+ {
+  "no": 89,
+  "id": "boomerang",
+  "code": "T11",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Boomerang",
+   "de": "Bumerang"
+  },
+  "aka": [
+   "Lesson 36 and 53 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "A wrist throw behind the back, tilted slightly upward. It arcs around the body and comes back in front.",
+   "de": "Ein Wurf aus dem Handgelenk hinter dem Rücken, leicht nach oben gekippt. Er fliegt im Bogen um den Körper und kommt vorn zurück."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·Q ↑ tilted, wrist flick → front",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-pizza",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=HVm5VUr1Nu0",
+    "title": "Bogdan Albu, lesson 36"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=uL4TzDcc_Bo",
+    "title": "Bogdan Albu, lesson 53"
+   }
+  ]
+ },
+ {
+  "no": 90,
+  "id": "throw-underarm",
+  "code": "T12",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Under-arm throw",
+   "de": "Wurf unter dem Arm"
+  },
+  "aka": [
+   "Lesson 40 and 41 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Works only when the towel is already moving the right way. A whip-like flick and pull back. The two-hand version is easier.",
+   "de": "Geht nur, wenn das Tuch schon richtig in Bewegung ist. Ein peitschenartiges Schnippen und Zurückziehen. Die Zweihand-Version ist leichter."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·Q or CC ↑ under the arm",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "catch-twist",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=wPXTkilyOko",
+    "title": "Bogdan Albu, lesson 40"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=yuchGWQsu1o",
+    "title": "Bogdan Albu, lesson 41"
+   }
+  ]
+ },
+ {
+  "no": 91,
+  "id": "throw-behind",
+  "code": "T13",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Behind-the-back throw, front catch",
+   "de": "Wurf hinter dem Rücken, vorn fangen"
+  },
+  "aka": [
+   "Lesson 43 and 49 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "One rotation, throw on the second from the wrist, turn quickly, catch. Later without looking.",
+   "de": "Eine Drehung, bei der zweiten aus dem Handgelenk werfen, schnell umdrehen, fangen. Später ohne Hinsehen."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·Q ↑ behind → front",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "boomerang",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=pzMyQeT8f2w",
+    "title": "Bogdan Albu, lesson 43"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ChTfybLia1g",
+    "title": "Bogdan Albu, lesson 49"
+   }
+  ]
+ },
+ {
+  "no": 92,
+  "id": "throw-pirouette",
+  "code": "T14",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Throw, body turn, catch",
+   "de": "Wurf, Körperdrehung, Fangen"
+  },
+  "aka": [
+   "Lesson 50 and 52 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Throw so it comes back exactly to the hand, turn, catch. Shift your weight against the turn.",
+   "de": "So werfen, dass es genau zur Hand zurückkommt, drehen, fangen. Das Gewicht gegen die Drehung verlagern."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑2 + body turn",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-pizza",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=vYsXbn3fRUg",
+    "title": "Bogdan Albu, lesson 50"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ySos0jXGG-w",
+    "title": "Bogdan Albu, lesson 52"
+   }
+  ]
+ },
+ {
+  "no": 93,
+  "id": "throw-leg",
+  "code": "T15",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Under-the-leg catches and throws",
+   "de": "Fangen und Werfen unter dem Bein"
+  },
+  "aka": [
+   "Lesson 51, 62 and 63 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Throw high: many turns give time to judge, and a bad one is simply caught the normal way. A small dip before the leg lift keeps the body moving.",
+   "de": "Hoch werfen: viele Drehungen geben Zeit, und ein schlechter Wurf wird einfach normal gefangen. Ein kleines Absenken vor dem Beinheben hält den Körper in Bewegung."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ → under the leg",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "throw-pizza",
+   "op": "TURN"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=7ifvlGY8x4I",
+    "title": "Bogdan Albu, lesson 51"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=iMGeK-chuvc",
+    "title": "Bogdan Albu, lesson 62"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=E5XtdA7gtf4",
+    "title": "Bogdan Albu, lesson 63"
+   }
+  ]
+ },
+ {
+  "no": 94,
+  "id": "throw-plate",
+  "code": "T16",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Serving-a-plate throw",
+   "de": "Tablett-Wurf"
+  },
+  "aka": [
+   "Lesson 55 (no name) (Bogdan, after a Japanese sauna master)"
+  ],
+  "desc": {
+   "en": "The boomerang with the torso turned and the face kept forward.",
+   "de": "Der Bumerang mit gedrehtem Rumpf und Blick nach vorn. Nach einem japanischen Saunameister."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ with a torso twist, face forward",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "boomerang",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=8BYcB7meJsE",
+    "title": "Bogdan Albu, lesson 55"
+   }
+  ]
+ },
+ {
+  "no": 95,
+  "id": "throw-tangled",
+  "code": "T17",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Throw from a tangled towel",
+   "de": "Wurf aus dem verhedderten Tuch"
+  },
+  "aka": [
+   "Lesson 68, 69 and 73 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "Even tangled, the towel opens in flight if it is tensed just before the release.",
+   "de": "Auch verheddert öffnet sich das Tuch im Flug, wenn es direkt vor dem Loslassen gespannt wird."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "in or out, then ↑ behind the back",
+  "hold": "CC",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "in-out",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=eHGJH1sVXlA",
+    "title": "Bogdan Albu, lesson 68"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=rwWlbOnymtA",
+    "title": "Bogdan Albu, lesson 69"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=-lAOF23-B2U",
+    "title": "Bogdan Albu, lesson 73"
+   }
+  ]
+ },
+ {
+  "no": 96,
+  "id": "throw-six",
+  "code": "T18",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Six-count spin into a throw",
+   "de": "Sechser-Drehung in den Wurf"
+  },
+  "aka": [
+   "Lesson 74 (no name) (Bogdan)"
+  ],
+  "desc": {
+   "en": "A chain of rotations from the double eight ending in a one-hand throw. Hand about 30 cm in from the edge.",
+   "de": "Eine Kette von Drehungen aus der Doppelacht, am Ende ein Einhand-Wurf. Hand etwa 30 cm von der Kante."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "∞ ×6 → ↑",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "double-spin",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=iseRhhNXreE",
+    "title": "Bogdan Albu, lesson 74"
+   }
+  ]
+ },
+ {
+  "no": 97,
+  "id": "throw-partner",
+  "code": "T19",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Partner throws",
+   "de": "Partnerwürfe"
+  },
+  "aka": [
+   "Lesson 54 and 56 to 58 (no name) (Bogdan)",
+   "裏筋投げ (Urasuji throw) (Japan)"
+  ],
+  "desc": {
+   "en": "Flat flies far, tilted comes back. Eye contact before the move, no visible preparation. The towel tells you when to let go.",
+   "de": "Flach fliegt weit, gekippt kommt zurück. Blickkontakt vor der Bewegung, kein sichtbares Ausholen. Das Tuch sagt, wann man loslässt."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ flat → partner",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "boomerang",
+   "op": "PLANE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=sjwMUCLzaCc",
+    "title": "Bogdan Albu, lesson 54"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=60GkoORMRsI",
+    "title": "Bogdan Albu, lesson 56"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=4tfmbu8JT7M",
+    "title": "Bogdan Albu, lesson 57"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=-9pjDMAftzg",
+    "title": "Bogdan Albu, lesson 58"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=gTryAwrchco",
+    "title": "AUFGUSS Now #24"
+   }
+  ]
+ },
+ {
+  "no": 98,
+  "id": "throw-lucas",
+  "code": "T20",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Reverse-angel throw",
+   "de": "Wurf aus dem umgekehrten Engel"
+  },
+  "aka": [
+   "逆エンジェル投げ, Lucas throw (Japan)"
+  ],
+  "desc": {
+   "en": "Named after a visiting Aufgussmeister. Used on musical accents or as a pass.",
+   "de": "Benannt nach einem Gast-Aufgussmeister. Auf Akzente der Musik oder als Pass."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ cut diagonally out of the arc",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "name",
+  "from": {
+   "id": "throw-partner",
+   "op": "SCALE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=gTryAwrchco",
+    "title": "AUFGUSS Now #24"
+   }
+  ]
+ },
+ {
+  "no": 99,
+  "id": "throw-athena",
+  "code": "T21",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Athena",
+   "de": "Athena"
+  },
+  "aka": [
+   "アテナ (no fixed name) (Japan)"
+  ],
+  "desc": {
+   "en": "Pushed up with the other hand at the moment of entering the pizza. Risky; used once as a highlight.",
+   "de": "Im Moment des Einstiegs in die Pizza mit der anderen Hand hochgedrückt. Riskant; einmal als Höhepunkt."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ at the entry into the pizza",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "name",
+  "from": {
+   "id": "throw-pizza",
+   "op": "ACCENT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=gTryAwrchco",
+    "title": "AUFGUSS Now #24"
+   }
+  ]
+ },
+ {
+  "no": 100,
+  "id": "glitch",
+  "code": "T22",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 2,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "The Glitch",
+   "de": "Der Glitch"
+  },
+  "aka": [
+   "The Glitch (Bogdan (his own))"
+  ],
+  "desc": {
+   "en": "Both hands let go on the way up of a parachute and catch again, as if never released. There is one right spot to let go.",
+   "de": "Beide Hände lassen im Aufsteigen eines Fallschirms los und fangen wieder, als wäre nie losgelassen worden. Es gibt genau eine richtige Stelle zum Loslassen."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "O·CC → ↑ → CC, mid-stroke",
+  "hold": "CC",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "half-glitch",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=1p45bM-uark",
+    "title": "Bogdan Albu, lesson 65"
+   }
+  ]
+ },
+ {
+  "no": 101,
+  "id": "pickup",
+  "code": "T23",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Pick-up into a wrist throw",
+   "de": "Aufnehmen in den Handgelenkwurf"
+  },
+  "aka": [
+   "Pick-up into Wrist Throw Behind the Back (Bogdan)"
+  ],
+  "desc": {
+   "en": "Straight from the folded towel on the stove. A session opener.",
+   "de": "Direkt vom gefalteten Tuch am Ofen. Ein Auftakt für die Runde."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "stove → ↑",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "boomerang",
+   "op": "SEQ"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=6jZYhD3Ow9k",
+    "title": "Bogdan Albu, lesson 71"
+   }
+  ]
+ },
+ {
+  "no": 102,
+  "id": "party",
+  "code": "T24",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Gestures during the flight",
+   "de": "Gesten während des Flugs"
+  },
+  "aka": [
+   "party tricks (Bogdan)"
+  ],
+  "desc": {
+   "en": "Check your watch, clap, or point at a guest while the towel is in the air. Lands about two times in ten, he says.",
+   "de": "Auf die Uhr schauen, klatschen oder auf einen Gast zeigen, während das Tuch in der Luft ist. Klappt bei ihm etwa zwei von zehn Mal."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "↑ + gesture, no look",
+  "hold": "Q",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "boomerang",
+   "op": "ACCENT"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=lUPeYgNJAbA",
+    "title": "Bogdan Albu, lesson 59"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=1yMEPQDU3qA",
+    "title": "Bogdan Albu, lesson 60"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=QDAQcMuAAwY",
+    "title": "Bogdan Albu, lesson 61"
+   }
+  ]
+ },
+ {
+  "no": 103,
+  "id": "throw-catch",
+  "code": "T25",
+  "level": 2,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "described",
+  "name": {
+   "en": "Straight-up throw from the upright circle",
+   "de": "Wurf gerade nach oben"
+  },
+  "aka": [
+   "Handtuch geworfen (Visar B)",
+   "Throw and catch (app)"
+  ],
+  "desc": {
+   "en": "Easy throws: from two hands to one, from one hand to the other. Dropping the towel costs points at championships.",
+   "de": "Einfache Würfe: von zwei Händen in eine, von einer Hand in die andere. Ein fallendes Tuch kostet bei Meisterschaften Punkte."
+  },
+  "use": {
+   "en": "Show effect early in the infusion, while it's not too hot yet.",
+   "de": "Show-Effekt früh im Aufguss, solange es noch nicht zu heiß ist."
+  },
+  "related": [
+   "Color guard tosses",
+   "Ribbon échappé",
+   "Frisbee",
+   "Juggling"
+  ],
+  "formal": "H·C ○S → ↑ → C",
+  "hold": "C",
+  "rule": "release",
+  "state": "air",
+  "source": "sourced",
+  "from": {
+   "id": "circles",
+   "op": "RELEASE"
+  },
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=AFK72PbLQPU",
+    "title": "Visar B, Show 29: Handtuch geworfen (towel thrown)"
+   }
+  ]
+ },
+ {
+  "no": 104,
+  "id": "flips",
+  "code": "T26",
+  "level": 3,
+  "family": "flight",
+  "tool": "towel",
+  "hands": 1,
+  "towels": 1,
+  "air": 1,
+  "heat": 1,
+  "show": 3,
+  "phase": [
+   "distribute"
+  ],
+  "status": "named",
+  "name": {
+   "en": "Flips",
+   "de": "Flips"
+  },
+  "aka": [
+   "Flips (app, Nordic tier list)"
+  ],
+  "desc": {
+   "en": "A name from a tier list.",
+   "de": "Ein Name aus einer Rangliste."
+  },
+  "use": {
+   "en": "Throw and catch. Held as: flight.",
+   "de": "Werfen und Fangen. Griff: Flug."
+  },
+  "related": [],
+  "formal": "?",
+  "hold": "C",
+  "rule": "release",
+  "state": "air",
+  "source": "none",
+  "from": null,
+  "videos": [
+   {
+    "url": "https://www.youtube.com/watch?v=9PxUf3MQp_g",
+    "title": "The Dirty copter (+ tier list)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=HN63qiPv45o",
+    "title": "Show Aufguss: advanced techniques"
+   }
+  ]
+ }
 ];
