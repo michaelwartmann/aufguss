@@ -225,7 +225,7 @@ The map now holds 104 moves: 86 with a source I read, 8 placed by name or descri
 
 ## 8. Still open
 
-1. The exact hand path of the Pizza and the "double eight" (over-under). Needs slow motion from Bogdan 7 and 10 or AUFGUSS Now 7.
+1. The gripped Pizza, partly checked on the slow motion of AUFGUSS Now 7: the hand keeps its grip, one turn is high above the head and the next is low in front of the body. Not resolved at that picture size: how the wrist turns, and so whether the arm is fully unwound after two turns.
 2. Whether the far-versus-same-spot throw follows the hold point (section 5).
 3. Visar B's Schleife, Raute, Brezel and Raute & Bogen: one-hand loops whose twist rule is not clear from the descriptions.
 4. The Japanese "Shachi", "Urasuji" and "reverse angel": named and described in passing, not seen.

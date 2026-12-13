@@ -2384,13 +2384,13 @@
    "id": "pizza",
    "family": "SPIN",
    "state": "q1",
-   "name": "Pizza",
+   "name": "Pizza, gripped",
    "code": "O·Q ○○H over-under",
    "hold": "Q",
    "rule": "over-under",
    "level": 3,
    "conf": "sourced",
-   "note": "Bogdan's first one-hand lesson; AUFGUSS Now calls it the basics of the basics. Throw the short edge to the inside and lift; the towel forms the pizza by itself. Hand up, the towel turns above; the hand enters from its back, the towel turns below; pull up. Holding the very end makes it ugly.",
+   "note": "Bogdan's first one-hand lesson; AUFGUSS Now calls it the basics of the basics. Throw the short edge to the inside and lift; the towel forms the pizza by itself. Hand up, the towel turns above; the hand enters from its back, the towel turns below; pull up. Holding the very end makes it ugly. Checked on the slow motion of AUFGUSS Now 7: the hand keeps its grip, one turn is high above the head and the next is low in front of the body.",
    "names": [
     {
      "name": "Pizza",
@@ -2909,13 +2909,13 @@
    "id": "plate",
    "family": "SPIN",
    "state": "t1",
-   "name": "Plate",
+   "name": "Pizza on the finger",
    "code": "O·X ○H point",
    "hold": "X",
    "rule": "fingers",
    "level": 5,
    "conf": "sourced",
-   "note": "The open towel spins flat on the raised fingers like a plate on a stick, started by a small toss. This is what the app calls Pizza.",
+   "note": "The open towel spins flat on a raised finger like a spinning top. Start with a normal rotation held at the edge, throw it up, and put the finger in from underneath; small circles of the finger keep it going. Some drive it with both hands in turn, two touches per turn (seen by Michael in the sauna).",
    "names": [
     {
      "name": "Jonglierteller",
@@ -2923,7 +2923,11 @@
     },
     {
      "name": "Pizza",
-     "who": "app"
+     "who": "app, and the saunas Michael knows"
+    },
+    {
+     "name": "Plate",
+     "who": "this map"
     }
    ],
    "sources": [
@@ -4361,12 +4365,12 @@
   {
    "name": "Pizza",
    "moves": [
-    "pizza",
     "plate",
+    "pizza",
     "pizza-vb",
     "twirl-pizza"
    ],
-   "note": "Bogdan, Aufguss.it, Japan and Canada mean the one-hand quarter-hold spin. Visar B means an upright spin flicked by two hands. The app means the plate on the fingers, which Visar B calls Jonglierteller."
+   "note": "Two moves share the name. On the finger: the towel is thrown up and spins on a finger under its middle (the app, Visar B's Jonglierteller). Gripped: the hand never lets go and the towel turns once high and once low (Bogdan, Aufguss.it, Japan, Canada). Visar B's own Pizza is a third thing, an upright spin flicked by two hands."
   },
   {
    "name": "Angel, Engel",

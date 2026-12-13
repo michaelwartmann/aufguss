@@ -4190,16 +4190,16 @@ window.AUFGUSS_TECHNIQUES = [
   ],
   "status": "described",
   "name": {
-   "en": "Pizza",
-   "de": "Pizza"
+   "en": "Pizza, gripped",
+   "de": "Pizza, gegriffen"
   },
   "aka": [
    "Pizza (Bogdan, Aufguss.it, Canada)",
    "ピザ (Japan)"
   ],
   "desc": {
-   "en": "Bogdan's first one-hand lesson; AUFGUSS Now calls it the basics of the basics. Throw the short edge to the inside and lift; the towel forms the pizza by itself. Hand up, the towel turns above; the hand enters from its back, the towel turns below; pull up. Holding the very end makes it ugly.",
-   "de": "Bogdans erste Einhand-Lektion; in Japan „die Basis der Basis“. Die kurze Kante nach innen werfen und anheben; das Tuch formt die Pizza von selbst. Hand hoch, das Tuch dreht oben; die Hand geht mit dem Handrücken hinein, das Tuch dreht unten; hochziehen. Ganz am Ende gegriffen wird sie unsauber."
+   "en": "Bogdan's first one-hand lesson; AUFGUSS Now calls it the basics of the basics. Throw the short edge to the inside and lift; the towel forms the pizza by itself. Hand up, the towel turns above; the hand enters from its back, the towel turns below; pull up. Holding the very end makes it ugly. Checked on the slow motion of AUFGUSS Now 7: the hand keeps its grip, one turn is high above the head and the next is low in front of the body.",
+   "de": "Bogdans erste Einhand-Lektion; in Japan „die Basis der Basis“. Die kurze Kante nach innen werfen und anheben; das Tuch formt die Pizza von selbst. Hand hoch, das Tuch dreht oben; die Hand geht mit dem Handrücken hinein, das Tuch dreht unten; hochziehen. Ganz am Ende gegriffen wird sie unsauber. In der Zeitlupe von AUFGUSS Now 7 geprüft: Die Hand behält den Griff, eine Drehung läuft hoch über dem Kopf, die nächste tief vor dem Körper."
   },
   "use": {
    "en": "Over-under: two turns per cycle. Held as: one hand, quarter hold.",
@@ -5006,16 +5006,17 @@ window.AUFGUSS_TECHNIQUES = [
   ],
   "status": "described",
   "name": {
-   "en": "Plate",
-   "de": "Jonglierteller"
+   "en": "Pizza on the finger",
+   "de": "Pizza auf dem Finger"
   },
   "aka": [
    "Jonglierteller (Visar B)",
-   "Pizza (app)"
+   "Pizza (app, and the saunas Michael knows)",
+   "Plate (this map)"
   ],
   "desc": {
-   "en": "The open towel spins flat on the raised fingers like a plate on a stick, started by a small toss. This is what the app calls Pizza.",
-   "de": "Das offene Tuch dreht flach auf den erhobenen Fingern wie ein Teller auf einem Stab, gestartet mit einem kleinen Wurf. Das nannte die App bisher Pizza."
+   "en": "The open towel spins flat on a raised finger like a spinning top. Start with a normal rotation held at the edge, throw it up, and put the finger in from underneath; small circles of the finger keep it going. Some drive it with both hands in turn, two touches per turn (seen by Michael in the sauna).",
+   "de": "Das offene Tuch dreht flach auf einem erhobenen Finger wie ein Kreisel. Mit einer normalen Drehung am Rand beginnen, hochwerfen und den Finger von unten hineinstecken; kleine Kreise des Fingers halten es in Gang. Manche treiben es abwechselnd mit beiden Händen an, zwei Berührungen pro Drehung."
   },
   "use": {
    "en": "Fingers as the swivel. Held as: one hand, near the middle.",
