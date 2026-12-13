@@ -234,6 +234,7 @@
           grip: demo.grip || "spread",
           hands(t, w) {
             const ph = ((w * t / TAU) % 1 + 1) % 1, R = at(ph, 1), L = at(ph, 2), out = { R, L, sameTowel: demo.grip === "corner" && !!K[0][2] };
+            if (demo.turns) out.angle = TAU * demo.turns * ph; // towel turns per cycle, driven by the hand
             if (demo.spin) { // the whole body turns: hands are authored in the body frame and rotated about the vertical axis
               const th = TAU * demo.spin * ph, c = Math.cos(th), sn = Math.sin(th), rot = (p) => p && v(p[0] * c + p[2] * sn, p[1], -p[0] * sn + p[2] * c);
               Object.assign(out, { R: rot(R), L: rot(L), Rl: R, Ll: L, yaw: th });
@@ -292,6 +293,7 @@
         let cloth;
         if (grip === "corner") cloth = new Cloth(4, 12, 0.375 * (d.big ? 1.33 : 1), 1.0 * (d.big ? 1.5 : 1) * (d.twoTowels ? 0.8 : 1)); // waving towel 100×75 cm folded double (Saunagut WM towel ≈ 0.66 kg)
         else if (grip === "center") cloth = new Cloth(9, 9, 0.7, 0.7);
+        else if (grip === "quarter") cloth = new Cloth(7, 11, 0.7, 1.0); // open towel 100×70, one hand a quarter along the long edge
         else if (grip === "vertical") cloth = new Cloth(7, 8, 0.75 * (d.big ? 1.3 : 1), 1.0);
         else if (grip === "fan") cloth = null;
         else cloth = new Cloth(8, 6, d.cloth ? d.cloth[0] : 0.75, d.cloth ? d.cloth[1] : 0.5); // open towel, top edge held
@@ -331,6 +333,9 @@
       if (grip === "corner") {
         if (this.thrown && n === 0) return;
         cl.pin.set(cl.idx(0, 0), hand); cl.pin.set(cl.idx(1, 0), add(hand, v(0.07, 0, 0)));
+      } else if (grip === "quarter") { // the fist holds a piece of the long edge and turns it (h.angle); the rest of the sheet is free
+        const a = h.angle || 0, e = v(Math.cos(a), 0, Math.sin(a)), nn = v(-Math.sin(a), 0, Math.cos(a));
+        cl.pin.set(cl.idx(0, 3), hand); cl.pin.set(cl.idx(0, 4), add(hand, mul(e, 0.1))); cl.pin.set(cl.idx(1, 3), add(hand, mul(nn, 0.117)));
       } else if (grip === "spread") {
         cl.pin.set(cl.idx(0, 0), h.L); cl.pin.set(cl.idx(cl.cols - 1, 0), h.R);
       } else if (grip === "vertical") {
