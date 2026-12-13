@@ -60,16 +60,16 @@ window.AUFGUSS_TECHNIQUES = [
     "title": "Aufguss vs Neppa: grips and parachute (JP)"
    },
    {
+    "url": "https://www.youtube.com/watch?v=uqz_wpzrpvA",
+    "title": "Aufguss.it – Bovenklap (via Dutch sauna master association)"
+   },
+   {
     "url": "https://www.youtube.com/watch?v=YJMdM9D-fZ8",
     "title": "Loylymasters: Parachute"
    },
    {
     "url": "https://www.youtube.com/watch?v=OmhDskeVANg",
     "title": "PortaSauna: What is Aufguss?"
-   },
-   {
-    "url": "https://www.youtube.com/watch?v=uqz_wpzrpvA",
-    "title": "Aufguss.it – Bovenklap (via Dutch sauna master association)"
    }
   ],
   "demo": {
@@ -310,7 +310,175 @@ window.AUFGUSS_TECHNIQUES = [
     "url": "https://www.youtube.com/watch?v=6SD0Dz3Vm2c",
     "title": "Visar B, Classic 4: Delphin"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.8,
+   "cloth": [
+    0.85,
+    0.6
+   ],
+   "keys": [
+    [
+     0,
+     [
+      0.3,
+      1.95,
+      0.3
+     ],
+     [
+      -0.3,
+      1.95,
+      0.3
+     ]
+    ],
+    [
+     0.0833,
+     [
+      0.3,
+      1.89,
+      0.46
+     ],
+     [
+      -0.3,
+      1.89,
+      0.46
+     ]
+    ],
+    [
+     0.1667,
+     [
+      0.3,
+      1.725,
+      0.577
+     ],
+     [
+      -0.3,
+      1.725,
+      0.577
+     ]
+    ],
+    [
+     0.25,
+     [
+      0.3,
+      1.5,
+      0.62
+     ],
+     [
+      -0.3,
+      1.5,
+      0.62
+     ]
+    ],
+    [
+     0.3333,
+     [
+      0.3,
+      1.275,
+      0.577
+     ],
+     [
+      -0.3,
+      1.275,
+      0.577
+     ]
+    ],
+    [
+     0.4167,
+     [
+      0.3,
+      1.11,
+      0.46
+     ],
+     [
+      -0.3,
+      1.11,
+      0.46
+     ]
+    ],
+    [
+     0.5,
+     [
+      0.3,
+      1.05,
+      0.3
+     ],
+     [
+      -0.3,
+      1.05,
+      0.3
+     ]
+    ],
+    [
+     0.5833,
+     [
+      0.3,
+      1.11,
+      0.14
+     ],
+     [
+      -0.3,
+      1.11,
+      0.14
+     ]
+    ],
+    [
+     0.6667,
+     [
+      0.3,
+      1.275,
+      0.023
+     ],
+     [
+      -0.3,
+      1.275,
+      0.023
+     ]
+    ],
+    [
+     0.75,
+     [
+      0.3,
+      1.5,
+      -0.02
+     ],
+     [
+      -0.3,
+      1.5,
+      -0.02
+     ]
+    ],
+    [
+     0.8333,
+     [
+      0.3,
+      1.725,
+      0.023
+     ],
+     [
+      -0.3,
+      1.725,
+      0.023
+     ]
+    ],
+    [
+     0.9167,
+     [
+      0.3,
+      1.89,
+      0.14
+     ],
+     [
+      -0.3,
+      1.89,
+      0.14
+     ]
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 5,
@@ -618,12 +786,12 @@ window.AUFGUSS_TECHNIQUES = [
   },
   "videos": [
    {
-    "url": "https://www.youtube.com/watch?v=Nc-3e1x6XdE",
-    "title": "Loylymasters: Comb"
-   },
-   {
     "url": "https://www.youtube.com/watch?v=pzGbE27Oh9s",
     "title": "Aufguss.it 3 – Comb"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Nc-3e1x6XdE",
+    "title": "Loylymasters: Comb"
    }
   ],
   "demo": {
@@ -1420,7 +1588,175 @@ window.AUFGUSS_TECHNIQUES = [
     "url": "https://www.youtube.com/watch?v=fWU44po2WFw",
     "title": "Visar B, Classic 5: Yin"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.7,
+   "cloth": [
+    0.85,
+    0.6
+   ],
+   "keys": [
+    [
+     0,
+     [
+      0.3,
+      1.45,
+      0.47
+     ],
+     [
+      -0.3,
+      1.45,
+      0.23
+     ]
+    ],
+    [
+     0.0833,
+     [
+      0.3,
+      1.675,
+      0.454
+     ],
+     [
+      -0.3,
+      1.225,
+      0.246
+     ]
+    ],
+    [
+     0.1667,
+     [
+      0.3,
+      1.84,
+      0.41
+     ],
+     [
+      -0.3,
+      1.06,
+      0.29
+     ]
+    ],
+    [
+     0.25,
+     [
+      0.3,
+      1.9,
+      0.35
+     ],
+     [
+      -0.3,
+      1,
+      0.35
+     ]
+    ],
+    [
+     0.3333,
+     [
+      0.3,
+      1.84,
+      0.29
+     ],
+     [
+      -0.3,
+      1.06,
+      0.41
+     ]
+    ],
+    [
+     0.4167,
+     [
+      0.3,
+      1.675,
+      0.246
+     ],
+     [
+      -0.3,
+      1.225,
+      0.454
+     ]
+    ],
+    [
+     0.5,
+     [
+      0.3,
+      1.45,
+      0.23
+     ],
+     [
+      -0.3,
+      1.45,
+      0.47
+     ]
+    ],
+    [
+     0.5833,
+     [
+      0.3,
+      1.225,
+      0.246
+     ],
+     [
+      -0.3,
+      1.675,
+      0.454
+     ]
+    ],
+    [
+     0.6667,
+     [
+      0.3,
+      1.06,
+      0.29
+     ],
+     [
+      -0.3,
+      1.84,
+      0.41
+     ]
+    ],
+    [
+     0.75,
+     [
+      0.3,
+      1,
+      0.35
+     ],
+     [
+      -0.3,
+      1.9,
+      0.35
+     ]
+    ],
+    [
+     0.8333,
+     [
+      0.3,
+      1.06,
+      0.41
+     ],
+     [
+      -0.3,
+      1.84,
+      0.29
+     ]
+    ],
+    [
+     0.9167,
+     [
+      0.3,
+      1.225,
+      0.454
+     ],
+     [
+      -0.3,
+      1.675,
+      0.246
+     ]
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 19,
@@ -1523,7 +1859,227 @@ window.AUFGUSS_TECHNIQUES = [
     "url": "https://www.youtube.com/watch?v=uC2O0l2fzgY",
     "title": "Nordic Health & Living: X to one-hand transitions"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.6,
+   "cloth": [
+    0.85,
+    0.6
+   ],
+   "keys": [
+    [
+     0,
+     [
+      0.68,
+      1.9,
+      0.35
+     ],
+     [
+      0.12,
+      1.3,
+      0.35
+     ]
+    ],
+    [
+     0.0625,
+     [
+      0.65,
+      2.16,
+      0.35
+     ],
+     [
+      0.09,
+      1.606,
+      0.35
+     ]
+    ],
+    [
+     0.125,
+     [
+      0.563,
+      2.212,
+      0.35
+     ],
+     [
+      0.003,
+      1.788,
+      0.35
+     ]
+    ],
+    [
+     0.1875,
+     [
+      0.433,
+      1.998,
+      0.35
+     ],
+     [
+      -0.127,
+      1.768,
+      0.35
+     ]
+    ],
+    [
+     0.25,
+     [
+      0.28,
+      1.6,
+      0.35
+     ],
+     [
+      -0.28,
+      1.6,
+      0.35
+     ]
+    ],
+    [
+     0.3125,
+     [
+      0.127,
+      1.202,
+      0.35
+     ],
+     [
+      -0.433,
+      1.432,
+      0.35
+     ]
+    ],
+    [
+     0.375,
+     [
+      -0.003,
+      0.988,
+      0.35
+     ],
+     [
+      -0.563,
+      1.412,
+      0.35
+     ]
+    ],
+    [
+     0.4375,
+     [
+      -0.09,
+      1.04,
+      0.35
+     ],
+     [
+      -0.65,
+      1.594,
+      0.35
+     ]
+    ],
+    [
+     0.5,
+     [
+      -0.12,
+      1.3,
+      0.35
+     ],
+     [
+      -0.68,
+      1.9,
+      0.35
+     ]
+    ],
+    [
+     0.5625,
+     [
+      -0.09,
+      1.606,
+      0.35
+     ],
+     [
+      -0.65,
+      2.16,
+      0.35
+     ]
+    ],
+    [
+     0.625,
+     [
+      -0.003,
+      1.788,
+      0.35
+     ],
+     [
+      -0.563,
+      2.212,
+      0.35
+     ]
+    ],
+    [
+     0.6875,
+     [
+      0.127,
+      1.768,
+      0.35
+     ],
+     [
+      -0.433,
+      1.998,
+      0.35
+     ]
+    ],
+    [
+     0.75,
+     [
+      0.28,
+      1.6,
+      0.35
+     ],
+     [
+      -0.28,
+      1.6,
+      0.35
+     ]
+    ],
+    [
+     0.8125,
+     [
+      0.433,
+      1.432,
+      0.35
+     ],
+     [
+      -0.127,
+      1.202,
+      0.35
+     ]
+    ],
+    [
+     0.875,
+     [
+      0.563,
+      1.412,
+      0.35
+     ],
+     [
+      0.003,
+      0.988,
+      0.35
+     ]
+    ],
+    [
+     0.9375,
+     [
+      0.65,
+      1.594,
+      0.35
+     ],
+     [
+      0.09,
+      1.04,
+      0.35
+     ]
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 21,
@@ -1721,18 +2277,186 @@ window.AUFGUSS_TECHNIQUES = [
   },
   "videos": [
    {
-    "url": "https://www.youtube.com/watch?v=koMBFmkIC8s",
-    "title": "Aufguss.it 11: Angel"
-   },
-   {
     "url": "https://www.youtube.com/watch?v=-2r3yqL0ecM",
     "title": "Bogdan Albu, lesson 8"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=koMBFmkIC8s",
+    "title": "Aufguss.it 11: Angel"
    },
    {
     "url": "https://www.youtube.com/watch?v=7TEES9A-Y0k",
     "title": "Loylymasters: Angel v1"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.6,
+   "cloth": [
+    0.85,
+    0.6
+   ],
+   "keys": [
+    [
+     0,
+     [
+      0.483,
+      1.28,
+      -0.14
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.0833,
+     [
+      0.512,
+      1.309,
+      -0.082
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.1667,
+     [
+      0.55,
+      1.394,
+      0.088
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.25,
+     [
+      0.495,
+      1.509,
+      0.317
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.3333,
+     [
+      0.331,
+      1.6,
+      0.499
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.4167,
+     [
+      0.162,
+      1.639,
+      0.578
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.5,
+     [
+      0.093,
+      1.646,
+      0.593
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.5833,
+     [
+      0.162,
+      1.639,
+      0.578
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.6667,
+     [
+      0.331,
+      1.6,
+      0.499
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.75,
+     [
+      0.495,
+      1.509,
+      0.317
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.8333,
+     [
+      0.55,
+      1.394,
+      0.088
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ],
+    [
+     0.9167,
+     [
+      0.512,
+      1.309,
+      -0.082
+     ],
+     [
+      0.16,
+      1.45,
+      0.14
+     ]
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 25,
@@ -1781,7 +2505,227 @@ window.AUFGUSS_TECHNIQUES = [
     "url": "https://www.youtube.com/watch?v=aH5VBpaSJsk",
     "title": "Gerald Gärtner: Achter-Technik"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "spread",
+   "speed": 0.6,
+   "cloth": [
+    0.85,
+    0.6
+   ],
+   "keys": [
+    [
+     0,
+     [
+      0.32,
+      1.4,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.0625,
+     [
+      0.404,
+      1.626,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.125,
+     [
+      0.476,
+      1.72,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.1875,
+     [
+      0.523,
+      1.626,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.25,
+     [
+      0.54,
+      1.4,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.3125,
+     [
+      0.523,
+      1.174,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.375,
+     [
+      0.476,
+      1.08,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.4375,
+     [
+      0.404,
+      1.174,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.5,
+     [
+      0.32,
+      1.4,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.5625,
+     [
+      0.236,
+      1.626,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.625,
+     [
+      0.164,
+      1.72,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.6875,
+     [
+      0.117,
+      1.626,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.75,
+     [
+      0.1,
+      1.4,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.8125,
+     [
+      0.117,
+      1.174,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.875,
+     [
+      0.164,
+      1.08,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ],
+    [
+     0.9375,
+     [
+      0.236,
+      1.174,
+      0.42
+     ],
+     [
+      -0.12,
+      1.25,
+      0.36
+     ]
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 26,
@@ -2551,12 +3495,12 @@ window.AUFGUSS_TECHNIQUES = [
     "title": "Visar B, Classic 1: Windmühle"
    },
    {
-    "url": "https://www.youtube.com/watch?v=OmhDskeVANg",
-    "title": "PortaSauna: What is Aufguss?"
-   },
-   {
     "url": "https://www.youtube.com/watch?v=YETT86EXfyA",
     "title": "Aufguss.it – Helicopter (Helikopter)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=OmhDskeVANg",
+    "title": "PortaSauna: What is Aufguss?"
    }
   ],
   "demo": {
@@ -3853,14 +4797,234 @@ window.AUFGUSS_TECHNIQUES = [
     "title": "AUFGUSS Now #16"
    },
    {
-    "url": "https://www.youtube.com/watch?v=hVyT9fQ6C18",
-    "title": "Aufguss.it 14: The Wheel"
-   },
-   {
     "url": "https://www.youtube.com/watch?v=jGcCsha3t4U",
     "title": "Great Canadian Aufguss Society: Towel turning"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=hVyT9fQ6C18",
+    "title": "Aufguss.it 14: The Wheel"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "quarter",
+   "plane": "F",
+   "gripRow": 0,
+   "turns": 2,
+   "swap": true,
+   "speed": 0.65,
+   "keys": [
+    [
+     0,
+     [
+      0.12,
+      1.25,
+      0.38
+     ],
+     [
+      0.1,
+      1.25,
+      0.35
+     ]
+    ],
+    [
+     0.0625,
+     [
+      0.085,
+      1.335,
+      0.38
+     ],
+     [
+      0.065,
+      1.335,
+      0.35
+     ]
+    ],
+    [
+     0.125,
+     [
+      0,
+      1.37,
+      0.38
+     ],
+     [
+      -0.02,
+      1.37,
+      0.35
+     ]
+    ],
+    [
+     0.1875,
+     [
+      -0.085,
+      1.335,
+      0.38
+     ],
+     [
+      -0.105,
+      1.335,
+      0.35
+     ]
+    ],
+    [
+     0.25,
+     [
+      -0.12,
+      1.25,
+      0.38
+     ],
+     [
+      -0.14,
+      1.25,
+      0.35
+     ]
+    ],
+    [
+     0.3125,
+     [
+      -0.085,
+      1.165,
+      0.38
+     ],
+     [
+      -0.105,
+      1.165,
+      0.35
+     ]
+    ],
+    [
+     0.375,
+     [
+      0,
+      1.13,
+      0.38
+     ],
+     [
+      -0.02,
+      1.13,
+      0.35
+     ]
+    ],
+    [
+     0.4375,
+     [
+      0.085,
+      1.165,
+      0.38
+     ],
+     [
+      0.065,
+      1.165,
+      0.35
+     ]
+    ],
+    [
+     0.5,
+     [
+      0.12,
+      1.25,
+      0.38
+     ],
+     [
+      0.1,
+      1.25,
+      0.35
+     ]
+    ],
+    [
+     0.5625,
+     [
+      0.085,
+      1.335,
+      0.38
+     ],
+     [
+      0.065,
+      1.335,
+      0.35
+     ]
+    ],
+    [
+     0.625,
+     [
+      0,
+      1.37,
+      0.38
+     ],
+     [
+      -0.02,
+      1.37,
+      0.35
+     ]
+    ],
+    [
+     0.6875,
+     [
+      -0.085,
+      1.335,
+      0.38
+     ],
+     [
+      -0.105,
+      1.335,
+      0.35
+     ]
+    ],
+    [
+     0.75,
+     [
+      -0.12,
+      1.25,
+      0.38
+     ],
+     [
+      -0.14,
+      1.25,
+      0.35
+     ]
+    ],
+    [
+     0.8125,
+     [
+      -0.085,
+      1.165,
+      0.38
+     ],
+     [
+      -0.105,
+      1.165,
+      0.35
+     ]
+    ],
+    [
+     0.875,
+     [
+      0,
+      1.13,
+      0.38
+     ],
+     [
+      -0.02,
+      1.13,
+      0.35
+     ]
+    ],
+    [
+     0.9375,
+     [
+      0.085,
+      1.165,
+      0.38
+     ],
+     [
+      0.065,
+      1.165,
+      0.35
+     ]
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 45,
@@ -4222,16 +5386,16 @@ window.AUFGUSS_TECHNIQUES = [
     "title": "AUFGUSS Now #7"
    },
    {
+    "url": "https://www.youtube.com/watch?v=vsEpoz5hSRA",
+    "title": "Great Canadian Aufguss Society: Pizza"
+   },
+   {
     "url": "https://www.youtube.com/watch?v=bturAlyvaq8",
     "title": "Aufguss.it 12: Pizza"
    },
    {
     "url": "https://www.youtube.com/watch?v=Go2RFJUoV_w",
     "title": "Aufguss.it 18: 1 hand 2 hands"
-   },
-   {
-    "url": "https://www.youtube.com/watch?v=vsEpoz5hSRA",
-    "title": "Great Canadian Aufguss Society: Pizza"
    }
   ],
   "demo": {
@@ -4435,7 +5599,162 @@ window.AUFGUSS_TECHNIQUES = [
     "url": "https://www.youtube.com/watch?v=hUHqmJTJ4Bg",
     "title": "AUFGUSS Now #21"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "quarter",
+   "mirror": true,
+   "turns": 2,
+   "angleSign": -1,
+   "speed": 0.6,
+   "keys": [
+    [
+     0,
+     [
+      0.46,
+      2.01,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.0625,
+     [
+      0.413,
+      1.976,
+      0.187
+     ],
+     null
+    ],
+    [
+     0.125,
+     [
+      0.3,
+      1.878,
+      0.14
+     ],
+     null
+    ],
+    [
+     0.1875,
+     [
+      0.187,
+      1.732,
+      0.187
+     ],
+     null
+    ],
+    [
+     0.25,
+     [
+      0.14,
+      1.56,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.3125,
+     [
+      0.187,
+      1.388,
+      0.413
+     ],
+     null
+    ],
+    [
+     0.375,
+     [
+      0.3,
+      1.242,
+      0.46
+     ],
+     null
+    ],
+    [
+     0.4375,
+     [
+      0.413,
+      1.144,
+      0.413
+     ],
+     null
+    ],
+    [
+     0.5,
+     [
+      0.46,
+      1.11,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.5625,
+     [
+      0.413,
+      1.144,
+      0.187
+     ],
+     null
+    ],
+    [
+     0.625,
+     [
+      0.3,
+      1.242,
+      0.14
+     ],
+     null
+    ],
+    [
+     0.6875,
+     [
+      0.187,
+      1.388,
+      0.187
+     ],
+     null
+    ],
+    [
+     0.75,
+     [
+      0.14,
+      1.56,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.8125,
+     [
+      0.187,
+      1.732,
+      0.413
+     ],
+     null
+    ],
+    [
+     0.875,
+     [
+      0.3,
+      1.878,
+      0.46
+     ],
+     null
+    ],
+    [
+     0.9375,
+     [
+      0.413,
+      1.976,
+      0.413
+     ],
+     null
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 53,
@@ -4488,7 +5807,161 @@ window.AUFGUSS_TECHNIQUES = [
     "url": "https://www.youtube.com/watch?v=YJf_xiTEy9c",
     "title": "Bogdan Albu, lesson 15"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "quarter",
+   "mirror": true,
+   "turns": 2,
+   "speed": 0.6,
+   "keys": [
+    [
+     0,
+     [
+      0.56,
+      1.15,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.0625,
+     [
+      0.508,
+      1.182,
+      0.399
+     ],
+     null
+    ],
+    [
+     0.125,
+     [
+      0.376,
+      1.274,
+      0.44
+     ],
+     null
+    ],
+    [
+     0.1875,
+     [
+      0.228,
+      1.412,
+      0.399
+     ],
+     null
+    ],
+    [
+     0.25,
+     [
+      0.13,
+      1.575,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.3125,
+     [
+      0.114,
+      1.738,
+      0.201
+     ],
+     null
+    ],
+    [
+     0.375,
+     [
+      0.164,
+      1.876,
+      0.16
+     ],
+     null
+    ],
+    [
+     0.4375,
+     [
+      0.23,
+      1.968,
+      0.201
+     ],
+     null
+    ],
+    [
+     0.5,
+     [
+      0.26,
+      2,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.5625,
+     [
+      0.23,
+      1.968,
+      0.399
+     ],
+     null
+    ],
+    [
+     0.625,
+     [
+      0.164,
+      1.876,
+      0.44
+     ],
+     null
+    ],
+    [
+     0.6875,
+     [
+      0.114,
+      1.738,
+      0.399
+     ],
+     null
+    ],
+    [
+     0.75,
+     [
+      0.13,
+      1.575,
+      0.3
+     ],
+     null
+    ],
+    [
+     0.8125,
+     [
+      0.228,
+      1.412,
+      0.201
+     ],
+     null
+    ],
+    [
+     0.875,
+     [
+      0.376,
+      1.274,
+      0.16
+     ],
+     null
+    ],
+    [
+     0.9375,
+     [
+      0.508,
+      1.182,
+      0.201
+     ],
+     null
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 54,
@@ -4536,7 +6009,234 @@ window.AUFGUSS_TECHNIQUES = [
     "url": "https://www.youtube.com/watch?v=apgEfC4CJ0g",
     "title": "Bogdan Albu, lesson 11"
    }
-  ]
+  ],
+  "demo": {
+   "kind": "keys",
+   "grip": "quarter",
+   "mirror": true,
+   "turns": 1,
+   "swing": 6.2832,
+   "speed": 0.5,
+   "keys": [
+    [
+     0,
+     [
+      0.44,
+      1.35,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.0417,
+     [
+      0.292,
+      1.39,
+      0.5
+     ],
+     null
+    ],
+    [
+     0.0833,
+     [
+      0.16,
+      1.419,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.125,
+     [
+      0.263,
+      1.43,
+      0.225
+     ],
+     null
+    ],
+    [
+     0.1667,
+     [
+      0.393,
+      1.419,
+      0.256
+     ],
+     null
+    ],
+    [
+     0.2083,
+     [
+      0.437,
+      1.39,
+      0.33
+     ],
+     null
+    ],
+    [
+     0.25,
+     [
+      0.44,
+      1.35,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.2917,
+     [
+      0.437,
+      1.31,
+      0.33
+     ],
+     null
+    ],
+    [
+     0.3333,
+     [
+      0.393,
+      1.281,
+      0.256
+     ],
+     null
+    ],
+    [
+     0.375,
+     [
+      0.263,
+      1.27,
+      0.225
+     ],
+     null
+    ],
+    [
+     0.4167,
+     [
+      0.16,
+      1.281,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.4583,
+     [
+      0.292,
+      1.31,
+      0.5
+     ],
+     null
+    ],
+    [
+     0.5,
+     [
+      0.44,
+      1.35,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.5417,
+     [
+      0.292,
+      1.39,
+      0.22
+     ],
+     null
+    ],
+    [
+     0.5833,
+     [
+      0.16,
+      1.419,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.625,
+     [
+      0.263,
+      1.43,
+      0.495
+     ],
+     null
+    ],
+    [
+     0.6667,
+     [
+      0.393,
+      1.419,
+      0.464
+     ],
+     null
+    ],
+    [
+     0.7083,
+     [
+      0.437,
+      1.39,
+      0.39
+     ],
+     null
+    ],
+    [
+     0.75,
+     [
+      0.44,
+      1.35,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.7917,
+     [
+      0.437,
+      1.31,
+      0.39
+     ],
+     null
+    ],
+    [
+     0.8333,
+     [
+      0.393,
+      1.281,
+      0.464
+     ],
+     null
+    ],
+    [
+     0.875,
+     [
+      0.263,
+      1.27,
+      0.495
+     ],
+     null
+    ],
+    [
+     0.9167,
+     [
+      0.16,
+      1.281,
+      0.36
+     ],
+     null
+    ],
+    [
+     0.9583,
+     [
+      0.292,
+      1.31,
+      0.22
+     ],
+     null
+    ]
+   ],
+   "source": "Authored from the teachers' descriptions (notes of 13 Dec 2026). Meant to be recognisable, not exact. Not tracked."
+  }
  },
  {
   "no": 55,
@@ -5202,12 +6902,12 @@ window.AUFGUSS_TECHNIQUES = [
   },
   "videos": [
    {
-    "url": "https://www.youtube.com/watch?v=k6o3zRlHOMY",
-    "title": "AUFGUSS Now #22"
-   },
-   {
     "url": "https://www.youtube.com/watch?v=ZkyMIK1DQ38",
     "title": "Bogdan Albu, lesson 27"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=k6o3zRlHOMY",
+    "title": "AUFGUSS Now #22"
    },
    {
     "url": "https://www.youtube.com/watch?v=J5-KKZZsc7M",

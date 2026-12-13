@@ -234,7 +234,8 @@
           grip: demo.grip || "spread",
           hands(t, w) {
             const ph = ((w * t / TAU) % 1 + 1) % 1, R = at(ph, 1), L = at(ph, 2), out = { R, L, sameTowel: demo.grip === "corner" && !!K[0][2] };
-            if (demo.turns) { out.angle = (demo.angle0 || 0) + (demo.angleSign || 1) * TAU * demo.turns * ph; out.plane = demo.plane;
+            if (demo.turns) { out.angle = (demo.angle0 || 0) + (demo.swing ? demo.swing * Math.sin(TAU * ph) : (demo.angleSign || 1) * TAU * demo.turns * ph); out.plane = demo.plane;
+              out.gripRow = demo.gripRow; if (demo.swap) out.use = Math.floor(demo.turns * ph) % 2 ? "L" : "R"; // swing: wind and unwind; swap: hands take turns
               if (demo.weave) { // side: +1 on one side, -1 on the other, changing smoothly around ph = 0.5 and ph = 1
                 const wd = demo.weave.width, d1 = Math.abs(ph - 0.5), d0 = Math.min(ph, 1 - ph);
                 let sg = ph < 0.5 ? 1 : -1;
@@ -346,7 +347,9 @@
           const sy = Math.sin(h.planeYaw || 0), cy = Math.cos(h.planeYaw || 0);
           e = v(Math.cos(a) * sy, -Math.sin(a), Math.cos(a) * cy); nn = v(-Math.sin(a) * sy, -Math.cos(a), -Math.sin(a) * cy);
         }
-        cl.pin.set(cl.idx(0, 3), hand); cl.pin.set(cl.idx(0, 4), add(hand, mul(e, 0.1))); cl.pin.set(cl.idx(1, 3), add(hand, mul(nn, 0.117)));
+        if (h.plane === "F") { e = v(Math.cos(a), Math.sin(a), 0); nn = v(-Math.sin(a), Math.cos(a), 0); } // upright plane in front of the body
+        const gr = h.gripRow == null ? 3 : h.gripRow, gh = h.use === "L" && h.L ? h.L : hand; // gripRow: where along the long edge; use: which hand holds right now
+        cl.pin.set(cl.idx(0, gr), gh); cl.pin.set(cl.idx(0, gr + 1), add(gh, mul(e, 0.1))); cl.pin.set(cl.idx(1, gr), add(gh, mul(nn, 0.117)));
       } else if (grip === "spread") {
         cl.pin.set(cl.idx(0, 0), h.L); cl.pin.set(cl.idx(cl.cols - 1, 0), h.R);
       } else if (grip === "vertical") {
