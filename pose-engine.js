@@ -98,11 +98,14 @@
     // gentle start
     panda: { body: "#f7f7f3", shade: "#e4e4de", cream: "#ffffff", belly: false, limbs: "#2c2c30", earC: "#2c2c30", inner: "#46464c", eyePatch: "#2c2c30", eyeC: "#ffffff", ears: "round", muzzle: "round", tail: "stub", tailC: "#f7f7f3" },
     koala: { body: "#a6aab0", shade: "#91969c", cream: "#e8eaed", inner: "#f4e6e8", ears: "round", earSize: 0.56, earAng: 58, muzzle: "round", noseBig: 2.6, tail: "none" },
+    // People: the same skeleton, slimmer, with hair and clothes. human: true switches the drawing below.
+    alyona: { human: true, body: "#f6f1e7", shade: "#f6f1e7", headC: "#f4d6c2", skin: "#f4d6c2", limbs: "#f6f1e7", legs: "#3b3340", hair: "#e9c76a", hairLine: "#b8923a", braid: 1, tie: "#b3283a",
+      shawl: "#9b2335", flowers: ["#f2a7b5", "#f4d35e", "#7fb069"], skirt: "#2f3e63", trim: "#b3283a", eyeC: "#2f4a6b", cheek: "#f0b3a6", ears: "none", muzzle: "none", tail: "none", belly: false },
     turtle: { body: "#93c26d", shade: "#7eac5a", cream: "#ece6b4", ears: "none", muzzle: "none", tail: "stub", tailC: "#7eac5a", shell: "#73552f", shellInner: "#8e6c3f" },
   };
   function svgInner(pose, o) {
     o = o || {};
-    const S = STYLES[o.style] || STYLES.stick;
+    let S = STYLES[o.style] || STYLES.stick;
     const J = compute(pose, { head: S.head });
     const b = bounds(J, S.head);
     const cx = VB.w / 2 - (b.minX + b.maxX) / 2;
@@ -110,13 +113,14 @@
     const line = pts => pts.map((p, i) => (i ? "L" : "M") + X(p) + " " + Y(p)).join(" ");
     const front = J.w > 0.5;
     const K = Object.assign({}, KITS.cat, S.cat ? KITS[o.animal] || {} : {});
+    if (S.cat && K.human) S = Object.assign({}, S, { arm: 9, leg: 10, torso: 22, torsoFront: 27, neck: 8 }); // a person is slimmer than a mascot
     const nearC = (S.cat && K.body) || S.near, farC = front ? nearC : (S.cat && K.shade) || S.far;
     const plain = (pts, c, sw) => `<path d="${line(pts)}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
     // contour: the same shape drawn a little wider in the line colour underneath, so every arm and leg reads clearly
     const limb = (pts, c, sw) => (S.line ? plain(pts, S.line, sw + 2 * S.lw) : "") + plain(pts, c, sw);
     const tw = front ? S.torsoFront : S.torso, tpath = `M${X(J.hip)} ${Y(J.hip)} Q${X(J.spineC)} ${Y(J.spineC)} ${X(J.sh)} ${Y(J.sh)}`;
     const torso = (S.line ? `<path d="${tpath}" fill="none" stroke="${S.line}" stroke-width="${tw + 2 * S.lw}" stroke-linecap="round"/>` : "") + `<path d="${tpath}" fill="none" stroke="${nearC}" stroke-width="${tw}" stroke-linecap="round"/>`;
-    const neck = plain([J.sh, J.neck], nearC, S.neck);
+    const neck = plain([J.sh, J.neck], S.cat && K.human ? K.skin : nearC, S.neck);
     const r = S.head, c = J.head, hA = J.hAng;
     const at = (base, ang, d) => step(base, ang, d);
     let ears = "", face = "", tail = "";
@@ -298,13 +302,44 @@
       const sw = (b.maxX - b.minX) / 2 * 0.85 + 12;
       shadow = `<ellipse cx="${(VB.w / 2).toFixed(1)}" cy="${VB.floor + 5}" rx="${sw.toFixed(1)}" ry="6" fill="var(--cat-shadow, #e3cfb3)"/>`;
     }
-    const head = front2 + ears + `<circle cx="${X(c)}" cy="${Y(c)}" r="${r}" fill="${headC}"${S.line ? ` stroke="${S.line}" stroke-width="${S.lw}"` : ""}/>` + face;
+    let hairTop = "", skirt = "", handN = "", handF = "";
+    if (S.cat && K.human) {
+      const fwd = hA - 90, P = (f, u) => at(at(c, fwd, r * f), hA, r * u), ln = ` stroke="${S.line}" stroke-width="${S.lw}" stroke-linejoin="round"`;
+      const pt = q => `${X(q)} ${Y(q)}`, dotc = (q, rr, f, st) => `<circle cx="${X(q)}" cy="${Y(q)}" r="${rr}" fill="${f}"${st ? ln : ""}/>`;
+      // hair behind the head, then a side-swept fringe over the forehead
+      front2 += `<circle cx="${X(P(0, 0.12))}" cy="${Y(P(0, 0.12))}" r="${(r * 1.12).toFixed(1)}" fill="${K.hair}"${ln}/>`;
+      hairTop = `<path d="M${pt(P(-1.02, 0.02))} Q${pt(P(-1.1, 1.12))} ${pt(P(0, 1.08))} Q${pt(P(1.1, 1.12))} ${pt(P(1.02, 0.02))} Q${pt(P(0.7, 0.52))} ${pt(P(0.15, 0.44))} Q${pt(P(-0.5, 0.66))} ${pt(P(-1.02, 0.02))} Z" fill="${K.hair}"${ln}/>`;
+      // reserved face: brows and a small, almost straight mouth (replaces the mascot smile)
+      face = [1, -1].map(sg => dotc(P(0.4 * sg, 0.02), (r * 0.12).toFixed(1), K.eyeC) + `<path d="M${pt(P(0.26 * sg, 0.24))} L${pt(P(0.56 * sg, 0.27))}" stroke="${K.hairLine}" stroke-width="1.4" stroke-linecap="round"/>`
+        + `<ellipse cx="${X(P(0.6 * sg, -0.26))}" cy="${Y(P(0.6 * sg, -0.26))}" rx="${(r * 0.15).toFixed(1)}" ry="${(r * 0.09).toFixed(1)}" fill="${K.cheek}" opacity=".7"/>`).join("")
+        + `<path d="M${pt(P(-0.14, -0.42))} Q${pt(P(0, -0.47))} ${pt(P(0.14, -0.42))}" fill="none" stroke="#8a4a43" stroke-width="1.5" stroke-linecap="round"/>`;
+      // side braid over the shoulder, with a tie
+      if (K.braid && front) {
+        const b0 = P(0.92, -0.25), b1 = { x: J.sh.x + 15, y: J.sh.y - 4 }, b2 = { x: J.sh.x + 11, y: J.sh.y - 24 };
+        for (let i = 0; i <= 6; i++) { const t = i / 6, q = { x: (1 - t) * (1 - t) * b0.x + 2 * t * (1 - t) * b1.x + t * t * b2.x, y: (1 - t) * (1 - t) * b0.y + 2 * t * (1 - t) * b1.y + t * t * b2.y };
+          face += dotc(q, (4.6 - i * 0.28).toFixed(1), K.hair, true); if (i === 6) face += dotc({ x: q.x, y: q.y + 3.2 }, 2.4, K.tie); }
+      }
+      // flower shawl over the shoulders
+      if (front) {
+        const A = { x: J.armN[0].x + 7, y: J.armN[0].y + 4 }, B = { x: J.armF[0].x - 7, y: J.armF[0].y + 4 }, Cc = { x: J.sh.x, y: J.sh.y - 24 }, T = { x: J.sh.x, y: J.sh.y + 9 };
+        marks += `<path d="M${pt(A)} Q${pt(T)} ${pt(B)} L${pt(Cc)} Z" fill="${K.shawl}"${ln}/>`;
+        [[0.62, 0.2, 0], [0.2, 0.62, 1], [0.3, 0.3, 2], [0.45, 0.45, 0], [0.14, 0.2, 1], [0.2, 0.14, 2]].forEach(([u, w2, ci]) => { const q = { x: A.x * u + B.x * w2 + Cc.x * (1 - u - w2), y: A.y * u + B.y * w2 + Cc.y * (1 - u - w2) - 1 }; marks += dotc(q, 1.9, K.flowers[ci]); });
+      }
+      // skirt over the thighs, with a trim line
+      if (front) {
+        const w1 = 12, w2 = 19, top = J.hip.y + 9, hem = J.hip.y - 34, hx = J.hip.x;
+        skirt = `<path d="M${X({ x: hx - w1 })} ${Y({ y: top })} L${X({ x: hx + w1 })} ${Y({ y: top })} L${X({ x: hx + w2 })} ${Y({ y: hem })} L${X({ x: hx - w2 })} ${Y({ y: hem })} Z" fill="${K.skirt}"${ln}/>`
+          + `<path d="M${X({ x: hx - w2 + 1.5 })} ${Y({ y: hem + 4 })} L${X({ x: hx + w2 - 1.5 })} ${Y({ y: hem + 4 })}" stroke="${K.trim}" stroke-width="2"/>`;
+      }
+      handN = dotc(J.armN[2], 5, K.skin, true); handF = dotc(J.armF[2], 5, K.skin, true);
+    }
+    const head = front2 + ears + `<circle cx="${X(c)}" cy="${Y(c)}" r="${r}" fill="${headC}"${S.line ? ` stroke="${S.line}" stroke-width="${S.lw}"` : ""}/>` + hairTop + face;
     const strap = pose.strap ? `<path d="${line(pose.strap === "F" ? [J.armF[2], J.legF[2]] : [J.armN[2], J.legN[3]])}" stroke="var(--strap, #6a5acd)" stroke-width="3" stroke-linecap="round"/>` : "";
     const floor = o.floor === false ? "" : shadow ? shadow : `<line x1="8" x2="${VB.w - 8}" y1="${VB.floor + 5}" y2="${VB.floor + 5}" stroke="var(--floor, #c9d4ce)" stroke-width="3" stroke-linecap="round"/>`;
     // tall poses (inversions) are scaled down around the floor so they stay inside the frame
     const top = Math.max(b.maxY, ...[J.armN, J.armF, J.legN, J.legF].flat().map(q => q.y)) + 12;
     const room = VB.floor - 6;
-    const body = tail + limb(J.armF, armFC, S.arm) + limb(J.legF, legFC, S.leg) + torso + belly + marks + neck + head + limb(J.legN, legNC, S.leg) + strap + limb(J.armN, armNC, S.arm) + front2b;
+    const body = tail + limb(J.armF, armFC, S.arm) + handF + limb(J.legF, legFC, S.leg) + torso + belly + marks + neck + head + limb(J.legN, legNC, S.leg) + skirt + strap + limb(J.armN, armNC, S.arm) + handN + front2b;
     if (top > room) { const k = (room / top).toFixed(3); return floor + `<g transform="translate(${VB.w / 2} ${VB.floor + 5}) scale(${k}) translate(${-VB.w / 2} ${-(VB.floor + 5)})">${body}</g>`; }
     return floor + body;
     return floor + tail + limb(J.armF, farC, S.arm) + limb(J.legF, farC, S.leg) + torso + belly + neck + head + limb(J.legN, nearC, S.leg) + strap + limb(J.armN, nearC, S.arm);
