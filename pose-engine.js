@@ -72,6 +72,71 @@
     cat: { head: 18, arm: 13, leg: 15, torso: 30, torsoFront: 38, neck: 12, cat: true, line: "var(--cat-line, #24170f)", lw: 2.2,
       near: "var(--cat-body, #f2a157)", far: "var(--cat-shade, #de8a45)" },
   };
+
+  // Cut-out puppets: picture pieces pinned to the same skeleton (2D cut-out animation, as in Spine or Live2D).
+  // Every point is in the piece's own pixels; k is model units per pixel. Pieces are drawn in the order listed.
+  const SPRITES = {
+    alyona: { base: "fig/alyona/", k: 0.136,
+      torso: { f: "torsoCore", w: 470, h: 485, hip: [225, 440], neck: [215, 72],
+        wings: [{ f: "wingL", w: 470, h: 485, pivot: [140, 82] }, { f: "wingR", w: 470, h: 485, pivot: [322, 82] }], follow: 0.85, max: 110 },
+      head: { f: "head", w: 345, h: 752, neck: [170, 445], k: 0.079 },
+      braid: { f: "braid", w: 345, h: 752 },
+      skirt: { f: "skirt", w: 490, h: 460, waist: [240, 22], at: 0.217 },
+      legL: { f: "legL", w: 210, h: 445, top: [100, 15], foot: [100, 432], dx: -5, fx: -13 },
+      legR: { f: "legR", w: 200, h: 445, top: [100, 15], foot: [100, 432], dx: 5, fx: 13 },
+      upper: { f: "sleeveU", w: 170, h: 380, a: [118, 20], b: [78, 250] },
+      fore: { f: "sleeveF", w: 120, h: 240, a: [55, 18], b: [60, 236], wrist: 0.68 },
+      hand: { f: "hand", w: 280, h: 90, wrist: [232, 66], tip: [6, 84], k: 0.078 } },
+    keledi: { base: "fig/keledi/", k: 0.125,
+      torso: { f: "torso", w: 345, h: 425, hip: [172, 440], neck: [172, 40] },
+      head: { f: "head", w: 345, h: 752, neck: [181, 545], k: 0.079 },
+      braid: { f: "hairfront", w: 345, h: 752 },
+      skirt: { f: "hips", w: 290, h: 293, waist: [145, 14], at: 0.11 },
+      legL: { f: "legL", w: 192, h: 720, top: [96, 12], foot: [96, 712], dx: -6, fx: -12 },
+      legR: { f: "legR", w: 187, h: 708, top: [94, 12], foot: [94, 700], dx: 6, fx: 12 },
+      upper: { f: "upper", w: 140, h: 273, a: [70, 20], b: [70, 255] },
+      fore: { f: "fore", w: 130, h: 240, a: [65, 15], b: [65, 228], wrist: 0.74 },
+      hand: { f: "hand", w: 120, h: 220, wrist: [88, 205], tip: [80, 15], k: 0.083 } } };
+
+  function spriteBody(J, X, Y, sp, o) {
+    const B = (o && o.base) || sp.base, D = 180 / Math.PI, k = sp.k;
+    const S = p => ({ x: +X(p), y: +Y(p) });
+    const img = (q, tf) => `<image href="${B}${q.f}.png" width="${q.w}" height="${q.h}" transform="${tf}"/>`;
+    // a piece stretched along a bone: image point a -> joint A, b -> joint Bj; width scaled by `across`
+    const bone = (q, a, b, A, Bj, across) => {
+      const sa = S(A), sb = S(Bj), ts = Math.atan2(sb.y - sa.y, sb.x - sa.x) * D, ti = Math.atan2(b[1] - a[1], b[0] - a[0]) * D;
+      const along = Math.hypot(sb.x - sa.x, sb.y - sa.y) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
+      return img(q, `translate(${sa.x.toFixed(2)} ${sa.y.toFixed(2)}) rotate(${ts.toFixed(2)}) scale(${along.toFixed(4)} ${across.toFixed(4)}) rotate(${(-ti).toFixed(2)}) translate(${-a[0]} ${-a[1]})`);
+    };
+    // a piece pinned at one point, upright with the body, uniform scale
+    const pin = (q, p, P, rot, kk) => { const s = S(P); return img(q, `translate(${s.x.toFixed(2)} ${s.y.toFixed(2)}) rotate(${rot.toFixed(2)}) scale(${kk}) translate(${-p[0]} ${-p[1]})`); };
+    const along = (A, Bp, f) => ({ x: A.x + (Bp.x - A.x) * f, y: A.y + (Bp.y - A.y) * f });
+    const tilt = 90 - J.t, hTilt = 90 - J.hAng;
+    const T = sp.torso, neckPt = J.sh;
+    // the torso as a group: core plus the two shawl wings, which lift with their arm (the shawl lies on the shoulders)
+    const torsoTF = (() => { const sa = S(J.hip), sb = S(neckPt), ts = Math.atan2(sb.y - sa.y, sb.x - sa.x) * D, ti = Math.atan2(T.neck[1] - T.hip[1], T.neck[0] - T.hip[0]) * D;
+      const al = Math.hypot(sb.x - sa.x, sb.y - sa.y) / Math.hypot(T.neck[0] - T.hip[0], T.neck[1] - T.hip[1]);
+      return `translate(${sa.x.toFixed(2)} ${sa.y.toFixed(2)}) rotate(${ts.toFixed(2)}) scale(${al.toFixed(4)} ${k}) rotate(${(-ti).toFixed(2)}) translate(${-T.hip[0]} ${-T.hip[1]})`; })();
+    const lift = arm => { const a = Math.atan2(arm[1].y - arm[0].y, arm[1].x - arm[0].x) * D; let d = ((a + 90 + 540) % 360) - 180; return Math.max(-T.max, Math.min(T.max, d * T.follow)); };
+    const wingL = J.armF[0].x < J.armN[0].x ? J.armF : J.armN, wingR = wingL === J.armF ? J.armN : J.armF;
+    const wings = (T.wings || []).map((g, i) => { const r = -lift(i === 0 ? wingL : wingR); return `<g transform="rotate(${r.toFixed(2)} ${g.pivot[0]} ${g.pivot[1]})"><image href="${B}${g.f}.png" width="${g.w}" height="${g.h}"/></g>`; }).join("");
+    const torso = `<g transform="${torsoTF}"><image href="${B}${T.f}.png" width="${T.w}" height="${T.h}"/>${wings}</g>`;
+    const skirt = pin(sp.skirt, sp.skirt.waist, along(J.hip, neckPt, sp.skirt.at), tilt, k);
+    // legs: tops close together under the skirt, feet about hip width apart, so she stands steady
+    const legs = [sp.legL, sp.legR].map(L => { const len = (L.foot[1] - L.top[1]) * k; return bone(L, L.top, L.foot, { x: J.hip.x + L.dx, y: len }, { x: J.hip.x + L.fx, y: 0 }, k); }).join("");
+    // o.unmirror: the whole scene is shown mirrored (a right-handed move), so flip the head back and keep her face as drawn
+    const hk = o && o.unmirror ? `${-sp.head.k} ${sp.head.k}` : sp.head.k;
+    const head = pin(sp.head, sp.head.neck, neckPt, hTilt, hk), braid = pin(sp.braid, sp.head.neck, neckPt, hTilt, hk);
+    const U = sp.upper, F = sp.fore, Hd = sp.hand;
+    const upper = arm => bone(U, U.a, U.b, arm[0], arm[1], k);
+    const fore = (arm, flip) => {
+      const w = along(arm[1], arm[2], F.wrist), sw = S(w), sp2 = S(arm[2]);
+      const ang = Math.atan2(sp2.y - sw.y, sp2.x - sw.x) * D, ti = Math.atan2(Hd.tip[1] - Hd.wrist[1], Hd.tip[0] - Hd.wrist[0]) * D;
+      const hand = img(Hd, `translate(${sw.x.toFixed(2)} ${sw.y.toFixed(2)}) rotate(${ang.toFixed(2)}) scale(${Hd.k} ${flip ? -Hd.k : Hd.k}) rotate(${(-ti).toFixed(2)}) translate(${-Hd.wrist[0]} ${-Hd.wrist[1]})`);
+      return hand + bone(F, F.a, F.b, arm[1], w, k);
+    };
+    return legs + skirt + upper(J.armF) + upper(J.armN) + head + torso + braid + fore(J.armF, true) + fore(J.armN, false);
+  }
   // Animal kits: the same skeleton in different costumes. Everything not set falls back to the cat.
   const KITS = {
     cat: { ears: "point", muzzle: "cat", tail: "curl", ink: "var(--cat-ink, #5a3420)", cream: "var(--cat-cream, #fde4b8)", inner: "var(--cat-pink, #f3a3a0)",
@@ -114,6 +179,11 @@
     const front = J.w > 0.5;
     const K = Object.assign({}, KITS.cat, S.cat ? KITS[o.animal] || {} : {});
     if (S.cat && K.human) S = Object.assign({}, S, { arm: 9, leg: 10, torso: 22, torsoFront: 27, neck: 8 }); // a person is slimmer than a mascot
+    if (SPRITES[o.animal] && o.sprites !== false) { // a cut-out puppet replaces the drawn body
+      const body = spriteBody(J, X, Y, SPRITES[o.animal], o);
+      const shadow = o.floor === false ? "" : `<ellipse cx="${(VB.w / 2).toFixed(1)}" cy="${VB.floor + 3}" rx="30" ry="5" fill="var(--cat-shadow, #e3cfb3)"/>`;
+      return shadow + body;
+    }
     const nearC = (S.cat && K.body) || S.near, farC = front ? nearC : (S.cat && K.shade) || S.far;
     const plain = (pts, c, sw) => `<path d="${line(pts)}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
     // contour: the same shape drawn a little wider in the line colour underneath, so every arm and leg reads clearly
@@ -348,6 +418,6 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VB.w} ${VB.h}" role="img">${svgInner(pose, o)}</svg>`;
   }
 
-  root.PoseEngine = { SEG, STYLES, KITS, compute, lerp, svg, svgInner, VB };
+  root.PoseEngine = { SEG, STYLES, KITS, SPRITES, compute, lerp, svg, svgInner, VB };
   if (typeof module !== "undefined") module.exports = root.PoseEngine;
 })(typeof window !== "undefined" ? window : globalThis);

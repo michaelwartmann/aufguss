@@ -431,7 +431,7 @@
       this.back = document.createElement("canvas"); this.svgEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       this.svgEl.setAttribute("viewBox", "-30 -50 320 280"); // extra room above the head for the flying towel this.svgEl.setAttribute("aria-hidden", "true");
       for (const el of [this.back, this.svgEl, c]) { el.style.position = "absolute"; el.style.inset = "0"; el.style.width = "100%"; el.style.height = "100%"; wrap.appendChild(el); }
-      c.style.background = "transparent"; this.back.className = c.className; wrap.style.background = getComputedStyle(c).backgroundColor; wrap.style.borderRadius = "12px"; wrap.style.margin = "8px 0";
+      c.style.background = "transparent"; if (this.demo.mirror) { c.style.transform = ""; wrap.style.transform = "scaleX(-1)"; } this.back.className = c.className; wrap.style.background = getComputedStyle(c).backgroundColor; wrap.style.borderRadius = "12px"; wrap.style.margin = "8px 0";
       this.bctx = this.back.getContext("2d"); this.wrap = wrap;
     }
     drawAnimal() {
@@ -473,7 +473,7 @@
       const cx0 = E.VB.w / 2;
       // turning body (twirls): squash and mirror the width by cos(yaw), the old paper-cut trick
       const sx = h.yaw == null ? 1 : (Math.cos(h.yaw) >= 0 ? 1 : -1) * (0.45 + 0.55 * Math.abs(Math.cos(h.yaw)));
-      this.svgEl.innerHTML = `<g transform="translate(${cx0} 0) scale(${sx.toFixed(3)} 1) translate(${-cx0} 0)"><g transform="translate(${(cx0 - cx).toFixed(2)} 0)">${E.svgInner(pose, { style: "cat", animal: this.figure })}</g></g>`;
+      this.svgEl.innerHTML = `<g transform="translate(${cx0} 0) scale(${sx.toFixed(3)} 1) translate(${-cx0} 0)"><g transform="translate(${(cx0 - cx).toFixed(2)} 0)">${E.svgInner(pose, { style: "cat", animal: this.figure, unmirror: !!this.demo.mirror })}</g></g>`;
       const VX = -30, VY = -50, VW = 320, VH = 280, k = Math.min(W / VW, H / VH), ox = (W - VW * k) / 2 - VX * k, oy = (H - VH * k) / 2 - VY * k;
       const P = (p) => { const m = M(p); return [ox + (m.x + cx0) * k, oy + (E.VB.floor - (m.y + dyF)) * k, p[2]]; };
       const front = this.ctx, back = this.bctx;
@@ -492,6 +492,18 @@
           layer.fillStyle = shadeColor(C.towel, 0.78 + 0.22 * shade); layer.strokeStyle = layer.fillStyle; layer.lineWidth = 1.2; layer.lineJoin = "round";
           layer.beginPath(); layer.moveTo(Q[0][0], Q[0][1]); for (let i = 1; i < 4; i++) layer.lineTo(Q[i][0], Q[i][1]); layer.closePath(); layer.fill(); layer.stroke();
         });
+        // a drawn outline around the whole towel, in the figure's line colour, so it belongs to a cut-out puppet's drawing
+        if (root.PoseEngine.SPRITES && root.PoseEngine.SPRITES[this.figure]) {
+          const ring = [];
+          for (let c = 0; c < cl.cols; c++) ring.push(cl.idx(c, 0));
+          for (let r = 1; r < cl.rows; r++) ring.push(cl.idx(cl.cols - 1, r));
+          for (let c = cl.cols - 2; c >= 0; c--) ring.push(cl.idx(c, cl.rows - 1));
+          for (let r = cl.rows - 2; r > 0; r--) ring.push(cl.idx(0, r));
+          for (let i = 0; i < ring.length; i++) {
+            const a = cl.p[ring[i]], b = cl.p[ring[(i + 1) % ring.length]], lay = behind((a[2] + b[2]) / 2) ? back : front, qa = P(a), qb = P(b);
+            lay.strokeStyle = "#4a3428"; lay.lineWidth = 1.3; lay.lineCap = "round"; lay.beginPath(); lay.moveTo(qa[0], qa[1]); lay.lineTo(qb[0], qb[1]); lay.stroke();
+          }
+        }
         // hem along the free edge
         const free = this.motion.grip === "vertical" ? Array.from({ length: cl.rows }, (_, r) => cl.idx(cl.cols - 1, r)) : Array.from({ length: cl.cols }, (_, c) => cl.idx(c, cl.rows - 1));
         const hem = free.map((i) => P(cl.p[i])), hz = cl.p[free[0]][2], hl = behind(hz) ? back : front;
