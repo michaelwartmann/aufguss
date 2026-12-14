@@ -86,7 +86,10 @@
       legR: { f: "legR", w: 200, h: 445, top: [100, 15], foot: [100, 432], dx: 5, fx: 13 },
       upper: { f: "sleeveU", w: 170, h: 380, a: [118, 20], b: [78, 250] },
       fore: { f: "sleeveF", w: 120, h: 240, a: [55, 18], b: [60, 236], wrist: 0.68 },
-      hand: { f: "hand", w: 280, h: 90, wrist: [232, 66], tip: [6, 84], k: 0.078 } },
+      hand: { f: "hand", w: 280, h: 90, wrist: [232, 66], tip: [6, 84], k: 0.078 },
+      v3: { head34: { f: "head34", w: 336, h: 752, neck: [199, 445] }, headSide: { f: "headSide", w: 336, h: 752, neck: [201, 445] },
+        headBack: { f: "headBack", w: 284, h: 650, neck: [150, 382] }, torsoBack: { f: "torsoBack", w: 417, h: 491, neck: [212, 22], hip: [212, 480] },
+        skirtBack: { f: "skirtBack", w: 434, h: 500, waist: [217, 6] } } },
     keledi: { base: "fig/keledi/", k: 0.125,
       torso: { f: "torso", w: 345, h: 425, hip: [172, 440], neck: [172, 40] },
       head: { f: "head", w: 345, h: 752, neck: [181, 545], k: 0.079 },
@@ -96,7 +99,10 @@
       legR: { f: "legR", w: 187, h: 708, top: [94, 12], foot: [94, 700], dx: 6, fx: 12 },
       upper: { f: "upper", w: 140, h: 273, a: [70, 20], b: [70, 255] },
       fore: { f: "fore", w: 130, h: 240, a: [65, 15], b: [65, 228], wrist: 0.74 },
-      hand: { f: "hand", w: 120, h: 220, wrist: [88, 205], tip: [80, 15], k: 0.083 } } };
+      hand: { f: "hand", w: 120, h: 220, wrist: [88, 205], tip: [80, 15], k: 0.083 },
+      v3: { head34: { f: "head34", w: 336, h: 752, neck: [169, 545] }, headSide: { f: "headSide", w: 336, h: 752, neck: [149, 545] },
+        headBack: { f: "headBack", w: 308, h: 592, neck: [154, 430] }, torsoBack: { f: "torsoBack", w: 417, h: 555, neck: [209, 22], hip: [209, 578] },
+        skirtBack: { f: "skirtBack", w: 392, h: 392, waist: [196, 12] } } } };
 
   function spriteBody(J, X, Y, sp, o) {
     const B = (o && o.base) || sp.base, D = 180 / Math.PI, k = sp.k;

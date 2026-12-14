@@ -475,6 +475,7 @@
   }
 
   // ---------- drawing ----------
+  const IMGS = {}, U2M = 0.52 / 50; // puppet pictures; engine units → metres (the torso, hip to shoulder, is 50 units = 0.52 m)
   const COL = { fur: "#a0714a", belly: "#efd6ad", line: "#2b1d14", towel: [248, 243, 232], towelBack: [233, 220, 200], hem: "#c0703a", floor: "rgba(120,90,60,0.18)", air: [255, 140, 60] };
   class View {
     constructor(canvas, lab) {
@@ -493,7 +494,7 @@
       const fw = norm(sub(tgt, eye)), rt = norm(cross(fw, v(0, 1, 0))), up = cross(rt, fw);
       const f = Math.min(this.W, this.H * 0.9) * 1.25;
       this.P = (p) => { const d = sub(p, eye), z = dot(d, fw); return [this.W / 2 + dot(d, rt) * f / z, this.H * 0.52 - dot(d, up) * f / z, z, f / z]; };
-      this.eye = eye;
+      this.eye = eye; this.P2W = (x, y) => add(eye, add(mul(rt, x), mul(up, y)));
     }
     draw() {
       const L = this.lab, ctx = this.ctx; this.camera();
@@ -516,6 +517,9 @@
       const seg = (a, b, w, color, z0) => { const A = P(a), Bp = P(b); items.push({ z: z0 ?? (A[2] + Bp[2]) / 2, draw: () => capsule(ctx, A, Bp, w, color) }); };
       const tap = (a, b, w1, w2, z0) => { const A = P(a), Bp = P(b); items.push({ z: z0 ?? (A[2] + Bp[2]) / 2, draw: () => limb(ctx, A, Bp, w1, w2, COL.fur) }); };
       const ball = (c, r, color, z0) => { const C = P(c); items.push({ z: z0 ?? C[2], draw: () => { ctx.fillStyle = color; ctx.strokeStyle = COL.line; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.arc(C[0], C[1], r * C[3], 0, TAU); ctx.fill(); ctx.stroke(); } }); };
+      const sp = this.figure && window.PoseEngine && window.PoseEngine.SPRITES[this.figure];
+      if (sp) this.puppet(items, T, arms, sp);
+      else {
       // legs (stable), torso, belly patch, arms, head
       for (const s of [1, -1]) {
         const hip = v(s * B.hipX, B.hipY, 0), knee = v(s * B.hipX * 1.05, B.hipY - B.thigh, 0.03), ank = v(s * B.hipX * 1.1, 0.06, 0);
@@ -535,6 +539,7 @@
       seg(T.f(v(0, B.shY - 0.02, 0)), head, 0.12, COL.fur);
       const HP = P(head);
       items.push({ z: HP[2], draw: () => this.head(head, hfwd, hup, hrt) });
+      }
       // towel quads, two-sided shading
       const light = norm(v(0.4, 0.8, 0.6));
       for (let r = 0; r < cl.rows - 1; r++) for (let c = 0; c < cl.cols - 1; c++) {
@@ -555,6 +560,63 @@
       // hand path and air
       if (this.showTrail && L.trail.length > 2) { ctx.strokeStyle = "rgba(63,111,128,0.55)"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath(); L.trail.forEach((p, i) => { const s = P(p); i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.stroke(); ctx.setLineDash([]); }
       if (this.showAir) for (const q of L.particles) { const s = P(q.p); ctx.fillStyle = `rgba(${COL.air.join(",")},${(q.life * 0.55).toFixed(3)})`; ctx.beginPath(); ctx.arc(s[0], s[1], clamp(0.012 * s[3] * (1.8 - q.life), 1.5, 5), 0, TAU); ctx.fill(); }
+    }
+    // ---------- cut-out puppets (Alyona, Kē Lèdí) in 3D: picture cards on the same skeleton ----------
+    // limbs are cards stretched along their bone; torso, skirt and legs lie in the body's front plane; the head always
+    // faces the camera and switches between front, three-quarter, side and back drawings as the view turns around her.
+    img(base, f) { const k = base + f; if (!IMGS[k]) { const im = new Image(); im.src = k + ".png"; IMGS[k] = im; } return IMGS[k]; }
+    bone(items, im, w, h, a, b, A3, B3, mpp, z0, flip) {
+      const P = this.P, ctx = this.ctx, A = P(A3), Bp = P(B3);
+      items.push({ z: z0 ?? (A[2] + Bp[2]) / 2, draw: () => {
+        if (!im.complete || !im.naturalWidth) return;
+        const dx = Bp[0] - A[0], dy = Bp[1] - A[1], Ls = Math.hypot(dx, dy) || 1e-6, ux = dx / Ls, uy = dy / Ls, nx = -uy, ny = ux;
+        const ai = Math.atan2(b[1] - a[1], b[0] - a[0]), c = Math.cos(ai), sn = Math.sin(ai), Li = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        const sA = Ls / Li, sC = mpp * (A[3] + Bp[3]) / 2 * (flip ? -1 : 1);
+        const m11 = ux * sA * c - nx * sC * sn, m21 = uy * sA * c - ny * sC * sn, m12 = ux * sA * sn + nx * sC * c, m22 = uy * sA * sn + ny * sC * c;
+        ctx.save(); ctx.transform(m11, m21, m12, m22, A[0] - (m11 * a[0] + m12 * a[1]), A[1] - (m21 * a[0] + m22 * a[1])); ctx.drawImage(im, 0, 0, w, h); ctx.restore();
+      } });
+    }
+    plane(items, im, w, h, a, A3, ax3, ay3, mpp, z0) { // image x along ax3, image y along ay3 (metres per pixel mpp)
+      const P = this.P, ctx = this.ctx, O = sub(sub(A3, mul(ax3, a[0] * mpp)), mul(ay3, a[1] * mpp));
+      const o = P(O), x = P(add(O, mul(ax3, w * mpp))), y = P(add(O, mul(ay3, h * mpp)));
+      items.push({ z: z0, draw: () => { if (!im.complete || !im.naturalWidth) return; ctx.save(); ctx.transform((x[0] - o[0]) / w, (x[1] - o[1]) / w, (y[0] - o[0]) / h, (y[1] - o[1]) / h, o[0], o[1]); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); } });
+    }
+    puppet(items, T, arms, sp) {
+      const P = this.P, V = sp.v3, k = sp.k * U2M, base = sp.base, I = (q) => this.img(base, q.f);
+      const fwd = T.dir(v(0, 0, 1)), rt = T.dir(v(1, 0, 0)), dn = T.dir(v(0, -1, 0)), toCam = norm(sub(this.eye, T.f(v(0, 1.2, 0))));
+      const ang = Math.atan2(dot(toCam, rt), dot(toCam, fwd)), back = Math.abs(ang) > Math.PI / 2, deg = Math.abs(ang) * 180 / Math.PI;
+      // a flat card seen almost edge-on would vanish: keep at least a third of its width, like paper
+      const camR = norm(sub(this.P2W(1, 0), this.P2W(0, 0))), side = back ? mul(rt, -1) : rt, sd = dot(side, camR);
+      const ax = Math.abs(sd) < 0.35 ? norm(add(side, mul(camR, (0.35 - Math.abs(sd)) * (sd < 0 ? -1 : 1) * 2))) : side;
+      const neck3 = T.f(v(0, B.shY + 0.04, 0)), hip3 = T.f(v(0, B.hipY, 0)), mid = T.f(v(0, 1.2, 0));
+      const zT = P(add(mid, mul(toCam, 0.07)))[2];
+      // legs: tops together under the skirt, feet hip wide
+      for (const L of [sp.legL, sp.legR]) { const len_ = (L.foot[1] - L.top[1]) * k; this.bone(items, I(L), L.w, L.h, L.top, L.foot, v(L.dx * U2M, len_, 0.01), v(L.fx * U2M, 0.0, 0.03), k, zT + 0.02); }
+      // skirt or trouser top, torso
+      const Sk = back ? V.skirtBack : sp.skirt, waist3 = add(hip3, mul(sub(neck3, hip3), sp.skirt.at));
+      this.plane(items, I(Sk), Sk.w, Sk.h, Sk.waist, waist3, ax, dn, k, zT + 0.01);
+      const To = back ? V.torsoBack : sp.torso, tk = len(sub(neck3, hip3)) / (To.hip[1] - To.neck[1]);
+      // head goes behind the torso card so the collar covers the neck; the hair that falls in front goes over it
+      const H = deg < 25 ? [sp.head, false] : deg < 65 ? [V.head34, ang > 0] : deg < 115 ? [V.headSide, ang < 0] : [V.headBack, false];
+      const hx = H[1] ? mul(camR, -1) : camR, hk = sp.head.k * U2M;
+      this.plane(items, I(H[0]), H[0].w, H[0].h, H[0].neck, neck3, hx, dn, hk, back ? zT - 0.002 : zT + 0.002);
+      this.plane(items, I(To), To.w, To.h, To.neck, neck3, ax, dn, tk, zT);
+      if (H[0] === sp.head && sp.braid) this.plane(items, I(sp.braid), sp.braid.w, sp.braid.h, sp.head.neck, neck3, hx, dn, hk, zT - 0.002);
+      // shawl wings ride on the arms (front view only)
+      if (!back && sp.torso.wings) sp.torso.wings.forEach((g, i) => {
+        const a = arms[i === 0 ? "L" : "R"], pv = add(neck3, add(mul(ax, (g.pivot[0] - To.neck[0]) * tk), mul(dn, (g.pivot[1] - To.neck[1]) * tk)));
+        const d = norm(add(mul(dn, 1 - sp.torso.follow), mul(norm(sub(a.el, a.sh)), sp.torso.follow)));
+        const q = [g.pivot[0], g.pivot[1] + 200], Q = add(pv, mul(d, 200 * tk));
+        this.bone(items, I(g), g.w, g.h, g.pivot, q, pv, Q, tk, zT - 0.001, false);
+      });
+      // arms: upper arm, forearm, hand along their bones
+      for (const s of ["R", "L"]) {
+        const a = arms[s], wr = a.wr || lerp(a.el, a.hd, 0.77), U = sp.upper, F = sp.fore, Hd = sp.hand;
+        this.bone(items, I(U), U.w, U.h, U.a, U.b, a.sh, a.el, k);
+        this.bone(items, I(F), F.w, F.h, F.a, F.b, a.el, wr, k);
+        const palm = [(Hd.wrist[0] + Hd.tip[0]) / 2, (Hd.wrist[1] + Hd.tip[1]) / 2];
+        this.bone(items, I(Hd), Hd.w, Hd.h, Hd.wrist, palm, wr, a.hd, Hd.k * U2M, undefined, s === "L");
+      }
     }
     head(c, fw, up, rt) {
       const ctx = this.ctx, P = this.P, C = P(c), R = B.headR * C[3], q = B.headR / 0.15; // features scale with the head
@@ -889,6 +951,7 @@
     $("#play").onclick = () => { lab.running = !lab.running; $("#play").textContent = lab.running ? "⏸" : "▶"; };
     $("#slow").oninput = (e) => { lab.spec.tempo = +e.target.value; };
     $("#restart").onclick = () => lab.reset();
+    const figSel = $("#figure"); if (figSel) { view.figure = store.get("labFigure", "bear"); figSel.value = view.figure; figSel.onchange = (e) => { view.figure = e.target.value; store.set("labFigure", view.figure); }; }
     document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { const [y, p] = b.dataset.view.split(",").map(Number); lab.cam.yaw = y; lab.cam.pitch = p; }));
     $("#air").onchange = (e) => (view.showAir = e.target.checked);
     $("#trail").onchange = (e) => (view.showTrail = e.target.checked);
