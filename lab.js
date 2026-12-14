@@ -951,7 +951,7 @@
     $("#play").onclick = () => { lab.running = !lab.running; $("#play").textContent = lab.running ? "⏸" : "▶"; };
     $("#slow").oninput = (e) => { lab.spec.tempo = +e.target.value; };
     $("#restart").onclick = () => lab.reset();
-    const figSel = $("#figure"); if (figSel) { view.figure = store.get("labFigure", "bear"); figSel.value = view.figure; figSel.onchange = (e) => { view.figure = e.target.value; store.set("labFigure", view.figure); }; }
+    const figSel = $("#figure"); if (figSel) { view.figure = store.get("labFigure", "alyona"); figSel.value = view.figure; figSel.onchange = (e) => { view.figure = e.target.value; store.set("labFigure", view.figure); }; }
     document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { const [y, p] = b.dataset.view.split(",").map(Number); lab.cam.yaw = y; lab.cam.pitch = p; }));
     $("#air").onchange = (e) => (view.showAir = e.target.checked);
     $("#trail").onchange = (e) => (view.showTrail = e.target.checked);

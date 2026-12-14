@@ -273,9 +273,14 @@
   // ---------- Tab "You": who is waving ----------
   function renderMeTab() {
     $("#me").innerHTML = `
+      <section class="card"><h2>${lang === "de" ? "Eure Wedlerinnen" : "Your wavers"}</h2>
+        <p>${lang === "de" ? "Alyona und Kē Lèdí zeigen jede animierte Technik. Wähle eine aus und sieh ihr beim Pizza-Wedeln zu, oder geh mit ihr ins 3D-Labor und lauf um sie herum." : "Alyona and Kē Lèdí show every animated move. Pick one and watch her do the Pizza, or take her to the 3D lab and walk around her."}</p>
+        <p class="controls">${[["alyona", lang === "de" ? "Aljona" : "Alyona"], ["keledi", "Kē Lèdí"]].map(([f, n]) => `<button class="chip" data-wave="${f}">${n} · Pizza</button>`).join("")}
+          <a class="labbtn" href="lab.html?t=pizza">${lang === "de" ? "3D-Labor" : "3D lab"}</a></p></section>
       <section class="card" id="meCard" aria-live="polite"></section>
       <section class="card"><h2>${lang === "de" ? "So geht's weiter" : "Where to go next"}</h2>
         <p>${lang === "de" ? "Techniken: lernen, ansehen, im Wedel-Labor ausprobieren. Physik: verstehen, was in der Luft passiert. Saunen: deine Kabinen erfassen. Gestalten: daraus deinen Aufguss bauen." : "Techniques: learn, watch, try them in the towel lab. Physics: understand what happens in the air. Saunas: capture your cabins. Design: build your infusion from all of it."}</p></section>`;
+    document.querySelectorAll("[data-wave]").forEach((b) => (b.onclick = () => { figure = b.dataset.wave; store.set("figure", figure); try { localStorage.setItem("aufguss.labFigure", JSON.stringify(figure)); } catch (e) {} openTech("pizza"); }));
     renderMe();
   }
 
@@ -436,7 +441,7 @@
 
   // ---------- Technique sheet with demo ----------
   let demo = null;
-  let figure = store.get("figure", "bear");
+  let figure = store.get("figure", "alyona"); // the women wave by default; the bear and the animals stay in the list
   const FIG = { bear: { en: "Bear", de: "Bär" }, cat: { en: "Cat", de: "Katze" }, panda: { en: "Panda", de: "Panda" }, fox: { en: "Fox", de: "Fuchs" },
     otter: { en: "Otter", de: "Otter" }, tiger: { en: "Tiger", de: "Tiger" }, koala: { en: "Koala", de: "Koala" }, stick: { en: "Stick figure", de: "Strichmännchen" }, alyona: { en: "Alyona", de: "Aljona" }, keledi: { en: "Kē Lèdí", de: "Kē Lèdí" } };
   function openTech(id) {
@@ -450,7 +455,8 @@
       ${x.clip ? `<button class="clipbtn" id="clipBtn">▶ ${lang === "de" ? "Clip ansehen" : "Watch clip"} · ${esc(x.clip.credit || "YouTube")}</button><div class="cliphost" id="clipHost"></div>` : ""}
       <p class="meta"><code>${esc(x.formal || "")}</code></p>
       ${x.demo ? `<canvas id="demoCanvas" role="img" aria-label="${esc(nm(x.name))}"></canvas>
-      <label class="figpick">${lang === "de" ? "Figur" : "Figure"} <select id="figSel">${(PR ? PR.ANIMALS.map((a) => a.id) : ["bear", "cat", "panda", "fox", "otter", "tiger", "koala"]).filter((f) => f === "cat" || (window.PoseEngine && window.PoseEngine.KITS[f])).concat(["alyona", "keledi", "stick"]).map((f) => `<option value="${f}" ${f === figure ? "selected" : ""}>${FIG[f] ? FIG[f][lang] : PR && PR.ANIMAL[f] ? PR.ANIMAL[f][lang] : f}</option>`).join("")}</select></label>
+      <label class="figpick">${lang === "de" ? "Figur" : "Figure"} <select id="figSel">${(PR ? PR.ANIMALS.map((a) => a.id) : ["bear", "cat", "panda", "fox", "otter", "tiger", "koala"]).filter((f) => f === "cat" || (window.PoseEngine && window.PoseEngine.KITS[f])).concat(["stick"]).filter((f) => f !== "alyona" && f !== "keledi").reduce((l, f) => l.concat([f]), ["alyona", "keledi"]).map((f) => `<option value="${f}" ${f === figure ? "selected" : ""}>${FIG[f] ? FIG[f][lang] : PR && PR.ANIMAL[f] ? PR.ANIMAL[f][lang] : f}</option>`).join("")}</select></label>
+      <p class="controls">${["alyona", "keledi", "bear"].map((f) => `<button class="chip${f === figure ? " on" : ""}" data-fig="${f}">${FIG[f][lang]}</button>`).join("")}</p>
       <div class="controls"><button id="playBtn">${reduce ? t("play") : t("pause")}</button>
         <label>${t("tempo")} <input id="tempo" type="range" min="0.5" max="${["spin", "flight"].includes(x.family) ? 2 : 1.5}" step="0.05" value="1"> <output id="tempoO">1×</output></label></div>
       <p class="hint">${t("tempoHint")}</p>
@@ -473,6 +479,7 @@
     $("#playBtn").onclick = () => { if (demo.running) { demo.pause(); $("#playBtn").textContent = t("play"); } else { demo.play(); $("#playBtn").textContent = t("pause"); } };
     $("#tempo").oninput = (e) => { demo.setTempo(parseFloat(e.target.value)); $("#tempoO").textContent = (+e.target.value).toFixed(2).replace(/0$/, "") + "×"; };
     $("#figSel").onchange = (e) => { figure = e.target.value; store.set("figure", figure); closeTech(); openTech(id); };
+    document.querySelectorAll("[data-fig]").forEach((b) => (b.onclick = () => { figure = b.dataset.fig; store.set("figure", figure); closeTech(); openTech(id); }));
     }
     if (x.clip) $("#clipBtn").onclick = () => {
       if (clipLoop) { clipLoop.stop(); clipLoop = null; return; }
