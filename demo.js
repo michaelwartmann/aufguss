@@ -256,12 +256,24 @@
         const at = (key, ph) => { const f = ph * N, i = Math.floor(f) % N, j = (i + 1) % N, u = f - Math.floor(f); return lerp(D[key][i], D[key][j], u); };
         // centre of the hand circle; the towel corner sits a bit outside the hands (wrist rotation + grip), so we enlarge its circle
         const mean = [0, 1, 2].map((c) => D.wR.reduce((a, p, i) => a + (p[c] + D.wL[i][c]) / 2, 0) / N);
+        const meanR = [0, 1, 2].map((c) => D.wR.reduce((a, p) => a + p[c], 0) / N), meanL = [0, 1, 2].map((c) => D.wL.reduce((a, p) => a + p[c], 0) / N);
         const gain = demo.gain || 2.2;
         return {
           grip: "corner",
           hands(t, w) {
             const ph = ((w * t / TAU) % 1 + 1) % 1;
             const wR = at("wR", ph), wL = at("wL", ph);
+            if (demo.hand) { // one hand holds the towel (the other stays free): the grip sits just beyond that hand along the forearm
+              // the towel corner circles wider than the hand (wrist turn + grip), like the two-hand case
+              if (demo.wrist) { // wrist sidecar (towel guide from the body solver): the corner sits in the hand and the towel's first row points outward along the guide
+                const W = demo.wrist, f = ph * W.edge.length, i = Math.floor(f) % W.edge.length, j = (i + 1) % W.edge.length, u = f - Math.floor(f);
+                const nz = (a) => mul(a, 1 / (len(a) || 1)), H = demo.hand;
+                return { R: at("h" + H, ph), L: null, free: H === "R" ? wL : wR, edge: nz(lerp(W.edge[i], W.edge[j], u)), outward: nz(lerp(W.outward[i], W.outward[j], u)),
+                  armR: [at("sR", ph), at("eR", ph), wR], armL: [at("sL", ph), at("eL", ph), wL] };
+              }
+              const H = demo.hand, w = H === "R" ? wR : wL, c = H === "R" ? meanR : meanL, g = add(c, mul(sub(w, c), demo.gain || 1.8));
+              return { R: [g[0], Math.max(g[1], w[1]), g[2]], L: null, free: H === "R" ? wL : wR, armR: [at("sR", ph), at("eR", ph), wR], armL: [at("sL", ph), at("eL", ph), wL] };
+            }
             const m = lerp(wR, wL, 0.5), grip = add(mean, mul(sub(m, mean), gain));
             return { R: [grip[0], Math.max(grip[1], m[1]), grip[2]], L: null, armR: [at("sR", ph), at("eR", ph), wR], armL: [at("sL", ph), at("eL", ph), wL] };
           },
@@ -339,7 +351,8 @@
       const hand = n === 0 ? h.R : h.L;
       if (grip === "corner") {
         if (this.thrown && n === 0) return;
-        cl.pin.set(cl.idx(0, 0), hand); cl.pin.set(cl.idx(1, 0), add(hand, v(0.07, 0, 0)));
+        if (h.edge && n === 0) { cl.pin.set(cl.idx(0, 0), hand); cl.pin.set(cl.idx(1, 0), add(hand, mul(h.edge, 0.07))); cl.pin.set(cl.idx(0, 1), add(hand, mul(h.outward, cl.h / (cl.rows - 1)))); }
+        else { cl.pin.set(cl.idx(0, 0), hand); cl.pin.set(cl.idx(1, 0), add(hand, v(0.07, 0, 0))); }
       } else if (grip === "quarter") { // the fist holds a piece of the long edge and turns it (h.angle); the rest of the sheet is free
         const a = h.angle || 0, sag = h.plane === "S"; // S: the sheet turns in an upright plane beside the body, else flat
         let e = sag ? v(0, Math.cos(a), Math.sin(a)) : v(Math.cos(a), 0, Math.sin(a)), nn = sag ? v(0, -Math.sin(a), Math.cos(a)) : v(-Math.sin(a), 0, Math.cos(a));
@@ -457,7 +470,7 @@
         const e2 = M(Ew), t2 = M(Tw), s2 = M(Sw), ex = S2.x + e2.x - s2.x, ey = S2.y + e2.y - s2.y, tx = S2.x + t2.x - s2.x, ty = S2.y + t2.y - s2.y;
         return { a: [deg(Math.atan2(ey - S2.y, ex - S2.x)), deg(Math.atan2(ty - ey, tx - ex))], L: [Math.hypot(ex - S2.x, ey - S2.y), Math.hypot(tx - ex, ty - ey)] };
       };
-      const handR = h.Rl || h.R || REST_R, handL = h.Ll || h.L || (h.sameTowel ? add(h.R, v(-0.1, -0.02, 0)) : (h.armR ? add(h.R, v(-0.08, -0.03, 0)) : REST_L));
+      const handR = h.Rl || h.R || REST_R, handL = h.Ll || h.L || (h.sameTowel ? add(h.R, v(-0.1, -0.02, 0)) : (h.free ? h.free : h.armR ? add(h.R, v(-0.08, -0.03, 0)) : REST_L));
       // the body leans a little into the swing (weight over the side where the hands are), knees soften
       const side = Math.max(-1, Math.min(1, ((handR[0] + handL[0]) / 2) / 0.35));
       this.lean = (this.lean ?? 0) * 0.85 + side * 0.15;
