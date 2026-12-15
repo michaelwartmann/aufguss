@@ -404,6 +404,7 @@
       <h2>${t("plan")} <small>${t("total")} ${mmss(plan.total)} · ${t("water")} ≈ ${(Math.round(plan.totalWater / 100) / 10).toLocaleString(lang)} l</small></h2>
       ${plan.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join("")}
       <p class="hint">${t("tapTech")}</p>
+      <p><button class="labbtn" data-show="1">▶ ${lang === "de" ? "Aufguss ansehen, vorgeführt von Aljona oder Kē Lèdí" : "Watch it performed by Alyona or Kē Lèdí"}</button></p>
       <ol class="timeline">${plan.phases.map((p, pi) => `
         <li class="ph ph-${p.type}" style="--heat:${p.heat ?? (p.type === "abFinal" ? 1 : 0)}">
           <div class="when">${mmss(p.start)}</div>
@@ -486,7 +487,7 @@
       window.AufgussClip.loop($("#clipHost"), x.clip).then((h) => (clipLoop = h)).catch(() => { $("#clipHost").textContent = lang === "de" ? "Offline: Clip nicht verfügbar." : "Offline: clip not available."; });
     };
   }
-  let clipLoop = null;
+  let clipLoop = null, showPlayer = null;
   function closeTech() { const dlg = $("#sheet"); if (clipLoop) { clipLoop.stop(); clipLoop = null; } if (demo) { demo.destroy(); demo = null; } dlg.close ? dlg.close() : dlg.removeAttribute("open"); }
 
   // ---------- Events ----------
@@ -527,6 +528,13 @@
     else if (b.dataset.newcab !== undefined) { const c = PL.addCabin((lang === "de" ? "Sauna " : "Sauna ") + (PL.cabins().length + 1)); location.href = "sauna.html?id=" + c.id; }
     else if (b.dataset.about !== undefined) { document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", "false")); document.querySelectorAll("main > section.view").forEach((s_) => (s_.hidden = s_.id !== "about")); if (phys) phys.pause(); }
     else if (b.dataset.open) openTech(b.dataset.open);
+    else if (b.dataset.show && window.AufgussShow) {
+      const dlg = $("#showDlg"), cs = getComputedStyle(document.documentElement);
+      dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+      showPlayer = window.AufgussShow.mount(dlg, plan, { byId, lang, figure, onFigure: (f) => { figure = f; store.set("figure", f); },
+        colors: { body: cs.getPropertyValue("--ink").trim() || "#3b2a20", towel: "#f6f1e8", edge: cs.getPropertyValue("--wood").trim() || "#b98a5c", line: cs.getPropertyValue("--line").trim() || "#d9c7b3" },
+        onClose: () => { showPlayer = null; dlg.close ? dlg.close() : dlg.removeAttribute("open"); } });
+    }
     else if (b.dataset.quiz !== undefined) openQuiz();
     else if (b.dataset.fb) { me = PR.next(me, { tech: b.dataset.fb, heat: b.dataset.fb }); store.set("me", me); applyProfile(); }
     else if (b.dataset.close !== undefined) closeTech();
@@ -543,6 +551,7 @@
   $("#sheet").addEventListener("close", () => { if (clipLoop) { clipLoop.stop(); clipLoop = null; } if (demo) { demo.destroy(); demo = null; } });
   $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet") closeTech(); });
 
+  $("#showDlg").addEventListener("close", () => { if (showPlayer) { showPlayer.stop(); showPlayer = null; } });
   render();
   if (me) { const d = document.querySelector('[data-tab="Design"]'); d && d.click(); }
   const fromHash = () => { const m = location.hash.match(/^#t-([\w-]+)$/); if (m && byId[m[1]]) openTech(m[1]); };
