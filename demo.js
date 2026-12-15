@@ -242,6 +242,10 @@
                 if (d1 < wd) sg = -Math.sin((ph - 0.5) / wd * Math.PI / 2); else if (d0 < wd) sg = Math.sin((ph < 0.5 ? ph : ph - 1) / wd * Math.PI / 2);
                 out.planeYaw = -demo.weave.yaw * sg;
               } } // towel turns per cycle, driven by the hand
+            if (demo.body) { // whole-body track from the body solver: elbow directions, weight shift, and where the free hand rests
+              const B = demo.body, N = B.eR.length, f = ph * N, i = Math.floor(f) % N, j = (i + 1) % N, u = f - Math.floor(f), g = (k) => lerp(B[k][i], B[k][j], u);
+              out.poleR = g("eR"); out.poleL = g("eL"); out.bodyLean = B.lean[i] + (B.lean[j] - B.lean[i]) * u; if (!L) out.free = g("hL");
+            }
             if (demo.spin) { // the whole body turns: hands are authored in the body frame and rotated about the vertical axis
               const th = TAU * demo.spin * ph, c = Math.cos(th), sn = Math.sin(th), rot = (p) => p && v(p[0] * c + p[2] * sn, p[1], -p[0] * sn + p[2] * c);
               Object.assign(out, { R: rot(R), L: rot(L), Rl: R, Ll: L, yaw: th });
@@ -460,11 +464,11 @@
       // (elbows hang down when the hands are low, open outwards when they are high). Then everything is projected,
       // and the engine draws the projected (foreshortened) segment lengths.
       const A3 = 0.3, B3 = 0.28;
-      const ik = (S2, Sw, T, side) => {
+      const ik = (S2, Sw, T, side, poleIn) => {
         let d = sub(T, Sw), l = len(d); const lm = A3 + B3 - 0.004; if (l > lm) { d = mul(d, lm / l); l = lm; } if (l < 0.05) { d = v(0, -0.05, 0.02); l = len(d); }
         const dir = mul(d, 1 / l), x = (A3 * A3 - B3 * B3 + l * l) / (2 * l), r = Math.sqrt(Math.max(0, A3 * A3 - x * x));
         const u = Math.max(0, Math.min(1, (T[1] - Sw[1]) / 0.3 + 0.3));
-        const pole = add(mul(v(side * 0.35, -1, -0.3), 1 - u), mul(v(side, -0.25, -0.2), u));
+        const pole = poleIn || add(mul(v(side * 0.35, -1, -0.3), 1 - u), mul(v(side, -0.25, -0.2), u)); // poleIn: elbow direction from a body track
         let pp = sub(pole, mul(dir, pole[0] * dir[0] + pole[1] * dir[1] + pole[2] * dir[2])), pl = len(pp) || 1;
         const Ew = add(add(Sw, mul(dir, x)), mul(pp, r / pl)), Tw = add(Sw, d);
         const e2 = M(Ew), t2 = M(Tw), s2 = M(Sw), ex = S2.x + e2.x - s2.x, ey = S2.y + e2.y - s2.y, tx = S2.x + t2.x - s2.x, ty = S2.y + t2.y - s2.y;
@@ -473,11 +477,11 @@
       const handR = h.Rl || h.R || REST_R, handL = h.Ll || h.L || (h.sameTowel ? add(h.R, v(-0.1, -0.02, 0)) : (h.free ? h.free : h.armR ? add(h.R, v(-0.08, -0.03, 0)) : REST_L));
       // the body leans a little into the swing (weight over the side where the hands are), knees soften
       const side = Math.max(-1, Math.min(1, ((handR[0] + handL[0]) / 2) / 0.35));
-      this.lean = (this.lean ?? 0) * 0.85 + side * 0.15;
+      this.lean = h.bodyLean != null ? h.bodyLean : (this.lean ?? 0) * 0.85 + side * 0.15;
       const tAng = 90 - 6 * this.lean, perp = (tAng - 90) * Math.PI / 180, shc = { x: Math.cos(tAng * Math.PI / 180) * 50, y: Math.sin(tAng * Math.PI / 180) * 50 };
       const SN = { x: shc.x + Math.cos(perp) * 12, y: shc.y + Math.sin(perp) * 12 }, SF = { x: shc.x - Math.cos(perp) * 12, y: shc.y - Math.sin(perp) * 12 };
       const kn = 4 * Math.abs(this.lean);
-      const iN = ik(SN, SHOULDER_R, handR, 1), iF = ik(SF, SHOULDER_L, handL, -1);
+      const iN = ik(SN, SHOULDER_R, handR, 1, h.poleR), iF = ik(SF, SHOULDER_L, handL, -1, h.poleL);
       const pose = { view: "front", t: tAng, aN: iN.a, aF: iF.a, LN: iN.L, LF: iF.L, lN: [-90 + 3 * this.lean - kn, -90 + kn, 0], lF: [-90 + 3 * this.lean + kn, -90 - kn, 180] };
       // keep the body still: cancel the engine's re-centring, which depends on where the arms are
       const J = E.compute(pose, { head: E.STYLES.cat.head }), HR = E.STYLES.cat.head;
