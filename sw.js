@@ -1,6 +1,6 @@
 // Offline cache: the app works without internet after the first visit.
-const CACHE = "aufguss-v37";
-const FILES = ["./", "index.html", "techniques.js", "data.js", "review.html", "pose-engine.js", "demo.js", "clip.js", "profile.js", "physics.js", "sauna.html", "plan.js", "sauna3d.js", "lab.html", "lab.js", "app.js", "manifest.webmanifest",
+const CACHE = "aufguss-v38";
+const FILES = ["./", "index.html", "techniques.js", "data.js", "review.html", "pose-engine.js", "demo.js", "clip.js", "profile.js", "physics.js", "sauna.html", "plan.js", "sauna3d.js", "lab.html", "lab.js", "figur3d.html", "figur3d.js", "vendor/three/three.module.min.js", "vendor/three/GLTFLoader.js", "vendor/three/OrbitControls.js", "vendor/three/BufferGeometryUtils.js", "fig3d/motion.mjs", "fig3d/alyona.glb", "fig3d/keledi.glb", "fig3d/propeller-fore.json", "fig3d/propeller-fore-wrist.json", "fig3d/propeller-back.json", "fig3d/propeller-back-wrist.json", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

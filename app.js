@@ -463,6 +463,7 @@
       <div class="controls"><button id="playBtn">${reduce ? t("play") : t("pause")}</button>
         <label>${t("tempo")} <input id="tempo" type="range" min="0.5" max="${["spin", "flight"].includes(x.family) ? 2 : 1.5}" step="0.05" value="1"> <output id="tempoO">1×</output></label></div>
       <p class="hint">${t("tempoHint")}</p>
+      ${id === "propeller" ? `<p class="controls"><a class="labbtn" href="figur3d.html?fig=${figure === "keledi" ? "keledi" : "alyona"}&v=${vi === 1 ? "back" : "fore"}">${lang === "de" ? "In echtem 3D ansehen, rundherum drehbar" : "See it in real 3D, walk around her"}</a></p>` : ""}
       <p class="controls"><a class="labbtn" href="lab.html?t=${esc(id)}">${lang === "de" ? "Im Wedel-Labor ausprobieren (3D)" : "Try it in the towel lab (3D)"}</a>
         ${ov ? `<button id="ovReset">${lang === "de" ? "Deine Labor-Version · zurücksetzen" : "Your lab version · reset"}</button>` : ""}</p>` : `<p class="hint">${lang === "de" ? "Noch keine Animation. Die Videos der Lehrer unten zeigen die Bewegung." : "No animation yet. The teachers' videos below show the motion."}</p>`}
       ${x.from && byId[x.from.id] ? `<p class="meta">${lang === "de" ? "Kommt von" : "Comes from"}: <button class="chip" data-open="${x.from.id}">${esc(nm(byId[x.from.id].name))}</button></p>` : ""}

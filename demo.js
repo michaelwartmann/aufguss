@@ -616,4 +616,5 @@
   }
 
   root.TechniqueDemo = TechniqueDemo;
+  root.AufgussCloth = Cloth; // shared with the 3D figure page
 })(typeof window !== "undefined" ? window : globalThis);

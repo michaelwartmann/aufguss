@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Aufguss Studio · 3D</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+  :root { --bg: #f3ece2; --ink: #3b2a20; --wood: #b98a5c; --line: #d9c7b3; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, sans-serif; }
+  #stage { position: fixed; inset: 0; touch-action: none; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    background: linear-gradient(transparent, rgba(243,236,226,.95) 35%); }
+  .bar button { border: 1px solid var(--line); background: #fffaf3; color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; }
+  .bar button.on { background: var(--ink); color: #fffaf3; border-color: var(--ink); }
+  .top { position: fixed; top: 0; left: 0; right: 0; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  .top a, .top span { pointer-events: auto; color: var(--ink); }
+  .top a { text-decoration: none; border: 1px solid var(--line); background: #fffaf3; border-radius: 999px; padding: 6px 12px; }
+  .hint { opacity: .7; font-size: 13px; }
+  #msg { position: fixed; top: 45%; left: 0; right: 0; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="top"><a href="./#t-propeller">← Aufguss Studio</a><span class="hint" id="hint">Ziehen zum Drehen · zwei Finger zum Zoomen</span></div>
+<div id="msg">Lade …</div>
+<div class="bar">
+  <button data-fig="alyona" class="on">Aljona</button><button data-fig="keledi">Kē Lèdí</button>
+  <button data-var="fore" class="on">Vorhand</button><button data-var="back">Rückhand</button>
+  <button id="play">Pause</button><button id="tempo">1×</button>
+</div>
+<script src="demo.js"></script>
+<script type="module" src="figur3d.js"></script>
+</body>
+</html>
