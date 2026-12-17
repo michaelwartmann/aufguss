@@ -447,22 +447,62 @@
       </ol>`;
   }
 
+  // ---------- Tab "Techniques": search, families, compact rows ----------
+  let libQ = "", libFam = store.get("libFam", "all"), libLevel = "all", libMine = false, libAnim = false;
+  const fold = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
+  const FAMS = ["sail", "spin", "flight"];
+  const famName = (f) => (lang === "de" ? { sail: "Segel", spin: "Drehung", flight: "Flug" } : { sail: "Sail", spin: "Spin", flight: "Flight" })[f];
+  function libMatches(x) {
+    if (libLevel !== "all" && String(x.level) !== libLevel) return false;
+    if (libMine && !mine.has(x.id)) return false;
+    if (libAnim && !x.demo) return false;
+    if (!libQ) return true;
+    const hay = fold([x.code, x.name && x.name.en, x.name && x.name.de, ...(x.aka || []), ...(x.related || [])].join(" "));
+    return fold(libQ).split(/\s+/).every((w) => hay.includes(w));
+  }
+  const bmIcon = (on) => ICON(on ? "favourite-checked" : "favourite");
+  function libRow(x) {
+    const de = lang === "de", on = mine.has(x.id);
+    return `<li class="trow">
+      <button class="topen" data-open="${x.id}">
+        <span class="thumb${x.demo ? " anim" : ""}">${ICON(x.family)}</span>
+        <span class="tt"><b>${esc(nm(x.name))}</b><span class="sub">${esc(x.code)} · ${t("lv" + x.level)}</span>
+          ${x.demo ? `<span class="flag">${ICON("play")}Animation</span>` : x.status === "named" ? `<span class="flag warnf">${ICON("info")}${t("toVerify")}</span>` : ""}</span>
+      </button>
+      <label class="bm" title="${t("canDo")}"><input type="checkbox" data-mine="${x.id}" ${on ? "checked" : ""} aria-label="${t("canDo")}: ${esc(nm(x.name))}">${bmIcon(on)}</label>
+    </li>`;
+  }
+  function renderLibList() {
+    const el = $("#libList"); if (!el) return;
+    const list = TECHNIQUES.filter(libMatches), de = lang === "de";
+    const fams = libQ || libFam === "all" ? FAMS : [libFam];
+    const html = fams.map((f) => { const L = list.filter((x) => x.family === f); return L.length ? `<h2 class="sectionh">${famName(f)}<small>${L.length} ${de ? "Techniken" : "techniques"}</small></h2><ul class="tlist">${L.map(libRow).join("")}</ul>` : ""; }).join("");
+    el.innerHTML = html || `<p class="hint">${de ? "Nichts gefunden. Ein anderes Wort oder weniger Filter probieren." : "Nothing found. Try another word or fewer filters."}</p>`;
+  }
+  function refreshMine(id) {
+    const on = mine.has(id);
+    document.querySelectorAll(`label.bm input[data-mine="${id}"]`).forEach((i) => { i.checked = on; const ic = i.nextElementSibling; if (ic) ic.outerHTML = bmIcon(on); });
+    const sb = $("#sheetMine"); if (sb) { sb.classList.toggle("on", on); const i = sb.querySelector("input"); if (i) i.checked = on; }
+    const m = document.querySelector("[data-libmine]"); if (m) m.innerHTML = `${ICON("favourite-checked")}${t("canDo")} · ${mine.size}`;
+    if (libMine) renderLibList();
+  }
   function renderLibrary() {
-    const list = TECHNIQUES.filter((x) => libFilter === "all" || (libFilter === "mine" ? mine.has(x.id) : String(x.level) === libFilter));
-    const dots = (n) => "●".repeat(n) + "○".repeat(3 - n);
+    const de = lang === "de", nAnim = TECHNIQUES.filter((x) => x.demo).length;
     $("#library").innerHTML = `
-      <p style="margin:0 16px 8px"><a class="labbtn" href="lab.html">${lang === "de" ? "Wedel-Labor: Techniken in 3D ausprobieren" : "Towel lab: try techniques in 3D"}</a></p>
-      <div class="filters" role="group">
-        ${["all", "1", "2", "3", "mine"].map((f) => `<button data-filter="${f}" aria-pressed="${libFilter === f}">${f === "all" ? t("all") : f === "mine" ? t("mine") + " (" + mine.size + ")" : t("lv" + f)}</button>`).join("")}
+      <h1 class="pagetitle">${t("tabTech")}</h1><p class="pagesub">${TECHNIQUES.length} ${de ? "Techniken" : "techniques"} · ${nAnim} ${de ? "animiert" : "animated"}</p>
+      <label class="search">${ICON("search")}<input type="search" id="libQ" value="${esc(libQ)}" placeholder="${de ? "Technik oder Kürzel suchen" : "Search a technique or code"}" aria-label="${de ? "Suchen" : "Search"}"></label>
+      <div class="frow">
+        <button data-libmine aria-pressed="${libMine}">${ICON("favourite-checked")}${t("canDo")} · ${mine.size}</button>
+        <button data-libanim aria-pressed="${libAnim}">${ICON("play")}${de ? "Animiert" : "Animated"}</button>
+        <label class="lvl">${ICON("filter")}<select id="libLevel" aria-label="Level"><option value="all">${de ? "Alle Level" : "All levels"}</option>${[1, 2, 3].map((l) => `<option value="${l}" ${libLevel == l ? "selected" : ""}>${t("lv" + l)}</option>`).join("")}</select></label>
       </div>
-      <ul class="lib">${list.map((x) => `
-        <li><button class="libitem" data-open="${x.id}">
-          <strong><span class="code">${esc(x.code)}</span> ${esc(nm(x.name))}</strong>
-          <span class="meta">${t("lv" + x.level)} · ${t("fam")[x.family]}${x.status === "named" ? " · " + t("toVerify") : ""}</span>
-          <span class="meta">${t("air")} ${dots(x.air)} · ${t("heat")} ${dots(x.heat)} · ${t("show")} ${dots(x.show)}</span>
-        </button>
-        <label class="cando"><input type="checkbox" data-mine="${x.id}" ${mine.has(x.id) ? "checked" : ""}> ${t("canDo")}</label></li>`).join("")}
-      </ul>`;
+      <h2 class="sectionh">${de ? "Bewegungsfamilien" : "Movement families"}</h2>
+      <div class="fams">${[["all", "technique"], ...FAMS.map((f) => [f, f])].map(([f, ic]) => `<button data-fam="${f}" aria-pressed="${libFam === f}">${ICON(ic)}<b>${f === "all" ? (de ? "Alle" : "All") : famName(f)}</b><span class="n">${f === "all" ? TECHNIQUES.length : TECHNIQUES.filter((x) => x.family === f).length}</span></button>`).join("")}</div>
+      <div id="libList"></div>
+      <a class="textlink" href="lab.html">${ICON("3d")}${de ? "Wedel-Labor: Techniken in 3D ausprobieren" : "Towel lab: try techniques in 3D"}<span class="chev">${ICON("chevron-right")}</span></a>`;
+    renderLibList();
+    $("#libQ").oninput = (e) => { libQ = e.target.value; renderLibList(); };
+    $("#libLevel").onchange = (e) => { libLevel = e.target.value; renderLibList(); };
   }
 
   function renderAbout() {
@@ -483,27 +523,39 @@
     const x = ov ? Object.assign({}, x0, { demo: ov }) : V ? Object.assign({}, x0, { demo: V[vi].demo }) : x0; // variants: e.g. forehand / backhand of the same move
     const dlg = $("#sheet");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    dlg.innerHTML = `<div class="sheet-in">
-      <header><h2><span class="code">${esc(x.code)}</span> ${esc(nm(x.name))}</h2><button class="x" data-close aria-label="${t("close")}">✕</button></header>
-      <p class="meta">${t("lv" + x.level)} · ${t("fam")[x.family]} · ${x.hands === 2 ? "2 ✋" : "1 ✋"}${x.towels === 2 ? " · 2 towels" : ""}${x.status === "named" ? " · " + t("toVerify") : ""}</p>
-      ${x.clip ? `<button class="clipbtn" id="clipBtn">▶ ${lang === "de" ? "Clip ansehen" : "Watch clip"} · ${esc(x.clip.credit || "YouTube")}</button><div class="cliphost" id="clipHost"></div>` : ""}
-      <p class="meta"><code>${esc(x.formal || "")}</code></p>
-      ${x.demo ? `<canvas id="demoCanvas" role="img" aria-label="${esc(nm(x.name))}"></canvas>
-      <label class="figpick">${lang === "de" ? "Figur" : "Figure"} <select id="figSel">${(PR ? PR.ANIMALS.map((a) => a.id) : ["bear", "cat", "panda", "fox", "otter", "tiger", "koala"]).filter((f) => f === "cat" || (window.PoseEngine && window.PoseEngine.KITS[f])).concat(["stick"]).filter((f) => f !== "alyona" && f !== "keledi").reduce((l, f) => l.concat([f]), ["alyona", "keledi"]).map((f) => `<option value="${f}" ${f === figure ? "selected" : ""}>${FIG[f] ? FIG[f][lang] : PR && PR.ANIMAL[f] ? PR.ANIMAL[f][lang] : f}</option>`).join("")}</select></label>
-      ${V ? `<p class="controls">${V.map((v, i) => `<button class="chip${i === vi ? " on" : ""}" data-var="${i}">${esc(nm(v.label))}</button>`).join("")}</p>` : ""}
-      <p class="controls">${["alyona", "keledi", "bear"].map((f) => `<button class="chip${f === figure ? " on" : ""}" data-fig="${f}">${FIG[f][lang]}</button>`).join("")}</p>
-      <div class="controls"><button id="playBtn">${reduce ? t("play") : t("pause")}</button>
-        <label>${t("tempo")} <input id="tempo" type="range" min="0.5" max="${["spin", "flight"].includes(x.family) ? 2 : 1.5}" step="0.05" value="1"> <output id="tempoO">1×</output></label></div>
-      <p class="hint">${t("tempoHint")}</p>
-      ${id === "propeller" ? `<p class="controls"><a class="labbtn" href="figur3d.html?fig=${figure === "keledi" ? "keledi" : "alyona"}&v=${vi === 1 ? "back" : "fore"}">${lang === "de" ? "In echtem 3D ansehen, rundherum drehbar" : "See it in real 3D, walk around her"}</a></p>` : ""}
-      <p class="controls"><a class="labbtn" href="lab.html?t=${esc(id)}">${lang === "de" ? "Im Wedel-Labor ausprobieren (3D)" : "Try it in the towel lab (3D)"}</a>
-        ${ov ? `<button id="ovReset">${lang === "de" ? "Deine Labor-Version · zurücksetzen" : "Your lab version · reset"}</button>` : ""}</p>` : `<p class="hint">${lang === "de" ? "Noch keine Animation. Die Videos der Lehrer unten zeigen die Bewegung." : "No animation yet. The teachers' videos below show the motion."}</p>`}
-      ${x.from && byId[x.from.id] ? `<p class="meta">${lang === "de" ? "Kommt von" : "Comes from"}: <button class="chip" data-open="${x.from.id}">${esc(nm(byId[x.from.id].name))}</button></p>` : ""}
-      <p>${esc(nm(x.desc))}</p><p><em>${esc(nm(x.use))}</em></p>
-      ${x.related && x.related.length ? `<p class="meta">${t("related")}: ${esc(x.related.join(", "))}</p>` : ""}
-      ${x.aka && x.aka.length ? `<p class="meta">aka ${esc(x.aka.join(", "))}</p>` : ""}
-      ${x.videos && x.videos.length ? `<p class="meta">▶ ${x.videos.map((v) => `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>`).join(" · ")}</p>` : ""}
-      <label class="cando"><input type="checkbox" data-mine="${x.id}" ${mine.has(x.id) ? "checked" : ""}> ${t("canDo")}</label>
+    const de = lang === "de", dots = (n) => "●".repeat(n) + "○".repeat(3 - n);
+    const figs = (PR ? PR.ANIMALS.map((a) => a.id) : ["bear", "cat", "panda", "fox", "otter", "tiger", "koala"]).filter((f) => f === "cat" || (window.PoseEngine && window.PoseEngine.KITS[f])).concat(["stick"]).filter((f) => f !== "alyona" && f !== "keledi").reduce((l, f) => l.concat([f]), ["alyona", "keledi"]);
+    const figName = (f) => FIG[f] ? FIG[f][lang] : PR && PR.ANIMAL[f] ? PR.ANIMAL[f][lang] : f;
+    dlg.innerHTML = `<div class="sheet-in tsheet">
+      <header class="ctxbar"><button class="iconbtn" data-close aria-label="${t("close")}">${ICON("back")}</button><span class="ctx">${t("tabTech")}</span>
+        <label class="bm big" title="${t("canDo")}"><input type="checkbox" data-mine="${x.id}" ${mine.has(x.id) ? "checked" : ""} aria-label="${t("canDo")}">${bmIcon(mine.has(x.id))}</label></header>
+      <h1 class="pagetitle">${esc(nm(x.name))}</h1>
+      <p class="pagesub">${t("lv" + x.level)} · ${famName(x.family)} · ${x.hands === 2 ? (de ? "2 Hände" : "2 hands") : (de ? "1 Hand" : "1 hand")}${x.towels === 2 ? (de ? " · 2 Tücher" : " · 2 towels") : ""}</p>
+      ${x.demo ? `<div class="stage tstage"><canvas id="demoCanvas" role="img" aria-label="${esc(nm(x.name))}"></canvas>
+        <span class="tag">${ICON("play")}Animation</span>
+        ${id === "propeller" ? `<a class="tag r" href="figur3d.html?fig=${figure === "keledi" ? "keledi" : "alyona"}&v=${vi === 1 ? "back" : "fore"}">${ICON("3d")}${de ? "Echtes 3D" : "Real 3D"}</a>` : ""}</div>
+      ${V ? `<div class="seg2">${V.map((v, i) => `<button data-var="${i}" aria-pressed="${i === vi}">${esc(nm(v.label))}</button>`).join("")}</div>` : ""}
+      <div class="playrow"><button class="iconbtn primary" id="playBtn" aria-label="${t("pause")}">${ICON(reduce ? "play" : "pause")}</button>
+        <label>${t("tempo")}<input id="tempo" type="range" min="0.5" max="${["spin", "flight"].includes(x.family) ? 2 : 1.5}" step="0.05" value="1"></label><output id="tempoO">1×</output></div>
+      <label class="figpick">${de ? "Figur" : "Figure"}<select id="figSel">${figs.map((f) => `<option value="${f}" ${f === figure ? "selected" : ""}>${figName(f)}</option>`).join("")}</select></label>
+      ${ov ? `<p><button class="chip" id="ovReset">${de ? "Deine Labor-Version · zurücksetzen" : "Your lab version · reset"}</button></p>` : ""}` :
+      `<div class="stage tstage empty">${ICON(x.family)}<p>${de ? "Noch keine Animation. Die Videos der Lehrer unten zeigen die Bewegung." : "No animation yet. The teachers' videos below show the motion."}</p></div>`}
+      ${x.status === "named" ? `<p class="warn">${t("toVerify")}</p>` : ""}
+      ${nm(x.use) ? `<h2 class="sectionh">${de ? "Wofür?" : "What for?"}</h2><p>${esc(nm(x.use))}</p>` : ""}
+      ${nm(x.desc) ? `<h2 class="sectionh">${de ? "So geht's" : "How it goes"}</h2><p>${esc(nm(x.desc))}</p>` : ""}
+      ${x.demo ? `<p class="hint">${t("tempoHint")}</p>` : ""}
+      <div class="ratings"><span>${t("air")} <b>${dots(x.air)}</b></span><span>${t("heat")} <b>${dots(x.heat)}</b></span><span>${t("show")} <b>${dots(x.show)}</b></span></div>
+      ${x.from && byId[x.from.id] ? `<p class="meta">${de ? "Kommt von" : "Comes from"}: <button class="chip" data-open="${x.from.id}">${esc(nm(byId[x.from.id].name))}</button></p>` : ""}
+      ${x.clip ? `<button class="clipbtn" id="clipBtn">${ICON("play")} ${de ? "Clip ansehen" : "Watch clip"} · ${esc(x.clip.credit || "YouTube")}</button><div class="cliphost" id="clipHost"></div>` : ""}
+      ${x.videos && x.videos.length ? `<h2 class="sectionh">${de ? "Von den Lehrern" : "From the teachers"}</h2><ul class="vids">${x.videos.map((v) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${ICON("play")}<span>${esc(v.title)}</span></a></li>`).join("")}</ul>` : ""}
+      <details class="more"><summary>${de ? "Details: Kürzel, Notation, Verwandtes" : "Details: code, notation, related"}</summary>
+        <p class="meta">${esc(x.code)} · ${t("fam")[x.family]}</p>
+        ${x.formal ? `<p class="meta"><code>${esc(x.formal)}</code></p>` : ""}
+        ${x.related && x.related.length ? `<p class="meta">${t("related")}: ${esc(x.related.join(", "))}</p>` : ""}
+        ${x.aka && x.aka.length ? `<p class="meta">aka ${esc(x.aka.join(", "))}</p>` : ""}
+      </details>
+      ${x.demo ? `<a class="textlink" href="lab.html?t=${esc(id)}">${ICON("3d")}${de ? "Im Wedel-Labor ausprobieren" : "Try it in the towel lab"}<span class="chev">${ICON("chevron-right")}</span></a>` : ""}
+      <label class="minebar${mine.has(x.id) ? " on" : ""}" id="sheetMine"><input type="checkbox" data-mine="${x.id}" ${mine.has(x.id) ? "checked" : ""}>${ICON("favourite-checked")}<span>${t("canDo")}</span></label>
     </div>`;
     dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
     const cs = getComputedStyle(document.documentElement);
@@ -512,7 +564,7 @@
       body: cs.getPropertyValue("--ink").trim() || "#3b2a20", towel: "#f6f1e8", edge: cs.getPropertyValue("--wood").trim() || "#b98a5c", line: cs.getPropertyValue("--line").trim() || "#d9c7b3" } });
     if (!reduce) demo.play();
     if (ov) $("#ovReset").onclick = () => { const all = store.get("lab.override", {}); delete all[id]; store.set("lab.override", all); closeTech(); openTech(id); };
-    $("#playBtn").onclick = () => { if (demo.running) { demo.pause(); $("#playBtn").textContent = t("play"); } else { demo.play(); $("#playBtn").textContent = t("pause"); } };
+    $("#playBtn").onclick = () => { if (demo.running) { demo.pause(); $("#playBtn").innerHTML = ICON("play"); } else { demo.play(); $("#playBtn").innerHTML = ICON("pause"); } };
     $("#tempo").oninput = (e) => { demo.setTempo(parseFloat(e.target.value)); $("#tempoO").textContent = (+e.target.value).toFixed(2).replace(/0$/, "") + "×"; };
     $("#figSel").onchange = (e) => { figure = e.target.value; store.set("figure", figure); closeTech(); openTech(id); };
     document.querySelectorAll("[data-var]").forEach((b) => (b.onclick = () => { store.set("variant." + id, +b.dataset.var); closeTech(); openTech(id); }));
@@ -549,7 +601,7 @@
       settings.scents[+el.dataset.scent] = el.value; store.set("settings", settings); renderPlan();
     } else if (el.dataset.mine) {
       el.checked ? mine.add(el.dataset.mine) : mine.delete(el.dataset.mine);
-      store.set("mine", [...mine]); renderLibrary(); renderPlan();
+      store.set("mine", [...mine]); refreshMine(el.dataset.mine); renderPlan();
     }
   });
   document.addEventListener("click", (e) => {
@@ -582,6 +634,9 @@
     else if (b.dataset.fb) { me = PR.next(me, { tech: b.dataset.fb, heat: b.dataset.fb }); store.set("me", me); applyProfile(); }
     else if (b.dataset.close !== undefined) closeTech();
     else if (b.dataset.filter) { libFilter = b.dataset.filter; renderLibrary(); }
+    else if (b.dataset.fam) { libFam = b.dataset.fam; store.set("libFam", libFam); document.querySelectorAll("[data-fam]").forEach((x) => x.setAttribute("aria-pressed", x === b)); renderLibList(); }
+    else if (b.dataset.libmine !== undefined) { libMine = !libMine; b.setAttribute("aria-pressed", libMine); renderLibList(); }
+    else if (b.dataset.libanim !== undefined) { libAnim = !libAnim; b.setAttribute("aria-pressed", libAnim); renderLibList(); }
     else if (b.dataset.swap) {
       const [pi, si] = b.dataset.swap.split(":").map(Number);
       const step = plan.phases[pi].steps[si];
