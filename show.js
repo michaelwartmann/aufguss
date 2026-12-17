@@ -20,17 +20,18 @@
       const techs = steps.filter((s) => s.kind === "tech" && s.chosen);
       const notes = steps.filter((s) => s.kind === "note" || s.kind === "music").map((s) => s.text);
       if (!techs.length) { out.push({ phase: p, title: p.title, label: L(REST.name), text: p.text || "", tech: REST, dur: sec(p.dur) }); continue; }
-      let left = sec(p.dur);
-      const pour = steps.find((s) => s.kind === "pour"), ab = steps.find((s) => s.kind === "abShort");
-      if (pour) { out.push({ phase: p, title: p.title, label: L(POUR.name), text: pour.text, tech: POUR, dur: 20 }); left -= 20; }
-      if (ab) left -= 15;
+      // every phase keeps exactly its planned length: pour and short Abschlag take a share, the techniques split the rest
+      const total = sec(p.dur), pour = steps.find((s) => s.kind === "pour"), ab = steps.find((s) => s.kind === "abShort");
+      const pourDur = pour ? Math.min(20, total * 0.2) : 0, abDur = ab ? Math.min(15, total * 0.15) : 0;
+      const each = (total - pourDur - abDur) / techs.length;
+      if (pour) out.push({ phase: p, title: p.title, label: L(POUR.name), text: pour.text, tech: POUR, dur: pourDur });
       techs.forEach((s, i) => {
         const x = byId[s.chosen], phase = (x && x.phase && x.phase[0]) || "distribute";
         let shown = x, stand = null;
         if (!x || !x.demo) { const alt = (STAND_IN[phase] || STAND_IN.distribute).map((id) => byId[id]).find((y) => y && y.demo); shown = alt; stand = alt; }
-        out.push({ phase: p, title: p.title, label: (s.label ? s.label + " · " : "") + L(x && x.name), text: i === 0 ? (notes.join(" ") || p.text || "") : "", tech: shown, standIn: stand, real: x, dur: Math.max(10, left / techs.length) });
+        out.push({ phase: p, title: p.title, label: (s.label ? s.label + " · " : "") + L(x && x.name), text: i === 0 ? (notes.join(" ") || p.text || "") : "", tech: shown, standIn: stand, real: x, dur: each });
       });
-      if (ab) { const d = byId.delphin || byId.slap; out.push({ phase: p, title: p.title, label: "Abschlagen", text: ab.text, tech: d, dur: 15 }); }
+      if (ab) { const d = byId.delphin || byId.slap; out.push({ phase: p, title: p.title, label: "Abschlagen", text: ab.text, tech: d, dur: abDur }); }
     }
     let t = 0; out.forEach((s) => { s.start = t; t += s.dur; });
     return { segs: out, total: t };

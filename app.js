@@ -31,6 +31,8 @@
                   applause: "Bow, let the music play out. Ask people to stand up slowly. Then the cool-down tips.", silence: "A moment of silence before the door opens. Ask people to stand up slowly. Then the cool-down tips." },
       openTxt: { incense: "Light the incense (Räucherwerk) and let the smoke rise before the first pour.", hydrolate: "A few sprays of hydrolate to set the mood.",
                  bowl: "Strike the singing bowl and let it fade.", story: "Start your story: costume, first scene, first music cue." },
+      warnOver: "This plan takes {got} minutes, not the {want} you set: {rounds} rounds need at least about 1.2 minutes each. Choose fewer rounds or more time.",
+      warnFallback: "For {phase} none of your ticked techniques fit your limits, so a beginner technique is suggested. Tick more techniques or loosen the limits.",
       warnTooLong: "At {temp} °C a guideline maximum is about {max} minutes. Shorten the infusion or lower the temperature.",
       warnNoTech: "You haven't ticked any techniques yet. Go to Techniques and tick what you can do. Until then the beginner set is used.",
       warnWater: "Scent in the water is less elegant: the oil floats and every round smells the same. Ice balls give each round its own scent.",
@@ -79,6 +81,8 @@
                   applause: "Verbeugen, die Musik ausklingen lassen. Bitten, langsam aufzustehen. Dann die Tipps zum Abkühlen.", silence: "Ein Moment Stille, bevor die Tür aufgeht. Bitten, langsam aufzustehen. Dann die Tipps zum Abkühlen." },
       openTxt: { incense: "Räucherwerk anzünden und den Rauch vor dem ersten Aufguss aufsteigen lassen.", hydrolate: "Ein paar Sprühstöße Hydrolat zur Einstimmung.",
                  bowl: "Klangschale anschlagen und ausklingen lassen.", story: "Die Geschichte beginnt: Kostüm, erste Szene, erster Musikeinsatz." },
+      warnOver: "Dieser Plan dauert {got} Minuten statt der eingestellten {want}: {rounds} Runden brauchen je mindestens etwa 1,2 Minuten. Weniger Runden wählen oder mehr Zeit geben.",
+      warnFallback: "Für {phase} passt keine deiner angekreuzten Techniken zu deinen Grenzen, darum ist eine Einsteiger-Technik vorgeschlagen. Mehr Techniken ankreuzen oder Grenzen lockern.",
       warnTooLong: "Bei {temp} °C liegt die Richtwert-Obergrenze bei etwa {max} Minuten. Kürzer planen oder die Temperatur senken.",
       warnNoTech: "Du hast noch keine Techniken angekreuzt. Unter Techniken ankreuzen, was du kannst. Bis dahin wird das Einsteiger-Set verwendet.",
       warnWater: "Duft im Wasser ist weniger elegant: Das Öl schwimmt oben und jede Runde riecht gleich. Eiskugeln geben jeder Runde ihren eigenen Duft.",
@@ -157,20 +161,26 @@
     const reachF = RULES.reachFactor[S.reach] || 1;
     const weights = rounds === 2 ? [0.4, 0.6] : rounds === 3 ? [0.25, 0.35, 0.4] : [0.2, 0.25, 0.25, 0.3];
 
-    const used = new Set();
+    const used = new Set(), fallbacks = new Set();
     const prof = me && PR ? PR.options(me) : null;
     const fit = (x) => (prof && prof.fam.includes(x.family) ? 1.5 : 0);
     const avoided = (x) => prof && prof.avoid.some((a) => (a === "wrist" ? ["over-under", "fingers", "reverse", "pre-wind"].includes(x.rule) : a === "shoulder" ? x.towels === 2 || /wrap/.test(x.formal || "") : false));
     const pick = (phase, opts) => {
       let c = TECHNIQUES.filter((x) => canDo.has(x.id) && x.phase.includes(phase) && x.level <= opts.maxLevel && x.show <= opts.maxShow && !opts.exclude?.includes(x.id) && !avoided(x));
-      if (!c.length) c = TECHNIQUES.filter((x) => beginnerSet.includes(x.id) && x.phase.includes(phase));
+      let fellBack = false;
+      if (!c.length) { // fall back to the beginner set, but still honour level, show, exclusions and what the body should avoid
+        fellBack = mine.size > 0;
+        c = TECHNIQUES.filter((x) => beginnerSet.includes(x.id) && x.phase.includes(phase) && x.level <= opts.maxLevel && !opts.exclude?.includes(x.id) && !avoided(x));
+        if (!c.length) c = TECHNIQUES.filter((x) => beginnerSet.includes(x.id) && x.phase.includes(phase) && !avoided(x));
+        if (fellBack) fallbacks.add(phase);
+      }
       c.sort((a, b) => opts.score(b) + fit(b) - opts.score(a) - fit(a));
       const fresh = c.find((x) => !used.has(x.id)) || c[0];
       if (fresh) used.add(fresh.id);
       return { chosen: fresh ? fresh.id : null, candidates: c.map((x) => x.id) };
     };
 
-    let clock = 0;
+    let clock = 0, mlSoFar = 0;
     const push = (p) => { p.start = clock; clock += p.dur; phases.push(p); };
     push({ type: "intro", dur: intro, title: t("phIntro"), text: t("introTxt") + (S.theme ? " — " + S.theme : "") });
     if (opening) push({ type: "opening", dur: opening, title: t("phOpening"), text: T[lang].openTxt[S.opening] });
@@ -182,7 +192,7 @@
       const heatStage = afterDraft ? (r - airAt) / (rounds - airAt - 1 || 1) : r / (rounds - 1 || 1); // 0 … 1
       const scentId = S.scents[r % S.scents.length];
       const scent = nm(SCENTS.find((s) => s.id === scentId)) || "—";
-      const ml = Math.round(totalWater * weights[r] / 10) * 10;
+      const ml = last ? Math.max(0, Math.round(totalWater / 10) * 10 - mlSoFar) : Math.round(totalWater * weights[r] / 10) * 10; mlSoFar += ml;
       const steps = [];
       steps.push({ kind: "pour", text: fmt(T[lang].pourTxt[S.pour], { scent, ml }), ml });
       steps.push({ kind: "tech", label: t("spreadTxt"), ...pick("spread", { maxLevel, maxShow: 3, score: (x) => x.air * 2 + (x.id === "propeller" ? 3 : 0), exclude: [] }) });
@@ -208,11 +218,14 @@
       else if (extra && airAt < 0 && r === rounds - 2) phases[phases.length - 1].steps.push({ kind: "note", text: extra + "." });
     }
     push({ type: "abFinal", dur: finaleAb, title: "Abschlagen", text: t("abFinal"),
-      steps: [{ kind: "tech", label: "", ...pick("abschlag", { maxLevel: 3, maxShow: 3, score: (x) => x.heat * 2 + (x.id === "delphin" ? 5 : 0) }) }] });
+      steps: [{ kind: "tech", label: "", ...pick("abschlag", { maxLevel, maxShow: 3, score: (x) => x.heat * 2 + (x.id === "delphin" ? 5 : 0) }) }] });
     push({ type: "closing", dur: closing, title: t("phClose"), text: T[lang].closeTxt[S.closing] });
 
     const max = RULES.maxMinutes(S.temp);
-    if (S.minutes > max) warnings.push(fmt(t("warnTooLong"), { temp: S.temp, max }));
+    if (clock > S.minutes + 0.05) warnings.push(fmt(t("warnOver"), { got: (Math.round(clock * 10) / 10).toLocaleString(lang), want: S.minutes, rounds }));
+    if (Math.max(clock, S.minutes) > max) warnings.push(fmt(t("warnTooLong"), { temp: S.temp, max }));
+    const phaseName = { spread: lang === "de" ? "das Verteilen" : "spreading", distribute: lang === "de" ? "das Wedeln" : "waving", peak: lang === "de" ? "den Höhepunkt" : "the peak", abschlag: lang === "de" ? "das Abschlagen" : "the finale" };
+    fallbacks.forEach((ph) => warnings.push(fmt(t("warnFallback"), { phase: phaseName[ph] || ph })));
     if (!mine.size) warnings.push(t("warnNoTech"));
     if (S.pour === "water") warnings.push(t("warnWater"));
     return { phases, total: clock, rounds, totalWater, volume, warnings };
