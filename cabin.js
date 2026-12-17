@@ -68,11 +68,13 @@ function seats(p){
   out.push({id:"w"+(b.wall+1)+"-r"+b.row+"-"+(i+1),wall:b.wall,row:b.row,top:b.top,x:q[0],y:q[1],seatH:b.h,head:b.h+.78,n:b.n});
  }}return out;
 }
-function clearance(p,xy){
+function clearance(p,xy,above=0){
  if(!inside(p.pts,...xy))return -1;let d=Math.min(...p.pts.map((a,i)=>segDist(xy,a,p.pts[(i+1)%p.pts.length])));
- // conservative distance to oven box, bench slabs projected to floor
- let o=p.r2.oven;const ox=Math.max(0,Math.abs(xy[0]-p.oven[0])-o.width/2),oy=Math.max(0,Math.abs(xy[1]-p.oven[1])-o.depth/2);d=Math.min(d,Math.hypot(ox,oy));
- for(const b of benches(p)){const [t,v]=projected(b,xy);d=Math.min(d,Math.hypot(Math.max(0,-t,t-b.L),Math.max(0,b.d0-v,v-b.d1)));}
+ // Distance to the oven box and bench slabs projected to the floor. With `above` (the lowest point the towel reaches),
+ // only obstacles that rise into that height count: the stove plus a hand's width, a seated guest's head plus a hand's width.
+ // (Claude, R3: a helicopter above 1.5 m passes over the heads on the lower bench, as it does in a real sauna.)
+ let o=p.r2.oven;if((o.height||.9)+.15>above){const ox=Math.max(0,Math.abs(xy[0]-p.oven[0])-o.width/2),oy=Math.max(0,Math.abs(xy[1]-p.oven[1])-o.depth/2);d=Math.min(d,Math.hypot(ox,oy));}
+ for(const b of benches(p)){if(b.h+.78+.15<=above)continue;const [t,v]=projected(b,xy);d=Math.min(d,Math.hypot(Math.max(0,-t,t-b.L),Math.max(0,b.d0-v,v-b.d1)));}
  return d;
 }
 function suggestStance(p){
@@ -92,7 +94,7 @@ function stats(input){
 function fit(input,envelope,stance){
  const p=normalize(input);if(!envelope||!Number.isFinite(envelope.radius)||!Number.isFinite(envelope.high))return {status:"unknown",reasons:["no-motion-envelope"]};
  stance=stance||p.r2.master||suggestStance(p);if(!stance)return {status:"unknown",reasons:["no-stance"]};
- const gap=clearance(p,[stance.x,stance.y])-envelope.radius,ceiling=p.h-envelope.high,floor=envelope.low;
+ const gap=clearance(p,[stance.x,stance.y],envelope.low)-envelope.radius,ceiling=p.h-envelope.high,floor=envelope.low;
  const reasons=[];if(gap<.10)reasons.push("horizontal-envelope");if(ceiling<.10)reasons.push("ceiling-envelope");if(floor<.02)reasons.push("floor-envelope");
  return {status:reasons.length?"review":"model-fits",reasons,gap,ceiling,floor,stance}; // NEVER a certified clearance or permission to perform.
 }
@@ -100,6 +102,9 @@ function seal(p){const q=copy(p);q.r2.schema=1;q.r2.legacyKey=key(q);delete q.r2
 function preset(id){
  const config={finnish:{w:3.2,d:3.4,h:2.4,ts:[{height:.5,depth:.55},{height:1.05,depth:.65}],kw:9,oven:[.6,.65],kind:"electric"},
  event:{w:6,d:5,h:2.8,ts:[{height:.45,depth:.65},{height:.9,depth:.65},{height:1.4,depth:.7}],kw:24,oven:[1.05,.95],kind:"electric"},
+ // Aufguss-Sauna (Claude, R3): a spa infusion sauna, 6.5 × 6.5 m, 3 m high, three tiers on the back wall, free-standing
+ // stove in front of the guests with room behind it — so the whole procedure fits: wave from behind the stove, walk the benches.
+ aufguss:{w:6.5,d:6.5,h:3,ts:[{height:.45,depth:.6},{height:.9,depth:.6},{height:1.35,depth:.6}],kw:24,oven:[3.25,2.4],kind:"electric"},
  panorama:{w:5,d:4.2,h:2.6,ts:[{height:.55,depth:.65},{height:1.15,depth:.75}],kw:15,oven:[.8,.85],kind:"electric"}}[id];if(!config)throw Error("unknown preset");
  const {w,d,h,ts,kw,oven,kind}=config;
  let P=[[0,0,0],[w,0,0],[w,d,1],[0,d,0]];
@@ -107,7 +112,7 @@ function preset(id){
  if(id==="event")P[1][2]=1;
  const openings=[{kind:"door",wall:0,t:.82,width:.8,z:0,height:1.9},{kind:"inlet",wall:3,t:.20,width:.20,z:1.2,height:.2},{kind:"outlet",wall:1,t:.5,width:.2,z:.15,height:.2}];
  if(id==="panorama")openings.push({kind:"window",wall:1,t:.5,width:2.6,z:.7,height:1.45});
- const p={v:2,pts:P,oven,h,rows:ts.length,topH:ts.at(-1).height,kw,r2:{schema:1,tiers:ts,wallTiers:{},oven:{type:kind,width:id==="event"?.85:.6,depth:id==="event"?.85:.6,height:.9},openings,ach:2,master:null}};
+ const p={v:2,pts:P,oven,h,rows:ts.length,topH:ts.at(-1).height,kw,r2:{schema:1,tiers:ts,wallTiers:{},oven:{type:kind,width:id==="event"?.85:id==="aufguss"?.7:.6,depth:id==="event"?.85:id==="aufguss"?.7:.6,height:.9},openings,ach:2,master:null}};
  p.r2.master=suggestStance(p);return seal(p);
 }
 function openingPoint(p,o,offset=.15){return [...at(wall(p.pts,o.wall),wall(p.pts,o.wall).L*o.t,offset),o.z+o.height/2];}
