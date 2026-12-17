@@ -39,7 +39,7 @@ async function figure(f) {
   if (!cache[f]) cache[f] = loader.loadAsync(`fig3d/${f}.glb`).then((g) => {
     g.scene.traverse((o) => { if (o.isMesh) { o.frustumCulled = false; } });
     // the face pass widened the face texture across the head; narrow the whole head ear-to-ear to match the drawings
-    const head = g.scene.getObjectByName("head"); const hx = +(qs.get("hx") || 0.87); if (head) head.scale.x = hx;
+    const head = g.scene.getObjectByName("head"); const hx = +(qs.get("hx") || 1); if (head && hx !== 1) head.scale.x = hx; // narrowing is baked into the models now
     return { scene: g.scene, drive: bindAufguss(g.scene) };
   });
   return cache[f];
