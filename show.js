@@ -42,28 +42,34 @@
     const tx = (en, de) => (lang === "de" ? de : en);
     const { segs, total } = segments(plan, byId, lang);
     const mmss = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+    const I = (n) => `<i class="ico" style="-webkit-mask-image:url(assets/icons/${n}.svg);mask-image:url(assets/icons/${n}.svg)" aria-hidden="true"></i>`;
     host.innerHTML = `
-      <div class="show">
-        <header><div><h2 id="shTitle"></h2><p id="shLabel" class="meta"></p></div>
-          <button class="close" id="shClose" aria-label="${tx("Close", "Schließen")}">×</button></header>
-        <canvas id="shCanvas" width="480" height="480"></canvas>
-        <p id="shText" class="hint"></p>
-        <div class="bar" id="shBar">${segs.map((s, i) => `<button data-seg="${i}" style="flex:${s.dur}" title="${s.title} · ${s.label}" class="seg seg-${s.phase.type}"></button>`).join("")}<i id="shHead"></i></div>
-        <div class="controls"><button id="shPlay">${tx("Pause", "Pause")}</button>
-          <span id="shClock"></span>
-          ${[1, 4, 16].map((k) => `<button class="chip" data-rate="${k}">${k}×</button>`).join("")}</div>
-        <p class="controls">${[["alyona", lang === "de" ? "Aljona" : "Alyona"], ["keledi", "Kē Lèdí"], ["bear", tx("Bear", "Bär")]].map(([f, n]) => `<button class="chip" data-shfig="${f}">${n}</button>`).join("")}</p>
+      <div class="show stagecol">
+        <header class="ctxbar dark"><button class="iconbtn" id="shClose" aria-label="${tx("Close", "Schließen")}">${I("back")}</button><span class="ctx">${tx("Watch the infusion", "Aufguss ansehen")}</span></header>
+        <h2 id="shTitle" class="shtitle"></h2><p id="shLabel" class="shlabel"></p>
+        <p id="shStand" class="standin" hidden></p>
+        <div class="spot"><canvas id="shCanvas" width="480" height="480"></canvas><span class="who" id="shWho"></span></div>
+        <div class="clockrow"><span id="shClock" class="num"></span><span id="shTotal" class="num"></span></div>
+        <div class="bar" id="shBar">${segs.map((s, i) => `<button data-seg="${i}" style="flex:${s.dur}" title="${s.title} · ${s.label}" aria-label="${s.title} · ${s.label}" class="seg seg-${s.phase.type}"></button>`).join("")}<i id="shHead"></i></div>
+        <div class="ratectl"><button class="iconbtn play" id="shPlay" aria-label="${tx("Pause", "Pause")}">${I("pause")}</button>
+          <span class="rlabel">${tx("Preview speed", "Vorschau-Tempo")}</span>${[1, 4, 16].map((k) => `<button class="rate" data-rate="${k}">${k}×</button>`).join("")}</div>
+        <div class="figrow">${[["alyona", lang === "de" ? "Aljona" : "Alyona"], ["keledi", "Kē Lèdí"], ["bear", tx("Bear", "Bär")]].map(([f, n]) => `<button class="rate" data-shfig="${f}">${n}</button>`).join("")}</div>
+        <h3 class="now">${tx("Now", "Jetzt")}</h3>
+        <p id="shText" class="shtext"></p>
       </div>`;
     const $ = (q) => host.querySelector(q);
     let clock = 0, rate = 1, playing = true, cur = -1, demo = null, last = performance.now(), raf = 0;
-    const mark = () => { host.querySelectorAll("[data-rate]").forEach((b) => b.classList.toggle("on", +b.dataset.rate === rate)); host.querySelectorAll("[data-shfig]").forEach((b) => b.classList.toggle("on", b.dataset.shfig === figure)); };
+    const FIGN = { alyona: lang === "de" ? "Aljona" : "Alyona", keledi: "Kē Lèdí", bear: tx("Bear", "Bär") };
+    const mark = () => { host.querySelectorAll("[data-rate]").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.rate === rate)); host.querySelectorAll("[data-shfig]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.shfig === figure)); $("#shWho").textContent = FIGN[figure] || figure; };
     const show = (i) => {
       cur = i; const s = segs[i];
       if (demo) { demo.destroy(); demo = null; }
       demo = new root.TechniqueDemo($("#shCanvas"), s.tech, { figure, colors });
       if (playing) demo.play();
       $("#shTitle").textContent = s.title;
-      $("#shLabel").textContent = s.label + (s.standIn ? tx(` (shown as ${s.standIn.name.en}, no animation yet)`, ` (gezeigt als ${s.standIn.name.de || s.standIn.name.en}, noch ohne Animation)`) : "");
+      $("#shLabel").textContent = s.label;
+      const st = $("#shStand"); st.hidden = !s.standIn;
+      if (s.standIn) st.textContent = tx(`No animation for this move yet: shown as ${s.standIn.name.en}.`, `Für diese Technik gibt es noch keine Animation: gezeigt als ${s.standIn.name.de || s.standIn.name.en}.`);
       $("#shText").textContent = s.text || "";
     };
     const at = (t) => { let i = segs.findIndex((s) => t < s.start + s.dur); return i < 0 ? segs.length - 1 : i; };
@@ -71,15 +77,15 @@
       const dt = Math.min(0.25, (now - last) / 1000); last = now;
       if (playing) clock = Math.min(total, clock + dt * rate);
       const i = at(clock); if (i !== cur) show(i);
-      $("#shClock").textContent = mmss(clock) + " / " + mmss(total);
+      $("#shClock").textContent = mmss(clock); $("#shTotal").textContent = mmss(total);
       $("#shHead").style.left = (100 * clock / total).toFixed(2) + "%";
-      if (clock >= total) { playing = false; $("#shPlay").textContent = tx("Again", "Nochmal"); if (demo) demo.pause(); }
+      if (clock >= total && playing) { playing = false; $("#shPlay").innerHTML = I("play"); $("#shPlay").setAttribute("aria-label", tx("Again", "Nochmal")); if (demo) demo.pause(); }
       raf = requestAnimationFrame(frame);
     };
     host.onclick = (e) => {
       const b = e.target.closest("button"); if (!b) return;
       if (b.id === "shClose") { stop(); onClose && onClose(); }
-      else if (b.id === "shPlay") { if (clock >= total) { clock = 0; cur = -1; } playing = !playing; b.textContent = playing ? tx("Pause", "Pause") : tx("Play", "Abspielen"); if (demo) playing ? demo.play() : demo.pause(); }
+      else if (b.id === "shPlay") { if (clock >= total) { clock = 0; cur = -1; } playing = !playing; b.innerHTML = I(playing ? "pause" : "play"); b.setAttribute("aria-label", playing ? tx("Pause", "Pause") : tx("Play", "Abspielen")); if (demo) playing ? demo.play() : demo.pause(); }
       else if (b.dataset.rate) { rate = +b.dataset.rate; mark(); }
       else if (b.dataset.seg) { clock = segs[+b.dataset.seg].start + 0.01; }
       else if (b.dataset.shfig) { figure = b.dataset.shfig; opts.onFigure && opts.onFigure(figure); show(cur); mark(); }

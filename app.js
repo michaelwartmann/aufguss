@@ -239,11 +239,15 @@
 
   function opt(list, val) { return list.map((o) => `<option value="${o.id}" ${o.id === val ? "selected" : ""}>${esc(nm(o))}</option>`).join(""); }
 
+  let setupOpen = false;
   function renderDesign() {
     const S = settings;
     const scentSel = (i) => `<select data-scent="${i}" aria-label="${t("scents")} ${i + 1}">${SCENTS.map((s) => `<option value="${s.id}" ${S.scents[i] === s.id ? "selected" : ""}>${esc(nm(s))}</option>`).join("")}</select>`;
     const rounds = S.rounds || (S.minutes >= 12 ? 4 : S.minutes >= 8 ? 3 : 2);
     $("#design").innerHTML = `
+      <h1 class="pagetitle">${lang === "de" ? "Aufguss gestalten" : "Compose your infusion"}</h1><p class="pagesub">${lang === "de" ? "Dein Entwurf" : "Your draft"}</p>
+      <section id="planOut" aria-live="polite"></section>
+      <details class="setup" id="setupBox" ${setupOpen ? "open" : ""}><summary>${ICON("settings")}<span>${lang === "de" ? "Einstellungen ändern" : "Change settings"}</span>${ICON("chevron-down")}</summary>
       <section class="card" aria-labelledby="setupH">
         <h2 id="setupH">${t("setup")}</h2>
         <label class="row"><span>${t("minutes")}</span><output>${S.minutes} ${t("min")}</output></label>
@@ -274,8 +278,8 @@
         </div>
         <fieldset class="scents"><legend>${t("scents")}</legend>${Array.from({ length: rounds }, (_, i) => scentSel(i)).join("")}</fieldset>
         <label>${t("theme")}<input type="text" data-k="theme" value="${esc(S.theme)}" placeholder="${esc(t("themePh"))}"></label>
-      </section>
-      <section id="planOut" aria-live="polite"></section>`;
+      </section></details>`;
+    $("#setupBox").ontoggle = (e) => { setupOpen = e.target.open; };
     renderPlan();
   }
 
@@ -424,27 +428,34 @@
 
   function renderPlan(existing) {
     plan = existing || compose(settings);
-    const el = $("#planOut");
+    const el = $("#planOut"), de = lang === "de", S = settings;
+    const liters = (Math.round(plan.totalWater / 100) / 10).toLocaleString(lang);
+    const styleName = nm(STYLES.find((o) => o.id === S.style)) || "";
     const chip = (step, pi, si) => {
       const x = byId[step.chosen]; if (!x) return "";
       return `<div class="tech">
-        <button class="chip" data-open="${x.id}"><span class="code">${esc(x.code)}</span> ${esc(nm(x.name))}${x.status === "named" ? ' <span class="verify" aria-label="' + t("toVerify") + '">?</span>' : ""}</button>
-        ${step.candidates.length > 1 ? `<button class="swap" data-swap="${pi}:${si}" aria-label="${t("swap")}: ${esc(nm(x.name))}">⇄</button>` : ""}
+        <button class="tchip" data-open="${x.id}">${ICON(x.family)}<span>${esc(nm(x.name))}</span>${x.demo ? "" : `<span class="verify" title="${de ? "noch ohne Animation" : "no animation yet"}">·</span>`}${x.status === "named" ? ' <span class="verify" aria-label="' + t("toVerify") + '">?</span>' : ""}</button>
+        ${step.candidates.length > 1 ? `<button class="iconbtn swapb" data-swap="${pi}:${si}" aria-label="${t("swap")}: ${esc(nm(x.name))}">${ICON("swap")}</button>` : ""}
         ${step.label ? `<span class="lbl">${esc(step.label)}</span>` : ""}</div>`;
     };
+    const icoFor = (p) => ({ intro: "info", opening: "scent", round: "round", airing: "airing", closing: "towel", abFinal: "flight" })[p.type] || "round";
     el.innerHTML = `
-      <h2>${t("plan")} <small>${t("total")} ${mmss(plan.total)} · ${t("water")} ≈ ${(Math.round(plan.totalWater / 100) / 10).toLocaleString(lang)} l</small></h2>
-      ${plan.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join("")}
-      <p class="hint">${t("tapTech")}</p>
-      <p><button class="labbtn" data-show="1">▶ ${lang === "de" ? "Aufguss ansehen, vorgeführt von Aljona oder Kē Lèdí" : "Watch it performed by Alyona or Kē Lèdí"}</button></p>
+      <section class="summary">
+        <div class="big"><span class="num">${Math.round(plan.total)} ${t("min")}</span><span class="temp">${ICON("heat")}${S.temp} °C</span></div>
+        <p class="sub">${plan.rounds} ${de ? "Runden" : "rounds"} · ${t("water")} ≈ ${liters} l (${t("estimate")})</p>
+        <div class="foot"><span>${esc(styleName)} · ${t("lv" + S.level)}</span><button data-editplan>${de ? "Ändern" : "Change"}${ICON("chevron-right")}</button></div>
+      </section>
+      ${plan.warnings.map((w) => `<p class="warn">${ICON("info")} ${esc(w)}</p>`).join("")}
+      <h2 class="sectionh">${t("plan")}<small>${t("total")} ${mmss(plan.total)} · ${t("tapTech")}</small></h2>
       <ol class="timeline">${plan.phases.map((p, pi) => `
         <li class="ph ph-${p.type}" style="--heat:${p.heat ?? (p.type === "abFinal" ? 1 : 0)}">
           <div class="when">${mmss(p.start)}</div>
-          <div class="body"><h3>${esc(p.title)} <small>${mmss(p.dur)}</small></h3>
+          <div class="body"><h3>${ICON(icoFor(p))}<span>${esc(p.title)}</span><small>${mmss(p.dur)}</small></h3>
             ${p.text ? `<p>${esc(p.text)}</p>` : ""}
             ${(p.steps || []).map((s, si) => s.kind === "tech" ? chip(s, pi, si) : `<p class="k-${s.kind}">${esc(s.text)}</p>`).join("")}
           </div></li>`).join("")}
-      </ol>`;
+      </ol>
+      <div class="watchbar"><button class="primary" data-show="1">${ICON("show-play")}${de ? "Aufguss ansehen" : "Watch the infusion"}<small>${de ? "Aljona oder Kē Lèdí führen vor" : "Alyona or Kē Lèdí perform it"}</small></button></div>`;
   }
 
   // ---------- Tab "Techniques": search, families, compact rows ----------
@@ -612,6 +623,7 @@
     if (b.dataset.closeset !== undefined) { $("#settings").close(); return; }
     if (b.dataset.themeSet) { store.set("theme", b.dataset.themeSet); applyTheme(); return; }
     if (b.dataset.goto) { goTab(b.dataset.goto); return; }
+    if (b.dataset.editplan !== undefined) { const d = $("#setupBox"); if (d) { d.open = true; setupOpen = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } return; }
     if (b.dataset.tab) {
       document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
       document.querySelectorAll("main > section.view").forEach((s) => (s.hidden = s.id !== b.dataset.view));
@@ -627,7 +639,7 @@
       const dlg = $("#showDlg"), cs = getComputedStyle(document.documentElement);
       dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
       showPlayer = window.AufgussShow.mount(dlg, plan, { byId, lang, figure, onFigure: (f) => { figure = f; store.set("figure", f); },
-        colors: { body: cs.getPropertyValue("--ink").trim() || "#3b2a20", towel: "#f6f1e8", edge: cs.getPropertyValue("--wood").trim() || "#b98a5c", line: cs.getPropertyValue("--line").trim() || "#d9c7b3" },
+        colors: { body: "#FFF4E4", towel: "#f6f1e8", edge: cs.getPropertyValue("--color-stage-accent").trim() || "#E8AE72", line: "#496052" },
         onClose: () => { showPlayer = null; dlg.close ? dlg.close() : dlg.removeAttribute("open"); } });
     }
     else if (b.dataset.quiz !== undefined) openQuiz();
