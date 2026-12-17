@@ -66,6 +66,7 @@ function mount(host,opts={}){
    (envelopeRows?detail("envelope",tr("Movement envelope examples","Bewegungshüllen – Beispiele"),envelopeRows+'<p class="r2-sub">'+tr("Conservative model check only; not a clearance approval.","Nur konservativer Modellcheck; keine Freigabe.")+'</p>'):"")+(ctx?.waterEstimateMl!=null?'<p class="r2-sub">'+tr("Existing planner water estimate","Bisherige Planer-Wasserschätzung")+' ≈ '+fmt(ctx.waterEstimateMl/1000,2)+' l. '+tr("Heuristic, not a limit or recommendation.","Faustformel, keine Grenze oder Empfehlung.")+'</p>':"")+'</div></div></div>'+
    '<div class="r2-section"><div class="r2-btns"><button class="r2-primary" data-save type="button" '+(v.errors.length?"disabled":"")+'>'+tr("Save cabin","Kabine speichern")+'</button><button data-use type="button" '+(v.errors.length?"disabled":"")+'>'+tr("Save & use for plan","Speichern & für Aufguss")+'</button></div><p role="status" class="r2-sub">'+esc(message)+'</p>'+(error?'<p role="alert" class="r2-banner">'+esc(error)+'</p>':"")+'</div>';
   if(foc&&host.querySelector("#"+CSS.escape(foc)))host.querySelector("#"+CSS.escape(foc)).focus({preventScroll:true});const list=host.querySelector(".r2-scroll");if(list)list.scrollTop=scroll;
+  opts.onDraft?.(clone(p));
  }
  function keepPanels(){expanded=new Set([...host.querySelectorAll("details[open]")].map(x=>x.dataset.panel));}
  function activeTiers(){if(tierWall==="all")return p.r2.tiers;if(!p.r2.wallTiers[tierWall])p.r2.wallTiers[tierWall]=clone(p.r2.tiers);return p.r2.wallTiers[tierWall];}

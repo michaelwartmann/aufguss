@@ -344,23 +344,12 @@
     return { st, line: `${f(st.area)} m² · ${f(st.volume)} m³ · ${st.seats} ${lang === "de" ? "Plätze" : "seats"} · ${lang === "de" ? "Köpfe bis Decke" : "heads to ceiling"} ${Math.round(st.clear * 100)} cm` };
   }
   // Physik: the illustrated cross-section on top, the room experiment (ChatGPT round 2) below, mounted only when opened
-  let phys2 = null;
+  let phys2 = null; // retained for compatibility with the legacy tab lifecycle
   function mountPhysics() {
-    if (phys2) { phys2.stop(); phys2 = null; }
-    phys = window.AufgussPhysics.mount($("#physics"), lang, RULES);
-    if (!window.AufgussPhysics2UI) return;
-    const de = lang === "de", box = document.createElement("details");
-    box.className = "setup exp"; box.id = "phys2Box";
-    box.innerHTML = `<summary>${ICON("sauna")}<span>${de ? "Experiment: deine eigene Kabine" : "Experiment: your own cabin"}<small>${de ? "Raummodell in 3D, echte Tuchbewegungen" : "3D room model, real towel motions"}</small></span>${ICON("chevron-down")}</summary><div id="phys2Host"></div>`;
-    $("#physics").appendChild(box);
-    box.addEventListener("toggle", () => {
-      if (box.open && !phys2) phys2 = window.AufgussPhysics2UI.mount($("#phys2Host"), { lang, store: PL, cabinId: settings.cabin || (PL && PL.currentId && PL.currentId()),
-        onEdit: (id) => { goTab("saunas"); openCabEditor(id || (PL && PL.currentId && PL.currentId())); } });
-      else if (!box.open && phys2) phys2.pause();
-    });
+    phys = window.AufgussR3.mountPhysics($("#physics"), { lang, store: PL, cabinId: settings.cabin, byId });
   }
-  let cabEditor = null;
-  function closeCabEditor() { if (cabEditor) { cabEditor.stop(); cabEditor = null; } }
+  let cabEditor = null, cabPreview = null;
+  function closeCabEditor() { if (cabPreview) { cabPreview.stop(); cabPreview = null; } if (cabEditor) { cabEditor.stop(); cabEditor = null; } }
   function renderSaunas() {
     if (!PL) return;
     closeCabEditor();
@@ -379,10 +368,12 @@
     if (!window.AufgussCabinEditor) return;
     closeCabEditor();
     const de = lang === "de";
-    $("#saunas").innerHTML = `<header class="ctxbar inpage"><button class="iconbtn" data-cabback aria-label="${de ? "Zurück" : "Back"}">${ICON("back")}</button><span class="ctx">${de ? "Sauna-Designer" : "Sauna designer"}</span></header><div id="cabHost"></div>`;
+    $("#saunas").innerHTML = `<header class="ctxbar inpage"><button class="iconbtn" data-cabback aria-label="${de ? "Zurück" : "Back"}">${ICON("back")}</button><span class="ctx">${de ? "Sauna-Designer" : "Sauna designer"}</span></header><div id="r3CabView"></div><div id="cabHost"></div>`;
+    cabPreview = window.AufgussR3.mountCabin($("#r3CabView"), { lang });
     cabEditor = window.AufgussCabinEditor.mount($("#cabHost"), { lang, store: PL, id, rules: RULES,
-      onSave: () => {},
-      onUse: (cid) => { settings.cabin = cid; store.set("settings", settings); renderPlan(); } });
+      onDraft: (p) => cabPreview?.setPlan(p),
+      onSave: () => { if (phys) { phys.stop(); phys = null; } },
+      onUse: (cid) => { if (phys) { phys.stop(); phys = null; } settings.cabin = cid; store.set("settings", settings); renderPlan(); } });
     window.scrollTo(0, 0);
   }
 
@@ -665,7 +656,7 @@
   });
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-about]");
-    if (a) { e.preventDefault(); $("#settings").close(); document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", "false")); document.querySelectorAll("main > section.view").forEach((s_) => (s_.hidden = s_.id !== "about")); if (phys) phys.pause(); window.scrollTo(0, 0); return; }
+    if (a) { e.preventDefault(); $("#settings").close(); document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", "false")); document.querySelectorAll("main > section.view").forEach((s_) => (s_.hidden = s_.id !== "about")); if (phys) phys.pause(); if (cabPreview) cabPreview.pause(); window.scrollTo(0, 0); return; }
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.settings !== undefined) { $("#settings").showModal(); return; }
     if (b.dataset.closeset !== undefined) { $("#settings").close(); return; }
@@ -678,18 +669,20 @@
       document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
       document.querySelectorAll("main > section.view").forEach((s) => (s.hidden = s.id !== b.dataset.view));
       if (homeDemo) { if (b.dataset.view === "me" && !reduceMotion) homeDemo.play(); else homeDemo.pause(); }
-      if (b.dataset.view === "physics") { if (!phys && window.AufgussPhysics) mountPhysics(); else if (phys) phys.resume(); }
+      if (cabPreview) { if (b.dataset.view === "saunas") cabPreview.resume(); else cabPreview.pause(); }
+      if (b.dataset.view === "physics") { if (!phys && window.AufgussR3) mountPhysics(); else if (phys) phys.resume(); }
       else { if (phys) phys.pause(); if (phys2) phys2.pause(); }
     } else if (b.dataset.lang) { lang = b.dataset.lang; store.set("lang", lang); render(); }
-    else if (b.dataset.usecab) { settings.cabin = b.dataset.usecab; store.set("settings", settings); renderSaunas(); renderDesign(); renderMeTab(); }
+    else if (b.dataset.usecab) { if (phys) { phys.stop(); phys = null; } settings.cabin = b.dataset.usecab; store.set("settings", settings); renderSaunas(); renderDesign(); renderMeTab(); }
     else if (b.dataset.newcab !== undefined) { openCabEditor(null); }
     else if (b.dataset.about !== undefined) { document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", "false")); document.querySelectorAll("main > section.view").forEach((s_) => (s_.hidden = s_.id !== "about")); if (phys) phys.pause(); }
     else if (b.dataset.open) openTech(b.dataset.open);
-    else if (b.dataset.show && window.AufgussShow) {
-      const dlg = $("#showDlg"), cs = getComputedStyle(document.documentElement);
+    else if (b.dataset.show && window.AufgussR3) {
+      const dlg = $("#showDlg");
+      if (phys) phys.pause();
       dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
-      showPlayer = window.AufgussShow.mount(dlg, plan, { byId, lang, figure, onFigure: (f) => { figure = f; store.set("figure", f); },
-        colors: { body: "#FFF4E4", towel: "#f6f1e8", edge: cs.getPropertyValue("--color-stage-accent").trim() || "#E8AE72", line: "#496052" },
+      showPlayer = window.AufgussR3.mountShow(dlg, plan, { byId, lang, figure: store.get("r3master", figure), store: PL, cabinId: settings.cabin, temperature: Number(settings.temp),
+        onFigure: (f) => store.set("r3master", f),
         onClose: () => { showPlayer = null; dlg.close ? dlg.close() : dlg.removeAttribute("open"); } });
     }
     else if (b.dataset.quiz !== undefined) openQuiz();

@@ -1,0 +1,49 @@
+/* R3 visual language: warm timber, quiet dark stage, compact controls. */
+.r3-ui{display:grid;gap:14px;padding-block:12px 24px;color:var(--color-ink);font-size:15px}
+#showDlg .r3-ui{color:var(--color-on-stage);--r3-outline:rgba(255,255,255,.18);--r3-surface:#25352f;--r3-sub:#c2cfc0}
+.r3-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.r3-heading h1{font-size:clamp(23px,6vw,32px);line-height:1.13;margin:0;font-weight:650;letter-spacing:-.025em}
+.r3-kicker{font-size:10px;font-weight:700;letter-spacing:.13em;color:var(--r3-sub,var(--color-muted));margin:0 0 5px}
+.r3-ui label{display:grid;gap:5px;font-size:13px;font-weight:600;min-width:0}
+.r3-ui select,.r3-ui input:not([type=checkbox]):not([type=range]){box-sizing:border-box;width:100%;min-width:0;min-height:42px;border:1px solid var(--r3-outline,var(--color-border,#c7c9c0));border-radius:8px;color:inherit;background:var(--r3-surface,var(--color-surface));padding:7px 9px;font:inherit}
+.r3-ui option{background:#fff;color:#24302a}
+.r3-stage,.r3-preview .r3-canvas{position:relative;background:#252e29;overflow:hidden;border-radius:16px;border:1px solid #536054;box-shadow:0 7px 21px rgba(0,0,0,.12)}
+.r3-canvas{width:100%;height:clamp(270px,83vw,460px);min-height:245px;touch-action:none}
+.r3-preview .r3-canvas{height:clamp(250px,70vw,390px)}
+.r3-canvas canvas{display:block;width:100%;height:100%;touch-action:none}
+.r3-overlay{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;align-items:center;pointer-events:none;color:#faf3e6;gap:8px}
+.r3-overlay span,.r3-overlay button,.r3-field{background:#20302bd9;backdrop-filter:blur(8px);border:1px solid #ffffff36;border-radius:9px;padding:8px;color:#faf3e6;font-size:12px}
+.r3-overlay button,.r3-field button{pointer-events:auto}
+.r3-field{position:absolute;bottom:10px;left:10px;display:flex;gap:2px;padding:3px}
+.r3-ui button{font:inherit;min-height:40px;border-radius:9px;padding:7px 12px;color:inherit;border:1px solid var(--r3-outline,var(--color-border,#b7bdb5));background:var(--r3-surface,var(--color-surface));cursor:pointer}
+.r3-ui button:disabled{opacity:.5;cursor:default}
+.r3-ui .r3-overlay button,.r3-ui .r3-field button{background:transparent;color:#fff4e3;border:0;font-size:12px;min-height:34px;padding:5px 9px}
+.r3-ui .r3-overlay button{background:#20302bd9;border:1px solid #ffffff36}
+.r3-field button[aria-pressed=true]{background:#e8bc83;color:#24322b}
+.r3-ui .r3-field button[aria-pressed=true]{background:#e8bc83;color:#24322b}
+.r3-transport{display:grid;gap:8px;padding:13px;border:1px solid var(--r3-outline,var(--color-border,#d4d7ce));border-radius:14px;background:var(--r3-surface,var(--color-surface))}
+.r3-time,.r3-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.r3-time b{font-size:22px}
+.r3-time span,.r3-note{font-size:12px;color:var(--r3-sub,var(--color-muted,#667267));line-height:1.45}
+.r3-ui input[type=range]{width:100%;accent-color:#c69052;margin:0;min-height:30px}
+.r3-controls label{display:flex;align-items:center;gap:5px}
+.r3-controls select{width:auto;min-height:40px}
+.r3-ui .r3-play{background:#e8bc83;color:#25332d;border-color:#e8bc83;font-weight:700;flex:1}
+.r3-action{font-weight:650;margin:4px 0 0;font-size:15px}
+.r3-heat{margin:0;font-size:13px;color:var(--r3-sub,var(--color-muted,#657068))}
+.r3-warning{font-size:13px;color:var(--color-ember,#b35a23);margin:5px 0}
+#showDlg .r3-warning{color:#f2bb8b}
+.r3-warning:empty{display:none}
+.r3-ui details{border:1px solid var(--r3-outline,var(--color-border,#d4d7ce));border-radius:12px;padding:10px 12px;background:var(--r3-surface,var(--color-surface))}
+.r3-ui details summary{cursor:pointer;font-weight:650;min-height:30px;line-height:30px}
+.r3-grid,.r3-cues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0}
+.r3-cues{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.r3-ui .r3-check{display:flex;align-items:flex-start;font-weight:500;gap:9px;margin:12px 0;line-height:1.4}
+.r3-check input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:#bd8d54}
+.r3-preview{margin:12px 0 18px}.r3-preview h2{margin:8px 0;font-size:20px}
+.r3-ui [data-embed] iframe{display:block;width:100%;min-width:200px;height:clamp(200px,55vw,315px);border:0;margin-top:8px}.r3-ui [data-music] p{font-size:13px;line-height:1.5}
+@media(min-width:650px){.r3-canvas{height:460px}}
+/* Official player stays visible while rehearsing. Close it to return to silent mode. */
+.r3-ui .r3-music-dock{position:fixed;z-index:10;bottom:12px;right:max(12px,calc((100vw - 700px)/2));width:min(330px,calc(100vw - 24px));padding:8px;background:#20302b;border:1px solid #ffffff44;border-radius:12px;box-shadow:0 10px 28px #0007;color:#fff4e3}
+.r3-ui .r3-music-dock button{width:100%;min-height:32px;font-size:12px}
+.r3-ui .r3-music-dock iframe{height:200px;min-height:200px;margin-top:5px}
