@@ -21,7 +21,7 @@ function mapSVG(p,lang,mode="none",selected=null){
 }
 function mount(host,opts={}){
  const lang=opts.lang==="de"?"de":"en",tr=(en,de)=>lang==="de"?de:en,PL=opts.store||window.AufgussPlan,fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString(lang,{maximumFractionDigits:d,minimumFractionDigits:d}):"—";
- let id=opts.id||PL?.currentId?.()||null,entry=PL?.cabins?.().find(c=>c.id===id),name=entry?.name||tr("New sauna","Neue Sauna"),p=C.normalize(opts.plan||entry?.plan||C.preset("finnish")),dirty=false,mode="none",tierWall="all",message="",error="",expanded=new Set(),selected=null,stale=!!p.r2.stale;
+ let id=opts.id===null?null:(opts.id||PL?.currentId?.()||null),entry=id?PL?.cabins?.().find(c=>c.id===id):null,name=entry?.name||tr("New sauna","Neue Sauna"),p=C.normalize(opts.plan||entry?.plan||C.preset("finnish")),dirty=false,mode="none",tierWall="all",message="",error="",expanded=new Set(),selected=null,stale=!!p.r2.stale;
  let flowCatalog=null,dead=false;
  const presetNames={finnish:tr("Finnish · 2 tiers","Finnisch · 2 Reihen"),event:tr("Event · 3 tiers","Event · 3 Reihen"),panorama:tr("Panorama","Panorama")};
  host.classList.add("r2");
