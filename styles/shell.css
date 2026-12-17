@@ -226,3 +226,9 @@ details.setup[open] > summary .ico:last-child { transform: rotate(180deg); }
 .shtext { margin: 0; color: var(--color-stage-muted); }
 .summary .foot { color: var(--color-on-stage); text-align: left; font-size: var(--type-body); }
 .show header.ctxbar { align-items: center; justify-content: flex-start; }
+
+/* ---------- secondary pages (lab, sauna) ---------- */
+body.subpage main { padding-bottom: var(--space-8); }
+body.subpage .masthead h1.word { font-size: 1.25rem; }
+body.subpage .masthead .mark { order: 3; }
+a.iconbtn { text-decoration: none; }

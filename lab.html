@@ -59,12 +59,11 @@
   details summary { cursor: pointer; font-weight: 700; min-height: 32px; }
   @media (prefers-reduced-motion: reduce) { .meter i span { transition: none; } }
 </style>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/shell.css">
 </head>
-<body>
-<header>
-  <h1 data-en="Towel lab" data-de="Wedel-Labor">Towel lab</h1>
-  <a href="index.html" data-en="Back to the app" data-de="Zurück zur App">Back to the app</a>
-</header>
+<body class="subpage">
+<header class="masthead"><a class="iconbtn" href="index.html" aria-label="Zurück / Back"><i class="ico" style="-webkit-mask-image:url(assets/icons/back.svg);mask-image:url(assets/icons/back.svg)" aria-hidden="true"></i></a><h1 class="word" data-en="Towel lab" data-de="Wedel-Labor">Towel lab</h1><span class="mark"><i class="ico" style="-webkit-mask-image:url(assets/icons/brand.svg);mask-image:url(assets/icons/brand.svg)" aria-hidden="true"></i></span></header>
 <main class="wrap">
   <section class="stagebox" aria-label="3D view">
     <canvas id="stage" tabindex="0" aria-label="3D figure waving a towel. Drag to turn the view; keys move the hands."></canvas>

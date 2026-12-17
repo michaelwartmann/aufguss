@@ -14,7 +14,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDraw
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf3ece2);
+scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--color-bg").trim() || "#F7F2E9");
 const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 50);
 camera.position.set(0.8, 1.4, 4.9);
 const controls = new OrbitControls(camera, canvas);
@@ -24,7 +24,17 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(1.5, 3, 
 const floor = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48), new THREE.MeshStandardMaterial({ color: 0xe6d6c2, roughness: 1 }));
 floor.rotation.x = -Math.PI / 2; scene.add(floor);
 
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+// fit the whole figure and the swept towel (about 2.4 m wide, 2.5 m tall around her) into the visible stage, portrait or landscape
+function fit() {
+  const w = innerWidth, h = innerHeight, bars = (document.querySelector(".bar")?.offsetHeight || 0) + (document.querySelector(".top")?.offsetHeight || 0);
+  const usable = Math.max(0.5, (h - bars) / h), v = THREE.MathUtils.degToRad(camera.fov / 2);
+  const needH = 1.3 / usable, needW = 1.1;
+  const dist = Math.max(needH / Math.tan(v), needW / (Math.tan(v) * camera.aspect)) + 0.3;
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  camera.position.copy(controls.target).addScaledVector(dir, dist);
+  controls.maxDistance = Math.max(8, dist * 1.6);
+}
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit(); }
 addEventListener("resize", resize); resize();
 
 // ---------- data ----------
