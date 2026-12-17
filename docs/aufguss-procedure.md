@@ -8,3 +8,9 @@ It is always the same procedure, repeated in 2–3 rounds:
 
 Where the walk-along starts is the master's decision: in a symmetric sauna it's personal preference, clockwise or counter-clockwise; the side served first gets hotter/faster air. Make this a setting (start left/right, direction), and let the planner choose a sensible default from the cabin layout. Derive standing spots and the walking path from the cabin geometry (oven, free floor, door, bench fronts); if a technique needs more clearance than the spot allows, say so (as physics2 already does).
 
+
+## Props and the pour ritual (Michael, 17 Dec 2026)
+- **Props:** a small bench next to the stove (or space on/beside the stove) holding the **bucket** of water, the long **sauna ladle** (Aufgusskelle), a **bowl of ice balls** with essential oils (scent ice), the **towel**, and sometimes a big hand **fan** (Aufgussfächer) – towel, fan, or both.
+- **Each pour, in order:** a little water on the stones → put an ice ball on the stones → **smash the ice ball** (so the oil reaches the hot stones and evaporates) → pour more water over the ice with the ladle → put the ladle back.
+- **Then:** pick up the towel, **unfold it**, start waving – often with a helicopter or similar to spread the air fast – then wave at the guests directly.
+- **Between rounds:** put the towel away, go back to the stove: ice ball and water again (before and after), smash, ladle away, towel up.
