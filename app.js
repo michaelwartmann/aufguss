@@ -8,7 +8,7 @@
   const T = {
     en: {
       tagline: "Design your sauna infusion, round by round.",
-      tabMe: "You", tabDesign: "Design", tabTech: "Techniques", tabPhys: "Physics", tabSaunas: "Saunas", tabAbout: "About",
+      tabMe: "Home", tabDesign: "Compose", settings: "Settings", language: "Language", look: "Appearance", thAuto: "Auto", thLight: "Light", thDark: "Dark steam", labName: "Towel lab (3D)", tabTech: "Techniques", tabPhys: "Physics", tabSaunas: "Saunas", tabAbout: "About",
       setup: "Your infusion", minutes: "Length", min: "min", temp: "Sauna temperature", seats: "Guests who fit", clearance: "Heads on the top bench to the ceiling", clTight: "under 20 cm", clNormal: "20–40 cm", clRoomy: "more than 40 cm", reach: "Farthest guest from the oven", rNear: "under 2 m", rMid: "2–4 m", rFar: "more than 4 m", extras: "Extras", estimate: "estimate", watchTop: "Watch the top bench: if people bend forward or look pale and dizzy, ease off; dizzy guests go to a lower bench or lie down.", tightTxt: "Heads are close to the ceiling, in the hottest layer: a little less water, spread fast.", farTxt: "Far guests: the steam needs longer, keep distributing towards the back rows.", extraTxt: "Hand out: ",
       level: "Your level", lv1: "Beginner", lv2: "Intermediate", lv3: "Advanced",
       style: "Style", rounds: "Rounds", auto: "auto", theme: "Theme (optional)", themePh: "e.g. Forest morning, Ice palace",
@@ -56,7 +56,7 @@
     },
     de: {
       tagline: "Gestalte deinen Saunaaufguss, Runde für Runde.",
-      tabMe: "Du", tabDesign: "Gestalten", tabTech: "Techniken", tabPhys: "Physik", tabSaunas: "Saunen", tabAbout: "Über",
+      tabMe: "Start", tabDesign: "Gestalten", settings: "Einstellungen", language: "Sprache", look: "Darstellung", thAuto: "Automatisch", thLight: "Hell", thDark: "Dunkel (Dampf)", labName: "Wedel-Labor (3D)", tabTech: "Techniken", tabPhys: "Physik", tabSaunas: "Saunen", tabAbout: "Über",
       setup: "Dein Aufguss", minutes: "Dauer", min: "Min.", temp: "Saunatemperatur", seats: "Gäste, die Platz haben", clearance: "Köpfe auf der oberen Bank bis zur Decke", clTight: "unter 20 cm", clNormal: "20–40 cm", clRoomy: "mehr als 40 cm", reach: "Fernster Gast vom Ofen", rNear: "unter 2 m", rMid: "2–4 m", rFar: "mehr als 4 m", extras: "Extras", estimate: "geschätzt", watchTop: "Die obere Bank beobachten: Wenn sich Leute nach vorn beugen oder blass und schwindlig wirken, zurücknehmen; Schwindlige setzen sich tiefer oder legen sich hin.", tightTxt: "Die Köpfe sind nah an der Decke, in der heißesten Schicht: etwas weniger Wasser, schnell verteilen.", farTxt: "Ferne Gäste: Der Dampf braucht länger, weiter zu den hinteren Reihen verteilen.", extraTxt: "Reichen: ",
       level: "Dein Level", lv1: "Einsteiger", lv2: "Fortgeschritten", lv3: "Profi",
       style: "Stil", rounds: "Runden", auto: "auto", theme: "Thema (optional)", themePh: "z. B. Waldmorgen, Eispalast",
@@ -221,12 +221,21 @@
   // ---------- Rendering ----------
   function render() {
     document.documentElement.lang = lang;
-    $("#tagline").textContent = t("tagline");
-    document.querySelectorAll("[data-tab]").forEach((b) => (b.textContent = t("tab" + b.dataset.tab)));
-    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    document.querySelectorAll("[data-tab]").forEach((b) => { const l = b.querySelector(".lbl"); if (l) l.textContent = t("tab" + b.dataset.tab); else b.textContent = t("tab" + b.dataset.tab); });
+    document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    applyTheme();
     renderMeTab(); renderDesign(); renderLibrary(); renderSaunas(); renderAbout();
     if (phys) { phys.stop(); phys = window.AufgussPhysics.mount($("#physics"), lang, RULES); if ($("#physics").hidden) phys.pause(); }
   }
+
+  function applyTheme() {
+    const th = store.get("theme", "auto"), r = document.documentElement;
+    if (th === "auto") delete r.dataset.theme; else r.dataset.theme = th;
+    document.querySelectorAll("[data-theme-set]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.themeSet === th));
+  }
+  const goTab = (view) => { const b = document.querySelector(`[data-tab][data-view="${view}"]`); if (b) { b.click(); window.scrollTo(0, 0); } };
+  const ICON = (n) => `<i class="ico" style="-webkit-mask-image:url(assets/icons/${n}.svg);mask-image:url(assets/icons/${n}.svg)" aria-hidden="true"></i>`;
 
   function opt(list, val) { return list.map((o) => `<option value="${o.id}" ${o.id === val ? "selected" : ""}>${esc(nm(o))}</option>`).join(""); }
 
@@ -270,17 +279,40 @@
     renderPlan();
   }
 
-  // ---------- Tab "You": who is waving ----------
+  // ---------- Tab "Start": hero, the two wavers, quick routes ----------
+  let homeDemo = null; const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function renderMeTab() {
+    const de = lang === "de", heli = byId.propeller, fig = figure === "keledi" ? "keledi" : "alyona";
+    if (homeDemo) { homeDemo.destroy(); homeDemo = null; }
+    const nCab = PL ? PL.cabins().length : 0, nAnim = TECHNIQUES.filter((x) => x.demo).length;
     $("#me").innerHTML = `
-      <section class="card"><h2>${lang === "de" ? "Eure Wedlerinnen" : "Your wavers"}</h2>
-        <p>${lang === "de" ? "Alyona und Kē Lèdí zeigen jede animierte Technik. Wähle eine aus und sieh ihr beim Pizza-Wedeln zu, oder geh mit ihr ins 3D-Labor und lauf um sie herum." : "Alyona and Kē Lèdí show every animated move. Pick one and watch her do the Pizza, or take her to the 3D lab and walk around her."}</p>
-        <p class="controls">${[["alyona", lang === "de" ? "Aljona" : "Alyona"], ["keledi", "Kē Lèdí"]].map(([f, n]) => `<button class="chip" data-wave="${f}">${n} · Pizza</button>`).join("")}
-          <a class="labbtn" href="lab.html?t=pizza">${lang === "de" ? "3D-Labor" : "3D lab"}</a></p></section>
-      <section class="card" id="meCard" aria-live="polite"></section>
-      <section class="card"><h2>${lang === "de" ? "So geht's weiter" : "Where to go next"}</h2>
-        <p>${lang === "de" ? "Techniken: lernen, ansehen, im Wedel-Labor ausprobieren. Physik: verstehen, was in der Luft passiert. Saunen: deine Kabinen erfassen. Gestalten: daraus deinen Aufguss bauen." : "Techniques: learn, watch, try them in the towel lab. Physics: understand what happens in the air. Saunas: capture your cabins. Design: build your infusion from all of it."}</p></section>`;
-    document.querySelectorAll("[data-wave]").forEach((b) => (b.onclick = () => { figure = b.dataset.wave; store.set("figure", figure); try { localStorage.setItem("aufguss.labFigure", JSON.stringify(figure)); } catch (e) {} openTech("pizza"); }));
+      <section class="hero">
+        <img class="art" src="assets/img/home-hero.svg" alt="">
+        <div class="copy"><h1>${de ? "Dein Aufguss." : "Your infusion."}</h1><p>${de ? "Runde für Runde." : "Round by round."}</p></div>
+        <button class="cta" data-goto="design">${ICON("plan")}${de ? "Aufguss planen" : "Plan an infusion"}</button>
+      </section>
+      ${heli && heli.demo ? `<h2 class="sectionh">${de ? "Deine Wedlerinnen" : "Your wavers"}<small>${de ? "Helikopter, von Michael gefilmt" : "Helicopter, filmed by Michael"}</small></h2>
+      <div class="stage"><canvas id="homeCanvas" role="img" aria-label="${fig === "keledi" ? "Kē Lèdí" : (de ? "Aljona" : "Alyona")} · ${esc(nm(heli.name))}"></canvas>
+        <span class="tag">${ICON("play")}${de ? "Animation" : "Animation"}</span>
+        <a class="tag r" href="figur3d.html?fig=${fig}">${ICON("3d")}${de ? "Echtes 3D" : "Real 3D"}</a></div>
+      <div class="seg2">${[["alyona", de ? "Aljona" : "Alyona"], ["keledi", "Kē Lèdí"]].map(([f, n]) => `<button data-homefig="${f}" aria-pressed="${f === fig}">${n}</button>`).join("")}</div>` : ""}
+      <h2 class="sectionh">${de ? "Direkt loslegen" : "Get going"}</h2>
+      <button class="row-link" data-show="1"><span class="badge">${ICON("show-play")}</span><span><b>${de ? "Aufguss ansehen" : "Watch the infusion"}</b><span class="sub">${de ? "Dein aktueller Entwurf, vorgeführt" : "Your current plan, performed"}</span></span><span class="chev">${ICON("chevron-right")}</span></button>
+      <button class="row-link" data-goto="library"><span class="badge ember">${ICON("technique")}</span><span><b>${de ? "Technik lernen" : "Learn a technique"}</b><span class="sub">${TECHNIQUES.length} ${de ? "Techniken" : "techniques"} · ${nAnim} ${de ? "animiert" : "animated"}</span></span><span class="chev">${ICON("chevron-right")}</span></button>
+      <h2 class="sectionh">${de ? "Dein Studio" : "Your studio"}</h2>
+      <div class="duo">
+        <button class="row-link" data-goto="saunas"><span class="badge steam">${ICON("sauna")}</span><b>${de ? "Meine Saunen" : "My saunas"}</b><span class="sub">${nCab ? nCab + " " + (de ? (nCab === 1 ? "Kabine" : "Kabinen") : (nCab === 1 ? "cabin" : "cabins")) : (de ? "Kabine erfassen" : "Add a cabin")}</span></button>
+        <button class="row-link" data-goto="physics"><span class="badge steam">${ICON("steam")}</span><b>${de ? "Physik" : "Physics"}</b><span class="sub">${de ? "Was in der Luft passiert" : "What the air does"}</span></button>
+      </div>
+      <section class="card" id="meCard" aria-live="polite" style="margin-top:var(--space-3)"></section>
+      <a class="textlink" href="lab.html?t=propeller">${ICON("3d")}${de ? "3D-Wedel-Labor" : "3D towel lab"}<span class="chev">${ICON("chevron-right")}</span></a>`;
+    document.querySelectorAll("[data-homefig]").forEach((b) => (b.onclick = () => { figure = b.dataset.homefig; store.set("figure", figure); try { localStorage.setItem("aufguss.labFigure", JSON.stringify(figure)); } catch (e) {} renderMeTab(); }));
+    if (heli && heli.demo && window.TechniqueDemo) {
+      const cs = getComputedStyle(document.documentElement);
+      homeDemo = new window.TechniqueDemo($("#homeCanvas"), heli, { figure: fig, colors: {
+        body: cs.getPropertyValue("--color-ink").trim() || "#232C26", towel: "#f6f1e8", edge: cs.getPropertyValue("--color-primary").trim() || "#29483D", line: cs.getPropertyValue("--color-line").trim() || "#D7CFC0" } });
+      if (!reduceMotion && !$("#me").hidden) homeDemo.play();
+    }
     renderMe();
   }
 
@@ -521,10 +553,17 @@
     }
   });
   document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-about]");
+    if (a) { e.preventDefault(); $("#settings").close(); document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", "false")); document.querySelectorAll("main > section.view").forEach((s_) => (s_.hidden = s_.id !== "about")); if (phys) phys.pause(); window.scrollTo(0, 0); return; }
     const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.settings !== undefined) { $("#settings").showModal(); return; }
+    if (b.dataset.closeset !== undefined) { $("#settings").close(); return; }
+    if (b.dataset.themeSet) { store.set("theme", b.dataset.themeSet); applyTheme(); return; }
+    if (b.dataset.goto) { goTab(b.dataset.goto); return; }
     if (b.dataset.tab) {
       document.querySelectorAll("[data-tab]").forEach((x) => x.setAttribute("aria-selected", x === b));
       document.querySelectorAll("main > section.view").forEach((s) => (s.hidden = s.id !== b.dataset.view));
+      if (homeDemo) { if (b.dataset.view === "me" && !reduceMotion) homeDemo.play(); else homeDemo.pause(); }
       if (b.dataset.view === "physics") { if (!phys && window.AufgussPhysics) phys = window.AufgussPhysics.mount($("#physics"), lang, RULES); else if (phys) phys.resume(); }
       else if (phys) phys.pause();
     } else if (b.dataset.lang) { lang = b.dataset.lang; store.set("lang", lang); render(); }

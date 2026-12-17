@@ -6,31 +6,19 @@
 <title>Aufguss Studio</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Design your sauna infusion, round by round. Free, offline, no account.">
-<meta name="theme-color" content="#7a3e1d">
+<meta name="theme-color" content="#29483D">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-  :root {
-    --bg: #fbf6ef; --card: #fffdf9; --ink: #2f2119; --muted: #6e5a4c; --line: #e3d4c3;
-    --wood: #b5763f; --ember: #c0471f; --accent: #7a3e1d; --cool: #3f6f80;
-    --r: 14px; --tap: 44px;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1d1612; --card: #271e18; --ink: #f3e9df; --muted: #c2ad9b; --line: #4a3a2e; --wood: #d39a62; --ember: #ff7a4d; --accent: #e8a477; --cool: #8cc3d4; }
-  }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-size: 17px; line-height: 1.45; }
   header.top { padding: 14px 16px 6px; display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
   header.top h1 { margin: 0; font-size: 1.45rem; letter-spacing: .2px; }
   header.top p { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
   .lang { display: flex; gap: 4px; }
-  .lang button, .filters button, nav.tabs button, .controls button { min-height: var(--tap); min-width: var(--tap); border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 0 12px; font: inherit; font-size: .95rem; cursor: pointer; }
-  [aria-pressed="true"], [aria-selected="true"] { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
-  nav.tabs { display: flex; gap: 6px; padding: 6px 16px 10px; position: sticky; top: 0; background: var(--bg); z-index: 2; }
-  nav.tabs { overflow-x: auto; }
-  nav.tabs button { flex: 1 0 auto; padding: 0 9px; font-size: .86rem; }
+  .lang button, .filters button, .controls button { min-height: var(--tap); min-width: var(--tap); border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 0 12px; font: inherit; font-size: .95rem; cursor: pointer; }
+  [aria-pressed="true"], .filters [aria-selected="true"] { background: var(--color-selected) !important; color: var(--color-on-selected) !important; border-color: var(--color-on-selected) !important; }
   .cab { display: grid; gap: 4px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin: 8px 0; }
   .cab[aria-current="true"] { border-color: var(--wood); border-width: 2px; }
   .cab .controls { margin: 4px 0 0; }
@@ -125,21 +113,21 @@
   :focus-visible { outline: 3px solid var(--cool); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 </style>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/shell.css">
 </head>
 <body>
-  <header class="top">
-    <div><h1>Aufguss Studio</h1><p id="tagline"></p></div>
-    <div class="lang" role="group" aria-label="Language / Sprache">
-      <button data-lang="en">EN</button><button data-lang="de">DE</button>
-      <button data-about aria-label="About">ⓘ</button>
-    </div>
+  <header class="masthead">
+    <span class="mark"><i class="ico" style="-webkit-mask-image:url(assets/icons/brand.svg);mask-image:url(assets/icons/brand.svg)" aria-hidden="true"></i></span>
+    <p class="word">Aufguss Studio</p>
+    <button class="iconbtn" data-settings aria-label="Settings / Einstellungen"><i class="ico" style="-webkit-mask-image:url(assets/icons/settings.svg);mask-image:url(assets/icons/settings.svg)" aria-hidden="true"></i></button>
   </header>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="Me" data-view="me" aria-selected="true"></button>
-    <button role="tab" data-tab="Tech" data-view="library" aria-selected="false"></button>
-    <button role="tab" data-tab="Phys" data-view="physics" aria-selected="false"></button>
-    <button role="tab" data-tab="Saunas" data-view="saunas" aria-selected="false"></button>
-    <button role="tab" data-tab="Design" data-view="design" aria-selected="false"></button>
+    <button role="tab" data-tab="Me" data-view="me" aria-selected="true"><span class="pill"><i class="ico" style="-webkit-mask-image:url(assets/icons/home.svg);mask-image:url(assets/icons/home.svg)" aria-hidden="true"></i></span><span class="lbl"></span></button>
+    <button role="tab" data-tab="Design" data-view="design" aria-selected="false"><span class="pill"><i class="ico" style="-webkit-mask-image:url(assets/icons/plan.svg);mask-image:url(assets/icons/plan.svg)" aria-hidden="true"></i></span><span class="lbl"></span></button>
+    <button role="tab" data-tab="Tech" data-view="library" aria-selected="false"><span class="pill"><i class="ico" style="-webkit-mask-image:url(assets/icons/technique.svg);mask-image:url(assets/icons/technique.svg)" aria-hidden="true"></i></span><span class="lbl"></span></button>
+    <button role="tab" data-tab="Phys" data-view="physics" aria-selected="false"><span class="pill"><i class="ico" style="-webkit-mask-image:url(assets/icons/physics.svg);mask-image:url(assets/icons/physics.svg)" aria-hidden="true"></i></span><span class="lbl"></span></button>
+    <button role="tab" data-tab="Saunas" data-view="saunas" aria-selected="false"><span class="pill"><i class="ico" style="-webkit-mask-image:url(assets/icons/sauna.svg);mask-image:url(assets/icons/sauna.svg)" aria-hidden="true"></i></span><span class="lbl"></span></button>
   </nav>
   <main>
     <section class="view" id="me"></section>
@@ -149,6 +137,12 @@
     <section class="view" id="design" hidden></section>
     <section class="view" id="about" hidden></section>
   </main>
+  <dialog id="settings" aria-labelledby="setH"><div class="in">
+    <header><h2 id="setH" data-t="settings"></h2><button class="iconbtn" data-closeset aria-label="Close"><i class="ico" style="-webkit-mask-image:url(assets/icons/close.svg);mask-image:url(assets/icons/close.svg)" aria-hidden="true"></i></button></header>
+    <div class="grp"><span data-t="language"></span><div class="lang" role="group" aria-label="Language / Sprache"><button data-lang="de">Deutsch</button><button data-lang="en">English</button></div></div>
+    <div class="grp"><span data-t="look"></span><div class="lang"><button data-theme-set="auto" data-t="thAuto"></button><button data-theme-set="light" data-t="thLight"></button><button data-theme-set="dark" data-t="thDark"></button></div></div>
+    <div class="grp links"><a href="#" data-about><i class="ico" style="-webkit-mask-image:url(assets/icons/info.svg);mask-image:url(assets/icons/info.svg)" aria-hidden="true"></i><span data-t="tabAbout"></span></a><a href="lab.html"><i class="ico" style="-webkit-mask-image:url(assets/icons/3d.svg);mask-image:url(assets/icons/3d.svg)" aria-hidden="true"></i><span data-t="labName"></span></a><a href="review.html"><i class="ico" style="-webkit-mask-image:url(assets/icons/check.svg);mask-image:url(assets/icons/check.svg)" aria-hidden="true"></i><span>Review</span></a></div>
+  </div></dialog>
   <dialog id="sheet" aria-label="Technique"></dialog>
   <dialog id="showDlg" aria-label="Show"></dialog>
   <script src="techniques.js"></script>
