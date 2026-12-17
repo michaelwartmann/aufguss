@@ -1,0 +1,117 @@
+/* Aufguss Studio · Glut & Dampf · Round 1
+   Import after the old :root declarations while migrating.
+   No network, runtime dependency or global layout overrides. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-regular.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-bold.woff2") format("woff2");
+  font-style: normal; font-weight: 700; font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("../assets/fonts/fraunces-regular.woff2") format("woff2");
+  font-style: normal; font-weight: 400; font-display: swap;
+}
+:root {
+  color-scheme: light;
+  /* Parchment · deep fir · copper · mineral teal */
+  --color-bg: #F7F2E9;
+  --color-surface: #FFFCF6;
+  --color-raised: #FFFFFF;
+  --color-subtle: #EDE5D8;
+  --color-ink: #232C26;
+  --color-muted: #59645B;
+  --color-line: #D7CFC0;
+  --color-control-line: #847D6E;
+  --color-primary: #29483D;
+  --color-on-primary: #FFFFFF;
+  --color-selected: #DCE7DB;
+  --color-on-selected: #29483D;
+  --color-ember: #9B4227;
+  --color-ember-fill: #F6DFD2;
+  --color-steam: #356D72;
+  --color-steam-fill: #DCEBED;
+  --color-positive: #38644B;
+  --color-positive-fill: #E2EDDF;
+  --color-danger: #9E3329;
+  --color-focus: #236A76;
+  /* Light practice stage for precise motion; dark rehearsal stage in both themes. */
+  --color-practice-stage: #EEE4D3;
+  --color-practice-spotlight: #FFF8E8;
+  --color-practice-stage-edge: #D4BA98;
+  --color-stage: #20342E;
+  --color-stage-soft: #31483E;
+  --color-on-stage: #FFF4E4;
+  --color-stage-muted: #D0DACF;
+  --color-stage-accent: #E8AE72;
+  --color-round-1: #356D72;
+  --color-round-2: #98602F;
+  --color-round-3: #9B4227;
+  --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif;
+  --font-display: Fraunces, Georgia, serif;
+  --type-caption: .8125rem;
+  --type-label: .875rem;
+  --type-body: 1rem;
+  --type-body-lg: 1.125rem;
+  --type-title: 1.5rem;
+  --type-page: 2rem;
+  --type-hero: 2.25rem;
+  --leading-tight: 1.12;
+  --leading-body: 1.5;
+  --weight-normal: 400;
+  --weight-bold: 700;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-xl: 24px; --radius-full: 999px;
+  --shadow-sm: 0 2px 6px #232C2610;
+  --shadow-md: 0 8px 26px #232C2618;
+  --shadow-stage: 0 16px 36px #172C2630;
+  --touch: 48px;
+  --icon-size: 24px;
+  --gutter: 16px;
+  --content-max: 1120px;
+  --header-height: 60px; --nav-height: 72px;
+  --focus-ring: 3px solid var(--color-focus);
+  /* Temporary compatibility aliases for canvas colors and existing views.
+     Legacy controls hard-code white selected text: migrate to --color-on-primary. */
+  --bg: var(--color-bg); --card: var(--color-surface); --ink: var(--color-ink);
+  --muted: var(--color-muted); --line: var(--color-line);
+  --wood: var(--color-primary); --accent: var(--color-primary);
+  --ember: var(--color-ember); --cool: var(--color-steam);
+  --r: var(--radius-lg); --tap: var(--touch);
+}
+/* Explicit selection takes precedence over OS preference; 'auto' = no attribute. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: #14251F; --color-surface: #20352C; --color-raised: #294037;
+    --color-subtle: #2C4037; --color-ink: #FFF4E4; --color-muted: #C4D0C2;
+    --color-line: #496052; --color-control-line: #8C9F91;
+    --color-primary: #E8AE72; --color-on-primary: #232C26;
+    --color-selected: #405B49; --color-on-selected: #FFF4E4;
+    --color-ember: #FFAD85; --color-ember-fill: #52382D;
+    --color-steam: #9CD5D4; --color-steam-fill: #274B4B;
+    --color-positive: #B5DBC0; --color-positive-fill: #314F3D;
+    --color-danger: #FFB0A5; --color-focus: #A0DDE1;
+    --color-round-1: #9CD5D4; --color-round-2: #E8AE72; --color-round-3: #FFAD85;
+    --shadow-sm: 0 2px 6px #00000035; --shadow-md: 0 8px 26px #00000050;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #14251F; --color-surface: #20352C; --color-raised: #294037;
+  --color-subtle: #2C4037; --color-ink: #FFF4E4; --color-muted: #C4D0C2;
+  --color-line: #496052; --color-control-line: #8C9F91;
+  --color-primary: #E8AE72; --color-on-primary: #232C26;
+  --color-selected: #405B49; --color-on-selected: #FFF4E4;
+  --color-ember: #FFAD85; --color-ember-fill: #52382D;
+  --color-steam: #9CD5D4; --color-steam-fill: #274B4B;
+  --color-positive: #B5DBC0; --color-positive-fill: #314F3D;
+  --color-danger: #FFB0A5; --color-focus: #A0DDE1;
+  --color-round-1: #9CD5D4; --color-round-2: #E8AE72; --color-round-3: #FFAD85;
+  --shadow-sm: 0 2px 6px #00000035; --shadow-md: 0 8px 26px #00000050;
+}
