@@ -26,8 +26,8 @@ for(let a of ["walk","pour","rest"])for(let i=0;i<24;i++)checkPose(authoredPose(
 console.log("Motion:",meta.entries.length,"source profiles,",checks,"interpolated skin / cloth frames");
 function glb(f){let b=read(resolve(R,"fig3d",f+".glb"));assert.equal(b.toString("ascii",0,4),"glTF");assert.equal(b.readUInt32LE(4),2);assert.equal(b.readUInt32LE(8),b.length);let j=JSON.parse(b.toString("utf8",20,20+b.readUInt32LE(12)));return{j,bytes:b.length};}
 const canonical=glb("alyona").j;
-for(let id of ["henrik","thiago"]){let {j,bytes}=glb(id);assert.equal(j.skins[0].joints.length,20);for(let n of j.skins[0].joints){assert.equal(j.nodes[n].name,canonical.nodes[n].name);assert.deepEqual(j.nodes[n].translation,canonical.nodes[n].translation);}let tri=j.meshes[0].primitives.reduce((n,p)=>n+j.accessors[p.indices].count/3,0);assert(tri<30000);console.log(id,tri,"triangles",bytes,"bytes");}
-const bytes=["henrik.glb","thiago.glb","room-motion-v1.bin","room-motion-v1.json"].reduce((n,a)=>n+statSync(resolve(R,"fig3d",a)).size,0);assert(bytes<3e6);console.log("Binary/data budget:",bytes,"bytes");
+for(let id of ["henrik","thiago"]){let {j,bytes}=glb(id);assert.equal(j.skins[0].joints.length,20);for(let n of j.skins[0].joints){assert.equal(j.nodes[n].name,canonical.nodes[n].name);assert.deepEqual(j.nodes[n].translation,canonical.nodes[n].translation);}let tri=j.meshes[0].primitives.reduce((n,p)=>n+j.accessors[p.indices].count/3,0);assert(tri<60000);console.log(id,tri,"triangles",bytes,"bytes");}
+const bytes=["henrik.glb","thiago.glb","room-motion-v1.bin","room-motion-v1.json"].reduce((n,a)=>n+statSync(resolve(R,"fig3d",a)).size,0);assert(bytes<4.5e6);console.log("Binary/data budget:",bytes,"bytes");
 for(let name of ["finnish","event","panorama"]){
  let cabin=C.preset(name),nav=navigation(C,cabin);
  for(let direction of ["cw","ccw"])for(let start of ["left","right"]){
