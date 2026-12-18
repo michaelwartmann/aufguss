@@ -17,7 +17,7 @@
       music: "Music", closing: "Closing", build: "Build my infusion", plan: "Your plan", total: "Total",
       water: "Water", ice: "ice ball", perRound: "per round", swap: "Swap", tapTech: "Tap a technique to see it move.",
       phIntro: "Welcome", phOpening: "Opening ritual", phRound: "Round", phAiring: "Airing", phFinale: "Final round", phClose: "Closing",
-      introTxt: "Welcome, theme and scents. Rules: anyone may leave at any time; new guests sit lower. Ask about allergies. Keep it under 90 seconds.",
+      introTxt: "Welcome, theme and scents. Rules: anyone may leave at any time; new guests sit lower. Ask about allergies. Aim for about 25 seconds.",
       pourTxt: { ice: "Put the ice ball with {scent} on the stones, then pour {ml} ml pure water around it, slowly, ladle by ladle.",
                  water: "Pour {ml} ml water with {scent}, slowly, ladle by ladle. (Ice balls keep a separate scent per round.)",
                  iceonly: "Put the ice ball with {scent} on the stones and let it melt: gentle, steady steam." },
@@ -67,7 +67,7 @@
       music: "Musik", closing: "Abschluss", build: "Aufguss erstellen", plan: "Dein Ablauf", total: "Gesamt",
       water: "Wasser", ice: "Eiskugel", perRound: "pro Runde", swap: "Tauschen", tapTech: "Tippe auf eine Technik, um sie in Bewegung zu sehen.",
       phIntro: "Begrüßung", phOpening: "Eröffnungsritual", phRound: "Runde", phAiring: "Lüften", phFinale: "Letzte Runde", phClose: "Abschluss",
-      introTxt: "Begrüßung, Thema und Düfte. Regeln: Jeder darf jederzeit gehen; Neue sitzen unten. Nach Allergien fragen. Unter 90 Sekunden bleiben.",
+      introTxt: "Begrüßung, Thema und Düfte. Regeln: Jeder darf jederzeit gehen; Neue sitzen unten. Nach Allergien fragen. Etwa 25 Sekunden einplanen.",
       pourTxt: { ice: "Eiskugel mit {scent} auf die Steine legen, dann {ml} ml reines Wasser drumherum gießen, langsam, Kelle für Kelle.",
                  water: "{ml} ml Wasser mit {scent} aufgießen, langsam, Kelle für Kelle. (Eiskugeln geben jeder Runde einen eigenen Duft.)",
                  iceonly: "Eiskugel mit {scent} auf die Steine legen und schmelzen lassen: sanfter, gleichmäßiger Dampf." },
@@ -145,7 +145,7 @@
     const phases = [];
     const warnings = [];
 
-    const intro = S.style === "show" ? 1.5 : 1;
+    const intro = 25 / 60; // R3.4: 25-second welcome; remaining plan time belongs to the rounds.
     const opening = S.opening !== "none" ? (S.opening === "story" ? 1 : 0.5) : 0;
     const closing = 0.5;
     const airTime = airing === "none" ? 0 : airing === "draft" ? 1 : 0.5;

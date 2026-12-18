@@ -1,6 +1,6 @@
 /* Aufguss Studio R3 — deterministic cabin route and rehearsal compiler.
    All clearances are approximate model geometry; never an operational safety assessment. */
-import { BENCH, stationFor, stationGap, world, POUR_STEPS, waterSplit, toolChoice } from "./ritual.mjs";
+import { BENCH, stationFor, stationGap, world, POUR_STEPS, waterSplit, toolChoice, smooth } from "./ritual.mjs";
 const hypot=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],unit=a=>{let l=Math.hypot(...a)||1;return a.map(v=>v/l)},clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),yaw=(a,b)=>Math.atan2(b[0]-a[0],b[1]-a[1])*180/Math.PI;
 const centroid=a=>a.length?a.reduce((s,p)=>[s[0]+p[0]/a.length,s[1]+p[1]/a.length],[0,0]):null;
 const length=p=>p.slice(1).reduce((s,q,i)=>s+hypot(q,p[i]),0);
@@ -95,7 +95,28 @@ export function compile(C,input,plan,catalog,options={}){
  const base=navigation(C,input),station=planStation(C,input,base),nav=station?navigation(C,input,{station}):base,p=nav.p,seats=nav.seats,groups=groupSeats(C,p,seats),issues=[],segments=[],rounds=[];
  const center=centroid(seats.map(pt))||centroid(p.pts),oven=p.oven,vec=unit(sub(center,oven)),left=[-vec[1],vec[0]];
  const roomStart=p.r2.master&&nav.free(p.r2.master.x,p.r2.master.y)?pt(p.r2.master):select(nav.nodes,q=>hypot(q,[oven[0]+vec[0],oven[1]+vec[1]]));
- let loc=roomStart,heading=loc?yaw(loc,center):0,clock=0,round=0;
+ // The parked ladle rises above the table. Reserve the entire sweep of the
+ // tallest rig, including fingertips, before choosing the welcome stance.
+ let greetingStart=roomStart,armRoom=1;
+ if(roomStart&&station&&plan.phases?.[0]?.type==="intro"){
+  const gap=q=>Math.min(...["bucket","ladle"].map(key=>{
+   const [x,,z]=station.points[key];return hypot(q,[x,z]);
+  }));
+  if(gap(roomStart)<1.16){
+   // Stay connected to the specified start. Prefer enough lateral room
+   // for the greeting, without changing the saved cabin or later waypoints.
+   const score=q=>hypot(q,roomStart)+2*Math.max(0,.78-C.clearance(p,q));
+   const candidates=nav.nodes.filter(q=>gap(q)>=1.16&&hypot(q,roomStart)<1.65)
+    .map(q=>({q,cost:score(q)})).sort((a,b)=>a.cost-b.cost);
+   greetingStart=candidates.find(({q})=>nav.line(roomStart,q))?.q||roomStart;
+   if(gap(greetingStart)<1.16){
+    const free=nav.nodes.filter(q=>nav.line(roomStart,q));
+    greetingStart=select([roomStart,...free],q=>-gap(q))||roomStart;
+    armRoom=clamp((gap(greetingStart)-.52)/.64,0,1);
+   }
+  }
+ }
+ let loc=greetingStart,heading=loc?yaw(loc,center):0,clock=0,round=0;
  const actualDir=C.area(p.pts)>0?"cw":"ccw"; // plan +y is down on the floor-map; positive shoelace = clockwise on map.
  function get(id){return profile(catalog,id,id==="propeller"?opt.variant:undefined);}
  function addIssue(code,detail={}){issues.push({code,...detail});}
@@ -217,7 +238,12 @@ export function compile(C,input,plan,catalog,options={}){
    if(walkTo(pt(station.stance),station.stance.yaw)){idle("towel-stow",2.4);held=null;}else addIssue("prop-return-blocked",{round:"finale"});
    return{actions:a,pos,y,served,attempted,unassigned,order:od.d};
   }
-  if(ph.type==="airing"){const door=p.r2.openings.find(o=>o.kind==="door");idle("air",0,{door:!!door});if(!door)addIssue("no-door");}
+  if(ph.type==="intro"){
+   const delta=pos?((yaw(pos,oven)-y+540)%360)-180:0;
+   // Fix the presenting side once; no mid-sweep flips across a yaw seam.
+   idle("welcome",0,{welcomeScale:armRoom,stoveYaw:y+delta,guestYaw:y,showSide:delta<0?-1:1});
+  }
+  else if(ph.type==="airing"){const door=p.r2.openings.find(o=>o.kind==="door");idle("air",0,{door:!!door});if(!door)addIssue("no-door");}
   else idle(ph.type==="closing"?"close":"rest",0);
   return{actions:a,pos,y,served,attempted,unassigned,order:null};
  }
@@ -228,16 +254,23 @@ export function compile(C,input,plan,catalog,options={}){
   if(min>dur+1e-7){addIssue("phase-too-short",{round,phase:i,needed:min,available:dur});acts=[{action:"rest",stance:baseLoc?stance(baseLoc,baseHeading):null,min:dur,weight:0,sourceStatus:"blocked-time"}];if(ph.type==="round"){res.served=[];res.fanServed=[];res.attempted=[];res.unassigned=seats.map(s=>s.id);}res.pos=baseLoc;res.y=baseHeading;}
   const weight=acts.reduce((s,q)=>s+(q.weight||0),0),extra=Math.max(0,dur-acts.reduce((s,q)=>s+q.min,0));let at=start;
   for(let k=0;k<acts.length;k++){let ac=acts[k],end=k===acts.length-1?start+dur:at+ac.min+(weight?extra*(ac.weight||0)/weight:(k===acts.length-1?extra:0));
-   if(end-at>1e-8)segments.push({...ac,id:segments.length,phase:i,round:ph.type==="round"?round:null,title:ph.title||ph.type,text:ph.text||"",start:at,end,duration:end-at});at=end;}
+   if(end-at>1e-8)segments.push({...ac,id:segments.length,phase:i,phaseType:ph.type,round:ph.type==="round"?round:null,title:ph.title||ph.type,text:ph.text||"",start:at,end,duration:end-at});at=end;}
   loc=res.pos;heading=res.y;clock=start+dur;
   if(ph.type==="round")rounds.push({round,order:res.order,served:[...new Set(res.served)],attempted:res.attempted,unassigned:opt.style==="nordic"?[]:[...new Set(res.unassigned)],occupied:seats.length,nordic:opt.style==="nordic",tool:res.tool||toolChoice(ph.tool),fanServed:[...new Set(res.fanServed||[])]});
  }
  if(Number.isFinite(plan.total)&&Math.abs(clock-plan.total*60)>.1)addIssue("resolved-duration",{total:clock,declared:plan.total*60});
- return {segments,duration:clock,rounds,issues,station,start:roomStart?stance(roomStart,yaw(roomStart,center)):null,geometryKey:C.key(p),options:opt};
+ return {segments,duration:clock,rounds,issues,station,start:greetingStart?stance(greetingStart,yaw(greetingStart,center)):null,geometryKey:C.key(p),options:opt};
 }
 export function at(compiled,t){
  const s=compiled.segments.find(q=>t>=q.start-1e-8&&t<q.end-1e-8)||compiled.segments.at(-1);if(!s)return {action:"rest",stance:compiled.start,local:0};
  let local=clamp(t-s.start,0,s.duration),q=s.stance;
+ if(s.action==="welcome"&&q){
+  // Turn gently toward the real stove during the pointing beat and face guests again.
+  const u=local/Math.max(.001,s.duration),turn=smooth((u-.23)/.10)*(1-smooth((u-.50)/.11));
+  const delta=((s.stoveYaw-s.guestYaw+540)%360)-180;
+  const look=s.guestYaw+delta*.32*turn;
+  q={...q,yaw:look};
+ }
  if(s.path&&s.path.length>1){
   const len=length(s.path),target=len*clamp(local/Math.max(.001,s.duration-.35),0,1);let passed=0;
   for(let i=1;i<s.path.length;i++){let a=s.path[i-1],b=s.path[i],d=hypot(a,b);if(target<=passed+d||i===s.path.length-1){let u=clamp((target-passed)/Math.max(d,1e-8),0,1);q=stance([a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1])],u>.98&&i===s.path.length-1?s.endStance.yaw:yaw(a,b));break;}passed+=d;}
