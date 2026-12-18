@@ -2,6 +2,8 @@ import * as T from "./vendor/three/three.module.min.js";
 import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
 import { handTargets } from "./ritual.mjs";
 import { bindAufguss } from "./fig3d/motion.mjs";
+// Body heights (Michael, 18 Dec 2026): Henrik 1.95 m, Thiago ~1.84, Aljona 1.76, Kē Lèdí ~1.68. All GLBs are built at ~1.875 m.
+export const HEIGHT={alyona:1.76,keledi:1.68,henrik:1.95,thiago:1.84},BIND_H=1.875;
 const get=async u=>{let r=await fetch(new URL(u,import.meta.url));if(!r.ok)throw Error(u+" "+r.status);return r;};
 let shared;
 export function motionLibrary(){return shared||(shared=Promise.all([get("fig3d/room-motion-v1.json").then(r=>r.json()),get("fig3d/room-motion-v1.bin").then(r=>r.arrayBuffer()),...["fore","back"].map(v=>get("fig3d/propeller-"+v+".json").then(r=>r.json()))]).then(([meta,bin,fore,back])=>({meta,data:new Int16Array(bin),fore,back})).catch(e=>{shared=null;throw e;}));}
@@ -42,7 +44,7 @@ export function sampleMotion(lib,id,variant,t){
 function disposeObject(o){o.traverse(x=>{if(x.isMesh){x.geometry?.dispose();for(let m of [].concat(x.material||[])){for(let v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose?.();}}});}
 export class Master{
  constructor(parent,onError){this.root=new T.Group();parent.add(this.root);this.epoch=0;this.onError=onError;this.cloths=[];this.mat=new T.MeshStandardMaterial({color:0xf2eee3,side:T.DoubleSide,roughness:.88});this.loader=new GLTFLoader();this.library=motionLibrary().then(x=>(this.lib=x,this.lastAction&&this.set(this.lastAction),this.onModelReady?.())).catch(e=>onError?.(e));}
- async load(id){let token=++this.epoch;try{const g=await this.loader.loadAsync(new URL("fig3d/"+id+".glb",import.meta.url).href);if(token!==this.epoch){disposeObject(g.scene);return;}if(this.model){this.onBeforeModelChange?.();this.root.remove(this.model);disposeObject(this.model);}this.model=g.scene;this.bones={};g.scene.traverse(o=>{if(o.isBone)this.bones[o.name]=o;});this.apply=bindAufguss(g.scene);this.root.add(g.scene);if(this.lastAction)this.set(this.lastAction);this.onModelReady?.();}catch(e){this.onError?.(e);}}
+ async load(id){let token=++this.epoch;try{const g=await this.loader.loadAsync(new URL("fig3d/"+id+".glb",import.meta.url).href);if(token!==this.epoch){disposeObject(g.scene);return;}if(this.model){this.onBeforeModelChange?.();this.root.remove(this.model);disposeObject(this.model);}this.model=g.scene;this.root.scale.setScalar((HEIGHT[id]||BIND_H)/BIND_H);this.bones={};g.scene.traverse(o=>{if(o.isBone)this.bones[o.name]=o;});this.apply=bindAufguss(g.scene);this.root.add(g.scene);if(this.lastAction)this.set(this.lastAction);this.onModelReady?.();}catch(e){this.onError?.(e);}}
  set(action,station=this.station){this.station=station;this.lastAction=action;this.root.visible=!!action?.stance;if(!action?.stance)return;let {x,y,yaw}=action.stance;this.root.position.set(x,0,y);this.root.rotation.y=yaw*Math.PI/180;
   const sample=action.active&&this.lib?sampleMotion(this.lib,action.techniqueId,action.variant,action.local):null,targets=sample?null:handTargets(action,station),pose=sample?.frame||authoredPose(action.action,action.local||0,targets?.hands,!!targets);this.ritual=targets;this.pose=pose;this.apply?.(pose);this.root.updateMatrixWorld(true);this.replay=!!sample;
   const clothes=sample?.cloth||[];while(this.cloths.length<clothes.length){let mesh=new T.Mesh(new T.BufferGeometry(),this.mat);mesh.frustumCulled=false;this.root.add(mesh);this.cloths.push(mesh);}

@@ -25,16 +25,17 @@ const floor = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48), new THREE.MeshSt
 floor.rotation.x = -Math.PI / 2; scene.add(floor);
 
 // fit the whole figure and the swept towel (about 2.4 m wide, 2.5 m tall around her) into the visible stage, portrait or landscape
-function fit() {
+let fitSpan = 1;
+function fit(span = 1) {
   const w = innerWidth, h = innerHeight, bars = (document.querySelector(".bar")?.offsetHeight || 0) + (document.querySelector(".top")?.offsetHeight || 0);
   const usable = Math.max(0.5, (h - bars) / h), v = THREE.MathUtils.degToRad(camera.fov / 2);
-  const needH = 1.3 / usable, needW = 1.1;
+  const needH = 1.3 / usable, needW = 1.1 * span;
   const dist = Math.max(needH / Math.tan(v), needW / (Math.tan(v) * camera.aspect)) + 0.3;
   const dir = camera.position.clone().sub(controls.target).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, dist);
   controls.maxDistance = Math.max(8, dist * 1.6);
 }
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit(); }
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit(fitSpan); }
 addEventListener("resize", resize); resize();
 
 // ---------- data ----------
@@ -69,53 +70,63 @@ function sample(m, phase) {
     edge: unit(lerp(W[i].driveEdge, W[j].driveEdge, u)), outward: unit(lerp(W[i].driveOutward, W[j].driveOutward, u)) };
 }
 
-// ---------- towel: the app's own cloth, pinned like helicopter.mjs ----------
+// ---------- towel: the app's own cloth, pinned like helicopter.mjs (one per figure) ----------
 const COLS = 4, ROWS = 12;
-let cloth = null;
-const towelGeo = new THREE.PlaneGeometry(1, 1, COLS - 1, ROWS - 1);
-const towel = new THREE.Mesh(towelGeo, new THREE.MeshStandardMaterial({ color: 0xf8f4ec, roughness: 0.95, side: THREE.DoubleSide }));
-towel.frustumCulled = false; scene.add(towel);
-function attach(s) {
-  const off = (v, k) => s.grip.map((x, i) => x + v[i] * k);
+// Body heights (Michael): Henrik 1.95 m, Thiago ~1.84, Aljona 1.76, Kē Lèdí ~1.68; the GLBs are built at ~1.875 m.
+const HEIGHT = { alyona: 1.76, keledi: 1.68, henrik: 1.95, thiago: 1.84 }, BIND_H = 1.875;
+function makeActor(f, id, x) {
+  const rig = new THREE.Group(); rig.scale.setScalar((HEIGHT[id] || BIND_H) / BIND_H); rig.position.x = x;
+  const geo = new THREE.PlaneGeometry(1, 1, COLS - 1, ROWS - 1);
+  const towel = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf8f4ec, roughness: 0.95, side: THREE.DoubleSide }));
+  towel.frustumCulled = false; rig.add(f.scene); rig.add(towel);
+  return { id, rig, f, geo, cloth: null };
+}
+function attach(a, s) {
+  const cloth = a.cloth, off = (v, k) => s.grip.map((x, i) => x + v[i] * k);
   cloth.pin.clear();
   cloth.pin.set(cloth.idx(0, 0), s.grip);
   cloth.pin.set(cloth.idx(1, 0), off(s.edge, 0.07));
   cloth.pin.set(cloth.idx(0, 1), off(s.outward, cloth.h / (cloth.rows - 1)));
   for (const [i, p] of cloth.pin) { cloth.q[i] = cloth.p[i].slice(); cloth.p[i] = p.slice(); }
 }
-function resetCloth(m) {
-  cloth = new window.AufgussCloth(COLS, ROWS, 0.375, 1);
+function resetCloth(a, m) {
+  a.cloth = new window.AufgussCloth(COLS, ROWS, 0.375, 1);
   const s = sample(m, 0);
-  cloth.place((i) => s.grip.map((x, k) => x + s.outward[k] * Math.floor(i / COLS) / (ROWS - 1) + s.edge[k] * (i % COLS) * 0.125));
+  a.cloth.place((i) => s.grip.map((x, k) => x + s.outward[k] * Math.floor(i / COLS) / (ROWS - 1) + s.edge[k] * (i % COLS) * 0.125));
 }
-function drawTowel() {
-  const pos = towelGeo.attributes.position;
-  for (let i = 0; i < cloth.p.length; i++) pos.setXYZ(i, cloth.p[i][0], cloth.p[i][1], cloth.p[i][2]);
-  pos.needsUpdate = true; towelGeo.computeVertexNormals();
+function drawTowel(a) {
+  const pos = a.geo.attributes.position, p = a.cloth.p;
+  for (let i = 0; i < p.length; i++) pos.setXYZ(i, p[i][0], p[i][1], p[i][2]);
+  pos.needsUpdate = true; a.geo.computeVertexNormals();
 }
 
 // ---------- scene state ----------
-let current = null, mot = null, phase = 0, last = performance.now(), acc = 0;
+let actors = [], mot = null, phase = 0, last = performance.now(), acc = 0, current = null;
+const ALL = ["henrik", "thiago", "alyona", "keledi"];
 async function load() {
   $("#msg").textContent = "Lade …"; $("#msg").style.display = "";
-  const [f, m] = await Promise.all([figure(state.fig), motion(state.variant)]);
-  if (current) scene.remove(current.scene);
-  current = f; mot = m; scene.add(f.scene); phase = 0; resetCloth(m);
+  const ids = state.fig === "all" ? ALL : [state.fig];
+  const [figs, m] = await Promise.all([Promise.all(ids.map(figure)), motion(state.variant)]);
+  for (const a of actors) { a.rig.remove(a.f.scene); scene.remove(a.rig); a.geo.dispose(); }
+  const gap = 1.15; // side by side, tallest left
+  actors = figs.map((f, i) => makeActor(f, ids[i], (i - (ids.length - 1) / 2) * gap));
+  mot = m; phase = 0; for (const a of actors) { scene.add(a.rig); resetCloth(a, m); }
+  current = actors[0]; fitAll(ids.length);
   $("#msg").style.display = "none";
   document.querySelectorAll("[data-fig]").forEach((b) => b.classList.toggle("on", b.dataset.fig === state.fig));
   document.querySelectorAll("[data-var]").forEach((b) => b.classList.toggle("on", b.dataset.var === state.variant));
 }
+function fitAll(n) { fitSpan = n > 1 ? 1 + (n - 1) * 1.15 / 1.1 : 1; fit(fitSpan); }
 
 function tick(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (current && mot) {
+  if (actors.length && mot) {
     if (state.playing) {
       acc += dt * state.tempo;
       const h = 1 / 240;
-      while (acc >= h) { phase += h * mot.wrist.turnsPerSecond; attach(sample(mot, phase)); cloth.step(h, 0.9995); acc -= h; }
+      while (acc >= h) { phase += h * mot.wrist.turnsPerSecond; const s = sample(mot, phase); for (const a of actors) { attach(a, s); a.cloth.step(h, 0.9995); } acc -= h; }
     }
-    current.drive(sample(mot, phase).frame);
-    drawTowel();
+    const fr = sample(mot, phase).frame; for (const a of actors) { a.f.drive(fr); drawTowel(a); }
   }
   controls.update(); renderer.render(scene, camera);
   if (!qs.get("rec")) requestAnimationFrame(tick);
@@ -126,12 +137,12 @@ document.querySelectorAll("[data-var]").forEach((b) => (b.onclick = () => { stat
 $("#play").onclick = () => { state.playing = !state.playing; $("#play").textContent = state.playing ? "Pause" : "Abspielen"; };
 $("#tempo").onclick = () => { state.tempo = state.tempo === 1 ? 0.5 : state.tempo === 0.5 ? 0.25 : 1; $("#tempo").textContent = state.tempo + "×"; };
 
-window.__fig3d = { state, setPhase: (p) => { phase = p; }, get ready() { return !!(current && mot); }, render: () => renderer.render(scene, camera), camera, controls, step: (n) => { for (let i = 0; i < n; i++) { phase += mot.wrist.turnsPerSecond / 240; attach(sample(mot, phase)); cloth.step(1 / 240, 0.9995); } } };
+window.__fig3d = { state, setPhase: (p) => { phase = p; }, get ready() { return !!(actors.length && mot); }, render: () => renderer.render(scene, camera), camera, controls, step: (n) => { for (let i = 0; i < n; i++) { phase += mot.wrist.turnsPerSecond / 240; const s = sample(mot, phase); for (const a of actors) { attach(a, s); a.cloth.step(1 / 240, 0.9995); } } } };
 load().catch((e) => { $("#msg").textContent = "Konnte das 3D-Modell nicht laden: " + e.message; });
 if (!qs.get("rec")) requestAnimationFrame(tick);
 // recording hook (?rec=1): advance by one video frame, orbit the camera, return a JPEG
 window.__fig3d.frame = (fps, orbitDeg) => {
-  window.__fig3d.step(Math.round(240 / fps)); current.drive(sample(mot, phase).frame); drawTowel();
+  window.__fig3d.step(Math.round(240 / fps)); const fr = sample(mot, phase).frame; for (const a of actors) { a.f.drive(fr); drawTowel(a); }
   const r = Math.hypot(camera.position.x, camera.position.z), a = Math.atan2(camera.position.x, camera.position.z) + orbitDeg * Math.PI / 180;
   camera.position.x = r * Math.sin(a); camera.position.z = r * Math.cos(a); camera.lookAt(controls.target);
   renderer.render(scene, camera); return canvas.toDataURL("image/jpeg", 0.9);
