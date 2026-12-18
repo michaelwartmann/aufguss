@@ -243,3 +243,7 @@ a.iconbtn { text-decoration: none; }
 #cabHost .r2-section { border-radius: var(--radius-lg); }
 details.setup.exp > summary span small { display: block; font-weight: 400; color: var(--color-muted); font-size: var(--type-caption); }
 #phys2Host .r2 h1, #phys2Host h1 { font-size: 1.5rem; }
+
+/* Four cast members, generous targets even on narrow phones. */
+.seg2.seg4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 460px) { .seg2.seg4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -120,7 +120,7 @@
   let settings = Object.assign({
     minutes: 10, temp: 90, seats: 20, clearance: "normal", reach: "mid", extras: "none", level: 1, style: "classic", rounds: 0, theme: "",
     opening: "none", pour: "ice", scents: ["eucalyptus", "lemon", "mint", "pine"], airingAvail: "door", between: "none",
-    music: false, closing: "thanks",
+    music: false, closing: "thanks", roundTools: ["towel", "towel", "towel", "towel"],
   }, store.get("settings", {}));
   let plan = null;
   let libFilter = "all";
@@ -140,7 +140,7 @@
     const style = STYLES.find((s) => s.id === S.style) || STYLES[0];
     const canDo = mine.size ? mine : new Set(beginnerSet);
     const maxLevel = Math.min(S.level, style.maxLevel);
-    const rounds = S.rounds || (S.minutes >= 12 ? 4 : S.minutes >= 8 ? 3 : 2);
+    const rounds = S.rounds || (S.minutes >= 8 ? 3 : 2);
     const airing = S.airingAvail === "none" ? "none" : (S.between === "draft" && S.airingAvail !== "draft" ? "door" : S.between);
     const phases = [];
     const warnings = [];
@@ -198,7 +198,8 @@
       const scent = nm(SCENTS.find((s) => s.id === scentId)) || "—";
       const ml = last ? Math.max(0, Math.round(totalWater / 10) * 10 - mlSoFar) : Math.round(totalWater * weights[r] / 10) * 10; mlSoFar += ml;
       const steps = [];
-      steps.push({ kind: "pour", text: fmt(T[lang].pourTxt[S.pour], { scent, ml }), ml });
+      const tool = ["towel", "fan", "both"].includes(S.roundTools?.[r]) ? S.roundTools[r] : "towel";
+      steps.push({ kind: "pour", text: lang === "de" ? `Wasser · Eiskugel (${scent}) · zerschlagen · Wasser · Kelle ablegen. Modellgesamtmenge: ${ml} ml.` : `Water · scent ice (${scent}) · break ice · more water · stow ladle. Model total: ${ml} ml.`, ml });
       steps.push({ kind: "tech", label: t("spreadTxt"), ...pick("spread", { maxLevel, maxShow: 3, score: (x) => x.air * 2 + (x.id === "propeller" ? 3 : 0), exclude: [] }) });
       // complexity falls as heat rises; show techniques early
       const lvl = heatStage < 0.5 ? maxLevel : heatStage < 1 ? Math.min(maxLevel, 2) : 1;
@@ -216,7 +217,7 @@
       if (!last) steps.push({ kind: "abShort", text: t("abShort") });
       if (style.music) steps.push({ kind: "music", text: T[lang].musicTxt[heatStage < 0.34 ? 0 : heatStage < 0.99 ? 1 : 2] });
       const title = last ? t("phFinale") : t("phRound") + " " + (r + 1);
-      push({ type: "round", dur: roundTime, title, steps, heat: heatStage, scentId });
+      push({ type: "round", dur: roundTime, title, steps, heat: heatStage, scentId, tool, roundIndex: r });
       const extra = S.extras && S.extras !== "none" ? t("extraTxt") + nm(EXTRAS.find((e) => e.id === S.extras)) : "";
       if (r === airAt) push({ type: "airing", dur: airTime, title: t("phAiring"), text: T[lang].airTxt[airing] + (extra ? " " + extra + "." : "") });
       else if (extra && airAt < 0 && r === rounds - 2) phases[phases.length - 1].steps.push({ kind: "note", text: extra + "." });
@@ -231,7 +232,7 @@
     const phaseName = { spread: lang === "de" ? "das Verteilen" : "spreading", distribute: lang === "de" ? "das Wedeln" : "waving", peak: lang === "de" ? "den Höhepunkt" : "the peak", abschlag: lang === "de" ? "das Abschlagen" : "the finale" };
     fallbacks.forEach((ph) => warnings.push(fmt(t("warnFallback"), { phase: phaseName[ph] || ph })));
     if (!mine.size) warnings.push(t("warnNoTech"));
-    if (S.pour === "water") warnings.push(t("warnWater"));
+
     return { phases, total: clock, rounds, totalWater, volume, warnings };
   }
 
@@ -260,7 +261,7 @@
   function renderDesign() {
     const S = settings;
     const scentSel = (i) => `<select data-scent="${i}" aria-label="${t("scents")} ${i + 1}">${SCENTS.map((s) => `<option value="${s.id}" ${S.scents[i] === s.id ? "selected" : ""}>${esc(nm(s))}</option>`).join("")}</select>`;
-    const rounds = S.rounds || (S.minutes >= 12 ? 4 : S.minutes >= 8 ? 3 : 2);
+    const rounds = S.rounds || (S.minutes >= 8 ? 3 : 2);
     $("#design").innerHTML = `
       <h1 class="pagetitle">${lang === "de" ? "Aufguss gestalten" : "Compose your infusion"}</h1><p class="pagesub">${lang === "de" ? "Dein Entwurf" : "Your draft"}</p>
       <section id="planOut" aria-live="polite"></section>
@@ -282,7 +283,7 @@
           <label>${t("style")}<select data-k="style">${opt(STYLES, S.style)}</select></label>
           <label>${t("rounds")}<select data-k="rounds">${[0, 2, 3, 4].map((n) => `<option value="${n}" ${S.rounds == n ? "selected" : ""}>${n || t("auto")}</option>`).join("")}</select></label>
           <label>${t("opening")}<select data-k="opening">${opt(OPTIONS.opening, S.opening)}</select></label>
-          <label>${t("pour")}<select data-k="pour">${opt(OPTIONS.pour, S.pour)}</select></label>
+
           <label>${t("airingAvail")}<select data-k="airingAvail">
             <option value="none" ${S.airingAvail === "none" ? "selected" : ""}>${t("airNone")}</option>
             <option value="door" ${S.airingAvail === "door" ? "selected" : ""}>${t("airDoor")}</option>
@@ -300,10 +301,10 @@
     renderPlan();
   }
 
-  // ---------- Tab "Start": hero, the two wavers, quick routes ----------
+  // ---------- Tab "Start": hero, the four sauna masters, quick routes ----------
   let homeDemo = null; const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function renderMeTab() {
-    const de = lang === "de", heli = byId.propeller, fig = figure === "keledi" ? "keledi" : "alyona";
+    const de = lang === "de", heli = byId.propeller, fig = humanFigure(figure);
     if (homeDemo) { homeDemo.destroy(); homeDemo = null; }
     const nCab = PL ? PL.cabins().length : 0, nAnim = TECHNIQUES.filter((x) => x.demo).length;
     $("#me").innerHTML = `
@@ -312,11 +313,11 @@
         <div class="copy"><h1>${de ? "Dein Aufguss." : "Your infusion."}</h1><p>${de ? "Runde für Runde." : "Round by round."}</p></div>
         <button class="cta" data-goto="design">${ICON("plan")}${de ? "Aufguss planen" : "Plan an infusion"}</button>
       </section>
-      ${heli && heli.demo ? `<h2 class="sectionh">${de ? "Deine Wedlerinnen" : "Your wavers"}<small>${de ? "Helikopter, von Michael gefilmt" : "Helicopter, filmed by Michael"}</small></h2>
-      <div class="stage"><canvas id="homeCanvas" role="img" aria-label="${fig === "keledi" ? "Kē Lèdí" : (de ? "Aljona" : "Alyona")} · ${esc(nm(heli.name))}"></canvas>
+      ${heli && heli.demo ? `<h2 class="sectionh">${de ? "Deine Saunameister" : "Your sauna masters"}<small>${de ? "Helikopter, von Michael gefilmt" : "Helicopter, filmed by Michael"}</small></h2>
+      <div class="stage"><canvas id="homeCanvas" role="img" aria-label="${FIG[fig][lang]} · ${esc(nm(heli.name))}"></canvas>
         <span class="tag">${ICON("play")}${de ? "Animation" : "Animation"}</span>
         <a class="tag r" href="figur3d.html?fig=${fig}">${ICON("3d")}${de ? "Echtes 3D" : "Real 3D"}</a></div>
-      <div class="seg2">${[["alyona", de ? "Aljona" : "Alyona"], ["keledi", "Kē Lèdí"]].map(([f, n]) => `<button data-homefig="${f}" aria-pressed="${f === fig}">${n}</button>`).join("")}</div>` : ""}
+      <div class="seg2 seg4">${HUMAN_FIGS.map(f => `<button data-homefig="${f}" aria-pressed="${f === fig}">${FIG[f][lang]}</button>`).join("")}</div>` : ""}
       <h2 class="sectionh">${de ? "Direkt loslegen" : "Get going"}</h2>
       <button class="row-link" data-show="1"><span class="badge">${ICON("show-play")}</span><span><b>${de ? "Aufguss ansehen" : "Watch the infusion"}</b><span class="sub">${de ? "Dein aktueller Entwurf, vorgeführt" : "Your current plan, performed"}</span></span><span class="chev">${ICON("chevron-right")}</span></button>
       <button class="row-link" data-goto="library"><span class="badge ember">${ICON("technique")}</span><span><b>${de ? "Technik lernen" : "Learn a technique"}</b><span class="sub">${TECHNIQUES.length} ${de ? "Techniken" : "techniques"} · ${nAnim} ${de ? "animiert" : "animated"}</span></span><span class="chev">${ICON("chevron-right")}</span></button>
@@ -491,7 +492,8 @@
           <div class="when">${mmss(p.start)}</div>
           <div class="body"><h3>${ICON(icoFor(p))}<span>${esc(p.title)}</span><small>${mmss(p.dur)}</small></h3>
             ${p.text ? `<p>${esc(p.text)}</p>` : ""}
-            ${(p.steps || []).map((s, si) => s.kind === "tech" ? chip(s, pi, si) : `<p class="k-${s.kind}">${esc(s.text)}</p>`).join("")}
+            ${p.type === "round" ? `<label class="r32-tool">${de ? "Werkzeug" : "Tool"}<select data-roundtool="${p.roundIndex}" aria-label="${de ? "Werkzeug für Runde" : "Tool for round"} ${p.roundIndex+1}">${[["towel",de?"Handtuch":"Towel"],["fan",de?"Fächer":"Fan"],["both",de?"Handtuch + Fächer":"Towel + fan"]].map(([id,name])=>`<option value="${id}" ${p.tool===id?"selected":""}>${name}</option>`).join("")}</select></label>${p.tool!=="towel"?`<p class="hint">${de?"Fächer: Animation ohne berechnete Strömungsquelle.":"Fan: animation without a modeled airflow source."}</p>`:""}` : ""}
+            ${(p.steps || []).map((s, si) => s.kind === "tech" ? (p.tool === "fan" ? "" : chip(s, pi, si)) : `<p class="k-${s.kind}">${esc(s.text)}</p>`).join("")}
           </div></li>`).join("")}
       </ol>
       <div class="watchbar"><button class="primary" data-show="1">${ICON("show-play")}${de ? "Aufguss ansehen" : "Watch the infusion"}<small>${de ? "In 3D: Aljona, Kē Lèdí, Henrik oder Thiago" : "In 3D: Alyona, Kē Lèdí, Henrik or Thiago"}</small></button></div>`;
@@ -564,9 +566,11 @@
 
   // ---------- Technique sheet with demo ----------
   let demo = null;
-  let figure = store.get("figure", "alyona"); // the women wave by default; the bear and the animals stay in the list
+  const HUMAN_FIGS = ["alyona", "keledi", "henrik", "thiago"];
+  const humanFigure = f => HUMAN_FIGS.includes(f) ? f : "alyona";
+  let figure = store.get("figure", "alyona"); // humans first; mascots remain available in technique sheets
   const FIG = { bear: { en: "Bear", de: "Bär" }, cat: { en: "Cat", de: "Katze" }, panda: { en: "Panda", de: "Panda" }, fox: { en: "Fox", de: "Fuchs" },
-    otter: { en: "Otter", de: "Otter" }, tiger: { en: "Tiger", de: "Tiger" }, koala: { en: "Koala", de: "Koala" }, stick: { en: "Stick figure", de: "Strichmännchen" }, alyona: { en: "Alyona", de: "Aljona" }, keledi: { en: "Kē Lèdí", de: "Kē Lèdí" } };
+    otter: { en: "Otter", de: "Otter" }, tiger: { en: "Tiger", de: "Tiger" }, koala: { en: "Koala", de: "Koala" }, stick: { en: "Stick figure", de: "Strichmännchen" }, alyona: { en: "Alyona", de: "Aljona" }, keledi: { en: "Kē Lèdí", de: "Kē Lèdí" }, henrik: { en: "Henrik", de: "Henrik" }, thiago: { en: "Thiago", de: "Thiago" } };
   function openTech(id) {
     const x0 = byId[id]; if (!x0) return;
     const ov = store.get("lab.override", {})[id], V = !ov && x0.demo && x0.demo.variants, vi = V ? Math.min(store.get("variant." + id, 0), V.length - 1) : 0;
@@ -574,7 +578,7 @@
     const dlg = $("#sheet");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const de = lang === "de", dots = (n) => "●".repeat(n) + "○".repeat(3 - n);
-    const figs = (PR ? PR.ANIMALS.map((a) => a.id) : ["bear", "cat", "panda", "fox", "otter", "tiger", "koala"]).filter((f) => f === "cat" || (window.PoseEngine && window.PoseEngine.KITS[f])).concat(["stick"]).filter((f) => f !== "alyona" && f !== "keledi").reduce((l, f) => l.concat([f]), ["alyona", "keledi"]);
+    const figs = (PR ? PR.ANIMALS.map((a) => a.id) : ["bear", "cat", "panda", "fox", "otter", "tiger", "koala"]).filter((f) => f === "cat" || (window.PoseEngine && window.PoseEngine.KITS[f])).concat(["stick"]).filter((f) => !HUMAN_FIGS.includes(f)).reduce((l, f) => l.concat([f]), [...HUMAN_FIGS]);
     const figName = (f) => FIG[f] ? FIG[f][lang] : PR && PR.ANIMAL[f] ? PR.ANIMAL[f][lang] : f;
     dlg.innerHTML = `<div class="sheet-in tsheet">
       <header class="ctxbar"><button class="iconbtn" data-close aria-label="${t("close")}">${ICON("back")}</button><span class="ctx">${t("tabTech")}</span>
@@ -583,7 +587,7 @@
       <p class="pagesub">${t("lv" + x.level)} · ${famName(x.family)} · ${x.hands === 2 ? (de ? "2 Hände" : "2 hands") : (de ? "1 Hand" : "1 hand")}${x.towels === 2 ? (de ? " · 2 Tücher" : " · 2 towels") : ""}</p>
       ${x.demo ? `<div class="stage tstage"><canvas id="demoCanvas" role="img" aria-label="${esc(nm(x.name))}"></canvas>
         <span class="tag">${ICON("play")}Animation</span>
-        ${id === "propeller" ? `<a class="tag r" href="figur3d.html?fig=${figure === "keledi" ? "keledi" : "alyona"}&v=${vi === 1 ? "back" : "fore"}">${ICON("3d")}${de ? "Echtes 3D" : "Real 3D"}</a>` : ""}</div>
+        ${id === "propeller" ? `<a class="tag r" href="figur3d.html?fig=${humanFigure(figure)}&v=${vi === 1 ? "back" : "fore"}">${ICON("3d")}${de ? "Echtes 3D" : "Real 3D"}</a>` : ""}</div>
       ${V ? `<div class="seg2">${V.map((v, i) => `<button data-var="${i}" aria-pressed="${i === vi}">${esc(nm(v.label))}</button>`).join("")}</div>` : ""}
       <div class="playrow"><button class="iconbtn primary" id="playBtn" aria-label="${t("pause")}">${ICON(reduce ? "play" : "pause")}</button>
         <label>${t("tempo")}<input id="tempo" type="range" min="0.5" max="${["spin", "flight"].includes(x.family) ? 2 : 1.5}" step="0.05" value="1"></label><output id="tempoO">1×</output></div>
@@ -616,9 +620,9 @@
     if (ov) $("#ovReset").onclick = () => { const all = store.get("lab.override", {}); delete all[id]; store.set("lab.override", all); closeTech(); openTech(id); };
     $("#playBtn").onclick = () => { if (demo.running) { demo.pause(); $("#playBtn").innerHTML = ICON("play"); } else { demo.play(); $("#playBtn").innerHTML = ICON("pause"); } };
     $("#tempo").oninput = (e) => { demo.setTempo(parseFloat(e.target.value)); $("#tempoO").textContent = (+e.target.value).toFixed(2).replace(/0$/, "") + "×"; };
-    $("#figSel").onchange = (e) => { figure = e.target.value; store.set("figure", figure); closeTech(); openTech(id); };
+    $("#figSel").onchange = (e) => { figure = e.target.value; store.set("figure", figure); if (HUMAN_FIGS.includes(figure)) store.set("labFigure", figure); closeTech(); openTech(id); };
     document.querySelectorAll("[data-var]").forEach((b) => (b.onclick = () => { store.set("variant." + id, +b.dataset.var); closeTech(); openTech(id); }));
-    document.querySelectorAll("[data-fig]").forEach((b) => (b.onclick = () => { figure = b.dataset.fig; store.set("figure", figure); closeTech(); openTech(id); }));
+    document.querySelectorAll("[data-fig]").forEach((b) => (b.onclick = () => { figure = b.dataset.fig; store.set("figure", figure); if (HUMAN_FIGS.includes(figure)) store.set("labFigure", figure); closeTech(); openTech(id); }));
     }
     if (x.clip) $("#clipBtn").onclick = () => {
       if (clipLoop) { clipLoop.stop(); clipLoop = null; return; }
@@ -639,7 +643,15 @@
   });
   document.addEventListener("change", (e) => {
     const el = e.target;
-    if (el.dataset.k && el.type !== "range") {
+    if (el.closest(".r3-ui")) return;
+    if (el.dataset.roundtool !== undefined) {
+      const i=+el.dataset.roundtool;
+      if(!Array.isArray(settings.roundTools)) settings.roundTools=[];
+      settings.roundTools[i]=el.value; store.set("settings",settings);
+      const ph=plan?.phases.find(p=>p.type==="round"&&p.roundIndex===i);
+      if(ph){ph.tool=el.value;renderPlan(plan);}else renderPlan();
+      const sel=document.querySelector('[data-roundtool="'+i+'"]');sel?.focus({preventScroll:true});
+    } else if (el.dataset.k && el.type !== "range") {
       const k = el.dataset.k;
       settings[k] = ["level", "rounds"].includes(k) ? parseInt(el.value, 10) : el.value;
       if (settings.seats === undefined) settings.seats = 20;

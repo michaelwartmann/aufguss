@@ -561,7 +561,7 @@
       if (this.showTrail && L.trail.length > 2) { ctx.strokeStyle = "rgba(63,111,128,0.55)"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]); ctx.beginPath(); L.trail.forEach((p, i) => { const s = P(p); i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.stroke(); ctx.setLineDash([]); }
       if (this.showAir) for (const q of L.particles) { const s = P(q.p); ctx.fillStyle = `rgba(${COL.air.join(",")},${(q.life * 0.55).toFixed(3)})`; ctx.beginPath(); ctx.arc(s[0], s[1], clamp(0.012 * s[3] * (1.8 - q.life), 1.5, 5), 0, TAU); ctx.fill(); }
     }
-    // ---------- cut-out puppets (Alyona, Kē Lèdí) in 3D: picture cards on the same skeleton ----------
+    // ---------- cut-out puppets (Alyona, Kē Lèdí, Henrik, Thiago) in 3D: picture cards on the same skeleton ----------
     // limbs are cards stretched along their bone; torso, skirt and legs lie in the body's front plane; the head always
     // faces the camera and switches between front, three-quarter, side and back drawings as the view turns around her.
     img(base, f) { const k = base + f; if (!IMGS[k]) { const im = new Image(); im.src = k + ".png"; IMGS[k] = im; } return IMGS[k]; }
@@ -951,7 +951,7 @@
     $("#play").onclick = () => { lab.running = !lab.running; $("#play").textContent = lab.running ? "⏸" : "▶"; };
     $("#slow").oninput = (e) => { lab.spec.tempo = +e.target.value; };
     $("#restart").onclick = () => lab.reset();
-    const figSel = $("#figure"); if (figSel) { view.figure = store.get("labFigure", "alyona"); figSel.value = view.figure; figSel.onchange = (e) => { view.figure = e.target.value; store.set("labFigure", view.figure); }; }
+    const figSel = $("#figure"); if (figSel) { view.figure = store.get("labFigure", store.get("figure", "alyona")); if (![...figSel.options].some(o => o.value === view.figure)) view.figure = "alyona"; figSel.value = view.figure; figSel.onchange = (e) => { view.figure = e.target.value; store.set("labFigure", view.figure); if (["alyona", "keledi", "henrik", "thiago"].includes(view.figure)) store.set("figure", view.figure); }; }
     document.querySelectorAll("[data-view]").forEach((b) => (b.onclick = () => { const [y, p] = b.dataset.view.split(",").map(Number); lab.cam.yaw = y; lab.cam.pitch = p; }));
     $("#air").onchange = (e) => (view.showAir = e.target.checked);
     $("#trail").onchange = (e) => (view.showTrail = e.target.checked);

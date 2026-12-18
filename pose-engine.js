@@ -102,7 +102,27 @@
       hand: { f: "hand", w: 120, h: 220, wrist: [88, 205], tip: [80, 15], k: 0.083 },
       v3: { head34: { f: "head34", w: 336, h: 752, neck: [169, 545] }, headSide: { f: "headSide", w: 336, h: 752, neck: [149, 545] },
         headBack: { f: "headBack", w: 308, h: 592, neck: [154, 430] }, torsoBack: { f: "torsoBack", w: 417, h: 555, neck: [209, 22], hip: [209, 578] },
-        skirtBack: { f: "skirtBack", w: 392, h: 392, waist: [196, 12] } } } };
+        skirtBack: { f: "skirtBack", w: 392, h: 392, waist: [196, 12] } } },
+    henrik: { base: "fig/henrik/", k: 0.125,
+      torso: {"f": "torso", "w": 280, "h": 414, "hip": [140, 397], "neck": [140, 22]},
+      head: {"f": "head", "w": 211, "h": 280, "neck": [106, 263], "k": 0.108},
+      skirt: {"f": "hips", "w": 273, "h": 337, "waist": [136, 9], "at": 0.035},
+      legL: {"f": "legL", "w": 130, "h": 471, "top": [76, 10], "foot": [76, 461], "dx": -7, "fx": -10},
+      legR: {"f": "legR", "w": 130, "h": 471, "top": [54, 10], "foot": [54, 461], "dx": 7, "fx": 10},
+      upper: {"f": "upper", "w": 112, "h": 248, "a": [56, 22], "b": [57, 234]},
+      fore: {"f": "fore", "w": 83, "h": 207, "a": [42, 13], "b": [45, 198], "wrist": 0.73},
+      hand: {"f": "hand", "w": 95, "h": 177, "wrist": [55, 166], "tip": [53, 9], "k": 0.081},
+      v3: {"head34": {"f": "head34", "w": 250, "h": 280, "neck": [145, 263]}, "headSide": {"f": "headSide", "w": 246, "h": 280, "neck": [127, 263]}, "headBack": {"f": "headBack", "w": 215, "h": 280, "neck": [107, 263]}, "torsoBack": {"f": "torsoBack", "w": 280, "h": 414, "hip": [140, 397], "neck": [140, 22]}, "skirtBack": {"f": "hipsBack", "w": 273, "h": 337, "waist": [136, 9]}} },
+    thiago: { base: "fig/thiago/", k: 0.125,
+      torso: {"f": "torso", "w": 264, "h": 414, "hip": [132, 397], "neck": [132, 22]},
+      head: {"f": "head", "w": 206, "h": 280, "neck": [103, 263], "k": 0.108},
+      skirt: {"f": "hips", "w": 259, "h": 210, "waist": [129, 9], "at": 0.08},
+      legL: {"f": "legL", "w": 125, "h": 621, "top": [73, 10], "foot": [73, 611], "dx": -7, "fx": -10},
+      legR: {"f": "legR", "w": 125, "h": 621, "top": [52, 10], "foot": [52, 611], "dx": 7, "fx": 10},
+      upper: {"f": "upper", "w": 106, "h": 248, "a": [53, 22], "b": [53, 234]},
+      fore: {"f": "fore", "w": 78, "h": 207, "a": [39, 13], "b": [41, 198], "wrist": 0.73},
+      hand: {"f": "hand", "w": 95, "h": 177, "wrist": [55, 166], "tip": [53, 9], "k": 0.081},
+      v3: {"head34": {"f": "head34", "w": 249, "h": 280, "neck": [133, 263]}, "headSide": {"f": "headSide", "w": 260, "h": 280, "neck": [133, 263]}, "headBack": {"f": "headBack", "w": 202, "h": 280, "neck": [101, 263]}, "torsoBack": {"f": "torsoBack", "w": 264, "h": 414, "hip": [132, 397], "neck": [132, 22]}, "skirtBack": {"f": "hipsBack", "w": 259, "h": 210, "waist": [129, 9]}} } };
 
   function spriteBody(J, X, Y, sp, o) {
     const B = (o && o.base) || sp.base, D = 180 / Math.PI, k = sp.k;
@@ -132,7 +152,7 @@
     const legs = [sp.legL, sp.legR].map(L => { const len = (L.foot[1] - L.top[1]) * k; return bone(L, L.top, L.foot, { x: J.hip.x + L.dx, y: len }, { x: J.hip.x + L.fx, y: 0 }, k); }).join("");
     // o.unmirror: the whole scene is shown mirrored (a right-handed move), so flip the head back and keep her face as drawn
     const hk = o && o.unmirror ? `${-sp.head.k} ${sp.head.k}` : sp.head.k;
-    const head = pin(sp.head, sp.head.neck, neckPt, hTilt, hk), braid = pin(sp.braid, sp.head.neck, neckPt, hTilt, hk);
+    const head = pin(sp.head, sp.head.neck, neckPt, hTilt, hk), braid = sp.braid ? pin(sp.braid, sp.head.neck, neckPt, hTilt, hk) : "";
     const U = sp.upper, F = sp.fore, Hd = sp.hand;
     const upper = arm => bone(U, U.a, U.b, arm[0], arm[1], k);
     const fore = (arm, flip) => {
@@ -172,6 +192,8 @@
     // People: the same skeleton, slimmer, with hair and clothes. human: true switches the drawing below.
     alyona: { human: true, body: "#f6f1e7", shade: "#f6f1e7", headC: "#f4d6c2", skin: "#f4d6c2", limbs: "#f6f1e7", legs: "#3b3340", hair: "#e9c76a", hairLine: "#b8923a", braid: 1, tie: "#b3283a",
       shawl: "#9b2335", flowers: ["#f2a7b5", "#f4d35e", "#7fb069"], skirt: "#2f3e63", trim: "#b3283a", eyeC: "#2f4a6b", cheek: "#f0b3a6", ears: "none", muzzle: "none", tail: "none", belly: false },
+    henrik: { human: true, male: true, body: "#3d4837", shade: "#344032", headC: "#e7b08a", skin: "#e7b08a", limbs: "#3d4837", legs: "#3b3c40", hair: "#ab8259", hairLine: "#62472c", eyeC: "#577e94", cheek: "#d99b83", ears: "none", muzzle: "none", tail: "none", belly: false },
+    thiago: { human: true, male: true, body: "#eee2cb", shade: "#d6c6ab", headC: "#c58c60", skin: "#c58c60", limbs: "#eee2cb", legs: "#274a43", hair: "#392b23", hairLine: "#302018", eyeC: "#503724", cheek: "#b97559", ears: "none", muzzle: "none", tail: "none", belly: false },
     turtle: { body: "#93c26d", shade: "#7eac5a", cream: "#ece6b4", ears: "none", muzzle: "none", tail: "stub", tailC: "#7eac5a", shell: "#73552f", shellInner: "#8e6c3f" },
   };
   function svgInner(pose, o) {
@@ -395,14 +417,14 @@
         for (let i = 0; i <= 6; i++) { const t = i / 6, q = { x: (1 - t) * (1 - t) * b0.x + 2 * t * (1 - t) * b1.x + t * t * b2.x, y: (1 - t) * (1 - t) * b0.y + 2 * t * (1 - t) * b1.y + t * t * b2.y };
           face += dotc(q, (4.6 - i * 0.28).toFixed(1), K.hair, true); if (i === 6) face += dotc({ x: q.x, y: q.y + 3.2 }, 2.4, K.tie); }
       }
-      // flower shawl over the shoulders
-      if (front) {
+      // flower shawl over the shoulders (female costume only)
+      if (front && !K.male) {
         const A = { x: J.armN[0].x + 7, y: J.armN[0].y + 4 }, B = { x: J.armF[0].x - 7, y: J.armF[0].y + 4 }, Cc = { x: J.sh.x, y: J.sh.y - 24 }, T = { x: J.sh.x, y: J.sh.y + 9 };
         marks += `<path d="M${pt(A)} Q${pt(T)} ${pt(B)} L${pt(Cc)} Z" fill="${K.shawl}"${ln}/>`;
         [[0.62, 0.2, 0], [0.2, 0.62, 1], [0.3, 0.3, 2], [0.45, 0.45, 0], [0.14, 0.2, 1], [0.2, 0.14, 2]].forEach(([u, w2, ci]) => { const q = { x: A.x * u + B.x * w2 + Cc.x * (1 - u - w2), y: A.y * u + B.y * w2 + Cc.y * (1 - u - w2) - 1 }; marks += dotc(q, 1.9, K.flowers[ci]); });
       }
-      // skirt over the thighs, with a trim line
-      if (front) {
+      // skirt over the thighs, with a trim line (female costume only)
+      if (front && !K.male) {
         const w1 = 12, w2 = 19, top = J.hip.y + 9, hem = J.hip.y - 34, hx = J.hip.x;
         skirt = `<path d="M${X({ x: hx - w1 })} ${Y({ y: top })} L${X({ x: hx + w1 })} ${Y({ y: top })} L${X({ x: hx + w2 })} ${Y({ y: hem })} L${X({ x: hx - w2 })} ${Y({ y: hem })} Z" fill="${K.skirt}"${ln}/>`
           + `<path d="M${X({ x: hx - w2 + 1.5 })} ${Y({ y: hem + 4 })} L${X({ x: hx + w2 - 1.5 })} ${Y({ y: hem + 4 })}" stroke="${K.trim}" stroke-width="2"/>`;

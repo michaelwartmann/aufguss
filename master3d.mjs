@@ -1,5 +1,6 @@
 import * as T from "./vendor/three/three.module.min.js";
 import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
+import { handTargets } from "./ritual.mjs";
 import { bindAufguss } from "./fig3d/motion.mjs";
 const get=async u=>{let r=await fetch(new URL(u,import.meta.url));if(!r.ok)throw Error(u+" "+r.status);return r;};
 let shared;
@@ -10,9 +11,23 @@ function solve(sh,hd,pole){
  let dir=unit(sub(hd,sh)),wr=sub(hd,mul(dir,.08)),d=Math.max(.065,Math.min(.609,Math.hypot(...sub(wr,sh))));wr=add(sh,mul(dir,d));hd=add(wr,mul(dir,.08));
  let a=(.335**2-.275**2+d*d)/(2*d),h=Math.sqrt(Math.max(0,.335**2-a*a)),p=unit(sub(pole,mul(dir,dot(pole,dir)))),el=add(add(sh,mul(dir,a)),mul(p,h));let thumb=unit(sub([0,0,1],mul(dir,dir[2])));if(Math.hypot(...thumb)<.5)thumb=[1,0,0];return{sh,el,wr,hd,thumb};
 }
-export function authoredPose(action,t,hands=null){
- const walk=action==="walk",pour=action==="pour",phase=t*6,bob=walk?.023*(1-Math.cos(2*phase)):0,root=[0,.97+bob,0],chest=[0,1.49+bob,pour?.09:0],neck=[0,1.57+bob,pour?.12:0],head=[0,1.71+bob,pour?.16:0],arms={},legs={};
- for(let side of ["R","L"]){const s=side==="R"?1:-1,sh=[s*.19,chest[1],chest[2]],swing=walk?.14*Math.sin(phase)*s:0,hd=hands?.[side]|| (pour?[s*.22,1.19+(s===1?.06*Math.sin(t*2):0),.49]:[s*.29,.96+bob,swing]);arms[side]=solve(sh,hd,[s*.7,-1,.16]);const z=walk?-.14*Math.sin(phase)*s:0,ay=.08+(walk?.075*Math.max(0,Math.sin(phase)*s):0);legs[side]={hip:[s*.1,root[1],0],knee:[s*.105,.53+bob,.05+z*.55],ankle:[s*.105,ay,z],toe:[s*.12,ay-.048,z+.15]};}
+export function authoredPose(action,t,hands=null,reach=false){
+ const walk=action==="walk",pour=action==="pour",phase=t*6,bob=walk?.023*(1-Math.cos(2*phase)):0;let root=[0,.97+bob,0],chest=[0,1.49+bob,pour?.09:0],neck=[0,1.57+bob,pour?.12:0],head=[0,1.71+bob,pour?.16:0],arms={},legs={};
+ // Modest weight shift / knee flexion for reaching the actual objects.
+ if(reach&&hands){
+  let shift=[0,0,0];
+  for(let n=0;n<12;n++){
+   for(let side of ["R","L"]){const v=hands[side];if(!v)continue;
+    const sign=side==="R"?1:-1,d=sub(v,[sign*.19+shift[0],chest[1]+shift[1],chest[2]+shift[2]]),len=Math.hypot(...d);
+    if(len>.642)shift=add(shift,mul(d,(len-.642)*.76/len));
+   }
+   shift[0]=Math.max(-.27,Math.min(.27,shift[0]));shift[1]=Math.max(-.39,Math.min(.025,shift[1]));shift[2]=Math.max(-.24,Math.min(.24,shift[2]));
+  }
+  chest=add(chest,shift);neck=add(neck,shift);head=add(head,shift);root=add(root,[shift[0]*.37,Math.min(0,shift[1])*.86,shift[2]*.27]);
+ }
+ for(let side of ["R","L"]){const s=side==="R"?1:-1,sh=[s*.19+chest[0],chest[1],chest[2]],swing=walk?.14*Math.sin(phase)*s:0,hd=hands?.[side]|| (pour?[s*.22,1.19+(s===1?.06*Math.sin(t*2):0),.49]:[s*.29,.96+bob,swing]);arms[side]=solve(sh,hd,[s*.7,-1,.16]);const z=walk?-.14*Math.sin(phase)*s:0,ay=.08+(walk?.075*Math.max(0,Math.sin(phase)*s):0);let hip=[s*.1+root[0],root[1],root[2]],ankle=[s*.105,ay,z],knee=[s*.105,.53+bob,.05+z*.55];
+  if(reach){let d=sub(ankle,hip),l=Math.hypot(...d),v=unit(d),pole=unit(sub([0,0,1],mul(v,v[2]))),mid=add(hip,mul(d,.5));knee=add(mid,mul(pole,Math.sqrt(Math.max(.002,.455**2-(l/2)**2))));}
+  legs[side]={hip,knee,ankle,toe:[s*.12,ay-.048,z+.15]};}
  return {root,chest,neck,head,arms,legs};
 }
 export function sampleMotion(lib,id,variant,t){
@@ -26,13 +41,13 @@ export function sampleMotion(lib,id,variant,t){
 }
 function disposeObject(o){o.traverse(x=>{if(x.isMesh){x.geometry?.dispose();for(let m of [].concat(x.material||[])){for(let v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose?.();}}});}
 export class Master{
- constructor(parent,onError){this.root=new T.Group();parent.add(this.root);this.epoch=0;this.onError=onError;this.cloths=[];this.mat=new T.MeshStandardMaterial({color:0xf2eee3,side:T.DoubleSide,roughness:.88});this.loader=new GLTFLoader();this.props=new T.Group();this.root.add(this.props);this.ladle=new T.Mesh(new T.CylinderGeometry(.026,.026,.32,10),new T.MeshStandardMaterial({color:0x9d7150}));this.ladle.rotation.x=Math.PI/2;this.props.add(this.ladle);this.cup=new T.Mesh(new T.SphereGeometry(.085,10,6),this.ladle.material);this.cup.scale.y=.35;this.props.add(this.cup);this.cup.position.z=.19;this.props.visible=false;this.library=motionLibrary().then(x=>this.lib=x).catch(e=>onError?.(e));}
- async load(id){let token=++this.epoch;try{const g=await this.loader.loadAsync(new URL("fig3d/"+id+".glb",import.meta.url).href);if(token!==this.epoch){disposeObject(g.scene);return;}if(this.model){this.root.remove(this.model);disposeObject(this.model);}this.model=g.scene;this.apply=bindAufguss(g.scene);this.root.add(g.scene);if(this.lastAction)this.set(this.lastAction);}catch(e){this.onError?.(e);}}
- set(action){this.lastAction=action;this.root.visible=!!action?.stance;if(!action?.stance)return;let {x,y,yaw}=action.stance;this.root.position.set(x,0,y);this.root.rotation.y=yaw*Math.PI/180;
-  const sample=action.active&&this.lib?sampleMotion(this.lib,action.techniqueId,action.variant,action.local):null,pose=sample?.frame||authoredPose(action.action,action.local||0);this.apply?.(pose);
+ constructor(parent,onError){this.root=new T.Group();parent.add(this.root);this.epoch=0;this.onError=onError;this.cloths=[];this.mat=new T.MeshStandardMaterial({color:0xf2eee3,side:T.DoubleSide,roughness:.88});this.loader=new GLTFLoader();this.library=motionLibrary().then(x=>(this.lib=x,this.lastAction&&this.set(this.lastAction),this.onModelReady?.())).catch(e=>onError?.(e));}
+ async load(id){let token=++this.epoch;try{const g=await this.loader.loadAsync(new URL("fig3d/"+id+".glb",import.meta.url).href);if(token!==this.epoch){disposeObject(g.scene);return;}if(this.model){this.onBeforeModelChange?.();this.root.remove(this.model);disposeObject(this.model);}this.model=g.scene;this.bones={};g.scene.traverse(o=>{if(o.isBone)this.bones[o.name]=o;});this.apply=bindAufguss(g.scene);this.root.add(g.scene);if(this.lastAction)this.set(this.lastAction);this.onModelReady?.();}catch(e){this.onError?.(e);}}
+ set(action,station=this.station){this.station=station;this.lastAction=action;this.root.visible=!!action?.stance;if(!action?.stance)return;let {x,y,yaw}=action.stance;this.root.position.set(x,0,y);this.root.rotation.y=yaw*Math.PI/180;
+  const sample=action.active&&this.lib?sampleMotion(this.lib,action.techniqueId,action.variant,action.local):null,targets=sample?null:handTargets(action,station),pose=sample?.frame||authoredPose(action.action,action.local||0,targets?.hands,!!targets);this.ritual=targets;this.pose=pose;this.apply?.(pose);this.root.updateMatrixWorld(true);this.replay=!!sample;
   const clothes=sample?.cloth||[];while(this.cloths.length<clothes.length){let mesh=new T.Mesh(new T.BufferGeometry(),this.mat);mesh.frustumCulled=false;this.root.add(mesh);this.cloths.push(mesh);}
   this.cloths.forEach((m,i)=>{const s=clothes[i];m.visible=!!s;if(!s)return;let g=m.geometry;if(g.getAttribute("position")?.count!==s.cols*s.rows){g.dispose();g=m.geometry=new T.BufferGeometry();let idx=[];for(let y=0;y<s.rows-1;y++)for(let x=0;x<s.cols-1;x++){let k=y*s.cols+x;idx.push(k,k+1,k+s.cols,k+1,k+s.cols+1,k+s.cols);}g.setIndex(idx);g.setAttribute("position",new T.BufferAttribute(s.xyz,3));}else{g.getAttribute("position").array.set(s.xyz);g.getAttribute("position").needsUpdate=true;}g.computeVertexNormals();});
-  this.props.visible=action.action==="pour";if(this.props.visible)this.props.position.fromArray(pose.arms.R.hd);
+
  }
- dispose(){this.epoch++;if(this.model)disposeObject(this.model);for(let m of this.cloths)m.geometry.dispose();this.mat.dispose();disposeObject(this.props);this.root.removeFromParent();}
+ dispose(){this.epoch++;this.onBeforeModelChange?.();if(this.model)disposeObject(this.model);for(let m of this.cloths)m.geometry.dispose();this.mat.dispose();this.root.removeFromParent();}
 }
