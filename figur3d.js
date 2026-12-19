@@ -1,4 +1,4 @@
-// Alyona and Kē Lèdí as real 3D figures (rigged glTF from the body solver), doing the one-hand Helicopter
+// The six sauna masters as real 3D figures (rigged glTF from the body solver), doing the one-hand Helicopter
 // from Michael's own clips, with the app's towel cloth pinned at the grip the way helicopter.mjs does it.
 import * as THREE from "./vendor/three/three.module.min.js";
 import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
@@ -15,7 +15,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--color-bg").trim() || "#F7F2E9");
-const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 50);
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 160);
 camera.position.set(0.8, 1.4, 4.9);
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 1.15, 0); controls.enableDamping = true; controls.minDistance = 1.2; controls.maxDistance = 8; controls.maxPolarAngle = Math.PI * 0.55;
@@ -24,19 +24,29 @@ const sun = new THREE.DirectionalLight(0xffffff, 1.8); sun.position.set(1.5, 3, 
 const floor = new THREE.Mesh(new THREE.CircleGeometry(1.1, 48), new THREE.MeshStandardMaterial({ color: 0xe6d6c2, roughness: 1 }));
 floor.rotation.x = -Math.PI / 2; scene.add(floor);
 
-// fit the whole figure and the swept towel (about 2.4 m wide, 2.5 m tall around her) into the visible stage, portrait or landscape
-let fitSpan = 1;
-function fit(span = 1) {
-  const w = innerWidth, h = innerHeight, bars = (document.querySelector(".bar")?.offsetHeight || 0) + (document.querySelector(".top")?.offsetHeight || 0);
-  const usable = Math.max(0.5, (h - bars) / h), v = THREE.MathUtils.degToRad(camera.fov / 2);
-  const needH = 1.3 / usable, needW = 1.1 * span;
-  const dist = Math.max(needH / Math.tan(v), needW / (Math.tan(v) * camera.aspect)) + 0.3;
+// Use the visible canvas between the controls, including narrow phones.
+const gap = 1.15;
+let count = 1;
+function resize() {
+  const top = $(".top").offsetHeight, w = innerWidth, h = Math.max(1, innerHeight - top - $(".bar").offsetHeight);
+  Object.assign(canvas.style, { top: top + "px", width: w + "px", height: h + "px" });
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const halfWidth = (count > 1 ? 1.61 : 1.47) + (count - 1) * gap / 2;
+  // The outermost towel swings closer to the lens in the angled lineup.
+  const depth = count > 1 ? 1.45 : .65;
+  const dist = Math.max(1.43 / tan, halfWidth / (tan * camera.aspect)) + depth;
   const dir = camera.position.clone().sub(controls.target).normalize();
+  controls.target.set(0, 1.22, 0);
   camera.position.copy(controls.target).addScaledVector(dir, dist);
   controls.maxDistance = Math.max(8, dist * 1.6);
+  controls.update();
 }
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit(fitSpan); }
-addEventListener("resize", resize); resize();
+addEventListener("resize", resize);
+const observer = new ResizeObserver(resize);
+observer.observe($(".top")); observer.observe($(".bar")); resize();
 
 // ---------- data ----------
 const loader = new GLTFLoader();
@@ -72,14 +82,14 @@ function sample(m, phase) {
 
 // ---------- towel: the app's own cloth, pinned like helicopter.mjs (one per figure) ----------
 const COLS = 4, ROWS = 12;
-// Body heights (Michael): Henrik 1.95 m, Thiago ~1.84, Aljona 1.76, Kē Lèdí ~1.68; the GLBs are built at ~1.875 m.
-const HEIGHT = { alyona: 1.76, keledi: 1.68, henrik: 1.95, thiago: 1.84 }, BIND_H = 1.875;
+// Body heights (Michael): Henrik 1.95 m, Thiago ~1.84, Kojo 1.81, Aljona 1.76, Zawadi 1.72, Kē Lèdí ~1.68; the GLBs are built at ~1.875 m.
+const HEIGHT = { alyona: 1.76, keledi: 1.68, henrik: 1.95, thiago: 1.84, zawadi: 1.72, kojo: 1.81 }, BIND_H = 1.875;
 function makeActor(f, id, x) {
   const rig = new THREE.Group(); rig.scale.setScalar((HEIGHT[id] || BIND_H) / BIND_H); rig.position.x = x;
   const geo = new THREE.PlaneGeometry(1, 1, COLS - 1, ROWS - 1);
   const towel = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xf8f4ec, roughness: 0.95, side: THREE.DoubleSide }));
   towel.frustumCulled = false; rig.add(f.scene); rig.add(towel);
-  return { id, rig, f, geo, cloth: null };
+  return { id, rig, f, geo, towel, cloth: null };
 }
 function attach(a, s) {
   const cloth = a.cloth, off = (v, k) => s.grip.map((x, i) => x + v[i] * k);
@@ -101,23 +111,39 @@ function drawTowel(a) {
 }
 
 // ---------- scene state ----------
-let actors = [], mot = null, phase = 0, last = performance.now(), acc = 0, current = null;
-const ALL = ["henrik", "thiago", "alyona", "keledi"];
+let actors = [], mot = null, phase = 0, last = performance.now(), acc = 0;
+const ALL = ["henrik", "thiago", "kojo", "alyona", "zawadi", "keledi"];
+const hint = $("#hint").textContent;
+if (state.fig !== "all" && !ALL.includes(state.fig)) state.fig = "alyona";
+if (!["fore", "back"].includes(state.variant)) state.variant = "fore";
+let epoch = 0;
 async function load() {
+  const request = ++epoch;
   $("#msg").textContent = "Lade …"; $("#msg").style.display = "";
   const ids = state.fig === "all" ? ALL : [state.fig];
-  const [figs, m] = await Promise.all([Promise.all(ids.map(figure)), motion(state.variant)]);
-  for (const a of actors) { a.rig.remove(a.f.scene); scene.remove(a.rig); a.geo.dispose(); }
-  const gap = 1.15; // side by side, tallest left
+  const variant = state.variant;
+  let figs, m;
+  try {
+    [figs, m] = await Promise.all([Promise.all(ids.map(figure)), motion(variant)]);
+  } catch (error) {
+    if (request !== epoch) return;
+    for (const id of [...ids, variant]) {
+      const pending = cache[id];
+      pending?.catch(() => { if (cache[id] === pending) delete cache[id]; });
+    }
+    $("#msg").textContent = "Konnte das 3D-Modell nicht laden: " + error.message;
+    return;
+  }
+  if (request !== epoch) return;
+  for (const a of actors) { a.towel.material.dispose(); a.rig.remove(a.f.scene); scene.remove(a.rig); a.geo.dispose(); }
+  $("#hint").textContent = $('[data-fig="' + state.fig + '"]').title || hint;
   actors = figs.map((f, i) => makeActor(f, ids[i], (i - (ids.length - 1) / 2) * gap));
   mot = m; phase = 0; for (const a of actors) { scene.add(a.rig); resetCloth(a, m); }
-  current = actors[0]; fitAll(ids.length);
+  count = ids.length; resize();
   $("#msg").style.display = "none";
   document.querySelectorAll("[data-fig]").forEach((b) => b.classList.toggle("on", b.dataset.fig === state.fig));
   document.querySelectorAll("[data-var]").forEach((b) => b.classList.toggle("on", b.dataset.var === state.variant));
 }
-function fitAll(n) { fitSpan = n > 1 ? 1 + (n - 1) * 1.15 / 1.1 : 1; fit(fitSpan); }
-
 function tick(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (actors.length && mot) {
@@ -138,7 +164,7 @@ $("#play").onclick = () => { state.playing = !state.playing; $("#play").textCont
 $("#tempo").onclick = () => { state.tempo = state.tempo === 1 ? 0.5 : state.tempo === 0.5 ? 0.25 : 1; $("#tempo").textContent = state.tempo + "×"; };
 
 window.__fig3d = { state, setPhase: (p) => { phase = p; }, get ready() { return !!(actors.length && mot); }, render: () => renderer.render(scene, camera), camera, controls, step: (n) => { for (let i = 0; i < n; i++) { phase += mot.wrist.turnsPerSecond / 240; const s = sample(mot, phase); for (const a of actors) { attach(a, s); a.cloth.step(1 / 240, 0.9995); } } } };
-load().catch((e) => { $("#msg").textContent = "Konnte das 3D-Modell nicht laden: " + e.message; });
+load();
 if (!qs.get("rec")) requestAnimationFrame(tick);
 // recording hook (?rec=1): advance by one video frame, orbit the camera, return a JPEG
 window.__fig3d.frame = (fps, orbitDeg) => {

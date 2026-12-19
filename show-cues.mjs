@@ -20,8 +20,23 @@ export const WELCOME_LINES={
  henrik:[
   {t:0,text_de:"Herzlich willkommen zum Aufguss.",text_en:"Welcome to the infusion."},
   {t:5,text_de:"{n} Runden. Heute mit {scent}.",text_en:"{n} rounds. Today with {scent}."},
+  {t:8.5,text_de:"Ihr könnt jederzeit raus.",text_en:"You can leave at any time."},
   {t:12,text_de:"",text_en:""},
   {t:18,text_de:"Dann geht’s los. Genießt die Ruhe.",text_en:"Let's begin. Enjoy the quiet."}
+ ],
+ zawadi:[
+  {t:0,text_de:"Karibuni! Schön, dass ihr da seid.",text_en:"Karibuni! Good to see you all."},
+  {t:4,text_de:"Heute gibt’s {n} Runden mit {scent}.",text_en:"Today we have {n} rounds with {scent}."},
+  {t:9,text_de:"Hört auf euren Körper. Ihr könnt jederzeit rausgehen.",text_en:"Listen to your body. You can leave at any time."},
+  {t:15,text_de:"Die oberste Bank kennt den Ablauf schon.",text_en:"The top bench knows the drill by now."},
+  {t:20,text_de:"Dort kommt die Wärme zuerst an.",text_en:"That’s where the heat arrives first."}
+ ],
+ kojo:[
+  {t:0,text_de:"Akwaaba! Schön, euch zu sehen!",text_en:"Akwaaba! Good to see you!"},
+  {t:4,text_de:"{n} Runden mit {scent}. Seid ihr bereit?",text_en:"{n} rounds with {scent}. Ready?"},
+  {t:9,text_de:"Ihr bestimmt euer Tempo. Ihr könnt jederzeit rausgehen.",text_en:"Go at your own pace. You can leave at any time."},
+  {t:15,text_de:"Noch einmal tief einatmen …",text_en:"One more deep breath in …"},
+  {t:20,text_de:"… und aus. Jetzt bin ich dran!",text_en:"… and out. My turn!"}
  ],
  thiago:[
   {t:0,text_de:"Bem-vindos! Schön, dass ihr da seid!",text_en:"Bem-vindos! Great to have you here!"},

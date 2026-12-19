@@ -75,7 +75,8 @@ for(const name of ["aufguss","finnish","event","panorama"]){
   const shots=v.shots,far=shots.frames.wide;
   assert(cameraAt(shots,10)===shots.frames.welcome);
   assert(cameraAt(shots,pick.start)===shots.frames.pour);
-  assert(cameraAt(shots,wave.start)===far);
+  const medium=cameraAt(shots,wave.start);
+  assert(medium.eye.distanceTo(medium.focus)<far.eye.distanceTo(far.focus));
   for(const f of ["welcome","pour"])assert(shots.frames[f].eye.distanceTo(shots.frames[f].focus)<far.eye.distanceTo(far.focus));
   for(const move of shots.moves){
    for(const t of [move.start,move.end]){

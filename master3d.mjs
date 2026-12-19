@@ -2,8 +2,8 @@ import * as T from "./vendor/three/three.module.min.js";
 import { GLTFLoader } from "./vendor/three/GLTFLoader.js";
 import { handTargets } from "./ritual.mjs";
 import { bindAufguss } from "./fig3d/motion.mjs";
-// Body heights (Michael, 18 Dec 2026): Henrik 1.95 m, Thiago ~1.84, Aljona 1.76, Kē Lèdí ~1.68. All GLBs are built at ~1.875 m.
-export const HEIGHT={alyona:1.76,keledi:1.68,henrik:1.95,thiago:1.84},BIND_H=1.875;
+// Body heights (Michael, 18 Dec 2026): Henrik 1.95 m, Thiago ~1.84, Kojo 1.81, Aljona 1.76, Zawadi 1.72, Kē Lèdí ~1.68. All GLBs are built at ~1.875 m.
+export const HEIGHT={alyona:1.76,keledi:1.68,henrik:1.95,thiago:1.84,zawadi:1.72,kojo:1.81},BIND_H=1.875;
 const get=async u=>{let r=await fetch(new URL(u,import.meta.url));if(!r.ok)throw Error(u+" "+r.status);return r;};
 let shared;
 export function motionLibrary(){return shared||(shared=Promise.all([get("fig3d/room-motion-v1.json").then(r=>r.json()),get("fig3d/room-motion-v1.bin").then(r=>r.arrayBuffer()),...["fore","back"].map(v=>get("fig3d/propeller-"+v+".json").then(r=>r.json()))]).then(([meta,bin,fore,back])=>({meta,data:new Int16Array(bin),fore,back})).catch(e=>{shared=null;throw e;}));}

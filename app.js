@@ -496,7 +496,7 @@
             ${(p.steps || []).map((s, si) => s.kind === "tech" ? (p.tool === "fan" ? "" : chip(s, pi, si)) : `<p class="k-${s.kind}">${esc(s.text)}</p>`).join("")}
           </div></li>`).join("")}
       </ol>
-      <div class="watchbar"><button class="primary" data-show="1">${ICON("show-play")}${de ? "Aufguss ansehen" : "Watch the infusion"}<small>${de ? "In 3D: Aljona, Kē Lèdí, Henrik oder Thiago" : "In 3D: Alyona, Kē Lèdí, Henrik or Thiago"}</small></button></div>`;
+      <div class="watchbar"><button class="primary" data-show="1">${ICON("show-play")}${de ? "Aufguss ansehen" : "Watch the infusion"}<small>${de ? "In 3D: Aljona, Kē Lèdí, Henrik, Thiago, Zawadi oder Kojo" : "In 3D: Alyona, Kē Lèdí, Henrik, Thiago, Zawadi or Kojo"}</small></button></div>`;
   }
 
   // ---------- Tab "Techniques": search, families, compact rows ----------

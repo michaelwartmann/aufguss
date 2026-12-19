@@ -15,7 +15,7 @@ globalThis.self=globalThis;
 globalThis.createImageBitmap=async()=>({width:1000,height:1094,close(){}});
 const req=createRequire(import.meta.url),C=req("../cabin.js"),F=req("../towelflow.js"),catalog=F.catalog(req("../assets/data/towelflow-v1.json"));
 const file=x=>new URL("../"+x,import.meta.url),buf=x=>read(file(x));
-const masters=["alyona","keledi","henrik","thiago"];
+const masters=["alyona","keledi","henrik","thiago","zawadi","kojo"];
 const plan={rounds:2,total:25/60+6+1+0.25,phases:[{type:"intro",dur:25/60},...["towel","both"].map((tool,i)=>({type:"round",dur:3,tool,scentId:i===1?"mint":"lemon",steps:[{kind:"pour",ml:125+i*10},{kind:"tech",chosen:"propeller"},{kind:"tech",chosen:"delphin"}]})),{type:"abFinal",dur:1,steps:[{kind:"tech",chosen:"delphin"}]},{type:"closing",dur:.25}]};
 const opt={allowSide:true,allowClipped:true};
 const near=(x,y,e=1e-8)=>Math.abs(x-y)<e;
@@ -49,15 +49,15 @@ for(const id of masters){
  }
 }
 assert.equal(subtitleAt(at(rec,14),"henrik","en",plan,scents),"");
-console.log("All 4 editable bilingual subtitle schedules; scent/round expansion; blank interval and no leak after intro");
+console.log("All 6 editable bilingual subtitle schedules; scent/round expansion; blank interval and no leak after intro");
 function glb(x){const b=buf(x),size=b.readUInt32LE(12);assert.equal(b.toString("ascii",0,4),"glTF");assert.equal(b.readUInt32LE(8),b.length);
  return{j:JSON.parse(b.toString("utf8",20,20+size)),bytes:b.length,body:b.subarray(28+size),ab:b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};}
 const ref=glb("fig3d/alyona.glb"),tri=x=>x.j.meshes.reduce((n,m)=>n+m.primitives.reduce((s,p)=>s+x.j.accessors[p.indices].count/3,0),0);
 const ib=x=>{const a=x.j.accessors[x.j.skins[0].inverseBindMatrices],v=x.j.bufferViews[a.bufferView];let start=(v.byteOffset||0)+(a.byteOffset||0);return x.body.subarray(start,start+20*16*4);};
-assert.equal(tri(ref),29880);assert.deepEqual(HEIGHT,{alyona:1.76,keledi:1.68,henrik:1.95,thiago:1.84});
+assert.equal(tri(ref),29880);assert.deepEqual(HEIGHT,{alyona:1.76,keledi:1.68,henrik:1.95,thiago:1.84,zawadi:1.72,kojo:1.81});
 for(const id of masters){
  const g=glb("fig3d/"+id+".glb");
- if(["henrik","thiago"].includes(id)){
+ if(["henrik","thiago","zawadi","kojo"].includes(id)){
   assert(tri(g)>=27000&&tri(g)<=35000&&g.bytes<1600000);assert.deepEqual(g.j.nodes.slice(0,20),ref.j.nodes.slice(0,20));
   assert.deepEqual(g.j.skins[0].joints,ref.j.skins[0].joints);
   const a=ib(g),b=ib(ref);for(let i=0;i<a.length;i+=4)assert(near(a.readFloatLE(i),b.readFloatLE(i),2e-7));

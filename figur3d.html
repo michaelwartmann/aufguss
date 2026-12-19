@@ -23,15 +23,28 @@
   .bar button { border-radius: 12px !important; min-height: 44px; font-family: var(--font-ui); }
   .top a { border-radius: 12px; font-family: var(--font-ui); font-weight: 700; }
   html, body { background: var(--color-bg); color: var(--color-ink); font-family: var(--font-ui); }
+  .top { gap: 12px; }
+  .top a { white-space: nowrap; }
+  .hint { text-align: right; }
+  @media(max-width: 720px) {
+    .bar { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; padding-inline: 8px; }
+    .bar button { padding: 5px 1px; font-size: clamp(12px,3.55vw,15px); }
+    [data-fig="all"] { grid-column: span 2; }
+  }
+  @media(max-height: 490px) and (orientation: landscape) {
+    .bar { display: flex; padding: 3px 4px; gap: 4px; }
+    .bar button { padding: 3px 7px; min-height: 36px; font-size: 13px; }
+    .top { padding: 3px 10px; }
+  }
 </style>
 <link rel="stylesheet" href="styles/tokens.css">
 </head>
 <body>
 <canvas id="stage"></canvas>
-<div class="top"><a href="./#t-propeller">← Aufguss Studio</a><span class="hint" id="hint">Ziehen zum Drehen · zwei Finger zum Zoomen</span></div>
+<div class="top"><a href="./#t-propeller">← Aufguss Studio</a><span class="hint" id="hint" aria-live="polite">Ziehen zum Drehen · zwei Finger zum Zoomen</span></div>
 <div id="msg">Lade …</div>
 <div class="bar">
-  <button data-fig="alyona" class="on">Aljona</button><button data-fig="keledi">Kē Lèdí</button><button data-fig="henrik">Henrik</button><button data-fig="thiago">Thiago</button><button data-fig="all">Alle vier</button>
+  <button data-fig="alyona" class="on">Aljona</button><button data-fig="keledi">Kē Lèdí</button><button data-fig="henrik">Henrik</button><button data-fig="thiago">Thiago</button><button data-fig="zawadi" title="Zawadi Juma [zah-WAH-dee JOO-mah]">Zawadi</button><button data-fig="kojo" title="Kojo Mensah [KOH-joh MEN-sah]">Kojo</button><button data-fig="all">Alle sechs</button>
   <button data-var="fore" class="on">Vorhand</button><button data-var="back">Rückhand</button>
   <button id="play">Pause</button><button id="tempo">1×</button>
 </div>

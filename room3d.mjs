@@ -17,7 +17,51 @@ function shot(focus,yaw,pitch,distance){
  const y=yaw*rad,p=pitch*rad;
  return {focus,eye:focus.clone().addScaledVector(V(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)),distance)};
 }
-export function cameraPlan(record,p,b,aspect=1,seats=[]){
+// A stationary medium frame for the complete stroke. Each recorded cloth
+// vertex travels linearly between samples, so fitting the endpoints fits
+// the whole path. Work in the actor's local space, once per shot plan.
+function waveFrame(group,aspect,seats,lib,scale){
+ const first=group[0],m=first.stance,spread=first.action==="spread";
+ const row=seats.find(s=>first.targets?.includes(s.id));
+ const facing=row?.n?Math.atan2(-row.n[0],-row.n[1])/rad:m.yaw;
+ // Look diagonally down the benches. Keep the same side for adjacent
+ // seats, even as the performer turns to address individual guests.
+ const yaw=spread?m.yaw+125:facing+108,pitch=spread?13:16;
+ const focus=V(m.x,(spread?1.25:1.13)*scale,m.y);
+ const toward=spread?m.yaw:facing;
+ focus.addScaledVector(V(Math.sin(toward*rad),0,Math.cos(toward*rad)),.36*scale);
+ const eye=shot(V(0,0,0),yaw,pitch,1).eye;
+ const right=V(Math.cos(yaw*rad),0,-Math.sin(yaw*rad)),up=eye.clone().cross(right);
+ const ty=Math.tan(27*rad)*.88,tx=ty*Math.max(.1,aspect);
+ let d=3.45*scale;
+ const q=V(0,0,0);
+ for(const s of group){
+  const st=s.stance,c=Math.cos(st.yaw*rad),sn=Math.sin(st.yaw*rad);
+  function fitPoint(x,y,z){
+   q.set(st.x+(c*x+sn*z)*scale,y*scale,st.y+(c*z-sn*x)*scale).sub(focus);
+   d=Math.max(d,q.dot(eye)+Math.max(Math.abs(q.dot(right))/tx,Math.abs(q.dot(up))/ty));
+  }
+  for(const x of [-.38,.38])for(const z of [-.3,.32]){
+   fitPoint(x,-.045,z);fitPoint(x,2.06,z);
+  }
+  const id=s.techniqueId,variant=s.variant||(id==="propeller"?"fore":"default");
+  const e=s.active&&lib?.meta.entries.find(v=>v.id===id&&v.variant===variant);
+  if(e){
+   const a=lib.data;
+   for(let i=0;i<e.frames;i++){
+    const start=e.offset+i*e.stride;
+    for(let k=start+7;k<start+e.stride;k+=3)fitPoint(a[k]/1000,a[k+1]/1000,a[k+2]/1000);
+   }
+  }else{
+   // Open fan or provisional framing while the replay is loading.
+   const r=s.fanWave?1.24:1.65;
+   for(let i=0;i<20;i++)for(const y of [.5,s.fanWave?2.16:2.55])
+    fitPoint(r*Math.sin(i*Math.PI/10),y,r*Math.cos(i*Math.PI/10));
+  }
+ }
+ return shot(focus,yaw,pitch,d+.04);
+}
+export function cameraPlan(record,p,b,aspect=1,seats=[],lib=null,scale=1){
  const segments=record?.segments||[],intro=segments.find(s=>s.action==="welcome"&&s.stance);
  const m=intro?.stance||record?.start,station=record?.station?.stance;
  const width=b.maxX-b.minX,depth=b.maxY-b.minY,roomR=Math.max(width,depth,p.h);
@@ -50,28 +94,53 @@ export function cameraPlan(record,p,b,aspect=1,seats=[]){
   const yaw=nearest(angle)<=nearest(other)?angle:other;
   frames.pour=shot(focus,yaw,26,Math.max(2.75,2.55*fit,base.distanceTo(stones)*2.3));
  }
- const moves=[];let current=intro&&intro.start===0?"welcome":"wide";
- const start=current;
- function move(to,a,z){
-  if(current===to||!frames[to])return;
-  a=Math.max(0,a,moves.at(-1)?.end||0);z=Math.max(a+.001,z);
-  moves.push({from:current,to,start:a,end:z});current=to;
+ // Hold through the last active frame. Combine quick turns in place
+ // into one envelope so the camera never whips around between guests.
+ const holds=[];
+ for(const s of segments){
+  if(!s.stance)continue;
+  if(s.action==="ladle-pick"&&station){
+   const end=segments.find(x=>x.action==="ladle-stow"&&x.round===s.round&&x.start>s.start);
+   if(end)holds.push({key:"pour",start:s.start,end:end.end});
+  }else if(s.action==="close"){
+   const m=s.stance,key="close"+holds.length;
+   frames[key]=shot(V(m.x,1.08,m.y),m.yaw-30,15,Math.max(3,2.52*fit));
+   holds.push({key,start:s.start,end:s.end});
+  }else if(s.active||s.fanWave){
+   const last=holds.at(-1),q=last?.group?.[0].stance;
+   if(q&&(s.start-last.end<.01||(s.start-last.end<.85&&Math.hypot(s.stance.x-q.x,s.stance.y-q.y)<.38))){
+    last.group.push(s);last.end=s.end;
+   }else holds.push({key:"wave"+holds.length,start:s.start,end:s.end,group:[s]});
+  }
  }
- const holds=segments.filter(s=>s.action==="ladle-pick"&&s.stance);
- const welcomeEnd=segments.find(s=>s.phaseType!=="intro"&&s.phaseType!=="opening")?.start??intro?.end??0;
- if(start==="welcome"&&(!holds.length||holds[0].start>welcomeEnd+6))move("wide",welcomeEnd-1.6,welcomeEnd+2.6);
- for(const entry of holds){
-  const end=segments.find(s=>s.action==="ladle-stow"&&s.round===entry.round&&s.start>entry.start);
-  if(!end)continue;
-  const approach=segments.find(s=>s.phase===entry.phase)?.start??entry.start;
-  const lastWave=segments.filter(s=>s.end<=entry.start&&(s.active||s.fanWave)).at(-1);
-  const first=current==="welcome";
-  const earliest=first?approach-1.25:(lastWave?.end??0);
-  move("pour",Math.max(earliest,entry.start-4.5),entry.start+.5);
-  const wave=segments.find(s=>s.start>=end.end&&(s.active||s.fanWave));
-  move("wide",end.end-.35,Math.min(end.end+5,wave?.start??Infinity));
+ const moves=[];
+ let start=intro?.start===0?"welcome":"wide",current=start,until=start==="welcome"?intro.end:0;
+ function move(to,a,z){
+  if(current===to)return;
+  if(z<=a){if(!z){start=current=to;return;}a=Math.max(moves.at(-1)?.end||0,z-1);}
+  if(z>a)moves.push({from:current,to,start:a,end:z});
+  current=to;
+ }
+ for(const h of holds){
+  if(h.group)frames[h.key]=waveFrame(h.group,aspect,seats,lib,scale);
+  const gap=h.start-until;
+  if(gap>=7.5&&current!=="wide"){
+   // One second of room context, only during a change of position.
+   const middle=(until+h.start)/2;
+   move("wide",Math.max(until,middle-4.25),middle-.5);
+   move(h.key,middle+.5,Math.min(h.start,middle+4.25));
+  }else move(h.key,Math.max(until,h.start-4.5),h.start);
+  until=h.end;
+ }
+ if(record?.duration>until+.6&&!current.startsWith("close")){
+  const last=segments.at(-1)?.stance;
+  if(last&&holds.length){
+   frames.finish=shot(V(last.x,1.11,last.y),last.yaw-30,17,Math.max(3.35,2.65*fit));
+   move("finish",until,Math.min(until+4,record.duration));
+  }else move("wide",until,Math.min(until+4,record.duration));
  }
  return {frames,moves,start};
+
 }
 export function cameraAt(plan,t){
  let key=plan.start;
@@ -139,13 +208,13 @@ export class RoomView{
   const rocks=new T.InstancedMesh(new T.IcosahedronGeometry(.09,0),stone,30),dummy=new T.Object3D();for(let i=0;i<30;i++){const r=Math.sqrt((i+.5)/30);dummy.position.set(ox+Math.sin(i*2.39)*o.width*.43*r,o.height-.025+(i%3)*.035,oz+Math.cos(i*2.39)*o.depth*.43*r);dummy.rotation.set(i,.7*i,.41*i);dummy.scale.set(1+.12*(i%3),.64+.1*(i%3),.87);dummy.updateMatrix();rocks.setMatrixAt(i,dummy.matrix);}this.room.add(rocks);
   for(let {parent,m,a} of batches.values()){let mesh=new T.InstancedMesh(new T.BoxGeometry(1,1,1),m,a.length);a.forEach(([x,y,z,w,h,d,r],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(0,r,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});parent.add(mesh);}
   this.seats=C.seats(p);const upper=this.seats.filter(s=>s.row===2&&s.head<p.h-.08);this.guest=upper[Math.floor(upper.length/2)]||this.seats[Math.floor(this.seats.length/2)]||null;this.bounds=C.bounds(p.pts);
-  this.setStation(planStation(C,p));if(this.wantMaster){this.master=new Master(this.room,this.onError);this.master.onBeforeModelChange=()=>this.props?.detach();this.master.onModelReady=()=>{if(this.lastAction)this.props?.update(this.lastTime,this.lastAction,this.master,this.record);this.draw();};this.master.load(this.figureId);}this.setCamera(camera);this.draw();
+  this.setStation(planStation(C,p));if(this.wantMaster){this.master=new Master(this.room,this.onError);this.master.onBeforeModelChange=()=>this.props?.detach();this.master.onModelReady=()=>{this.composeShots();if(this.lastAction)this.props?.update(this.lastTime,this.lastAction,this.master,this.record);this.draw();};this.master.load(this.figureId);}this.setCamera(camera);this.draw();
  }
  setStation(station){if(this.props&&JSON.stringify(this.props.station)===JSON.stringify(station))return;this.props?.dispose();this.props=new RitualProps(this.room,station);}
  setRecord(record){this.lastAction=null;this.lastTime=0;this.record=record;this.setStation(record?.station||null);this.props?.update(0,null,null,record);this.composeShots();}
  composeShots(){
   if(!this.isShow||!this.record||!this.bounds)return;
-  this.travel=null;this.shots=cameraPlan(this.record,this.p,this.bounds,this.camera.aspect,this.seats);
+  this.travel=null;this.shots=cameraPlan(this.record,this.p,this.bounds,this.camera.aspect,this.seats,this.master?.lib,this.master?.root.scale.x);
   if(this.view==="guest")this.frameGuest();else this.directCamera(this.lastTime||0);
  }
  frameGuest(){

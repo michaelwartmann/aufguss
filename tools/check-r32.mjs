@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import * as T from "../vendor/three/three.module.min.js";
 import { GLTFLoader } from "../vendor/three/GLTFLoader.js";
 import { bindAufguss, localPose } from "../fig3d/motion.mjs";
-import { Master, authoredPose } from "../master3d.mjs";
+import { Master, HEIGHT, BIND_H, authoredPose } from "../master3d.mjs";
 import { RoomView } from "../room3d.mjs";
 import { compile, navigation, at, planStation } from "../choreography.mjs";
 import { ritualState, handTargets, stationGap, world, POUR_STEPS } from "../ritual.mjs";
@@ -69,9 +69,9 @@ const view=Object.create(RoomView.prototype);Object.assign(view,{C,scene:new T.S
 view.setPlan(p);view.setRecord(rec);
 const propCount=()=>{let tris=0,draw=0;view.props.root.traverse(o=>{if(o.isMesh){tris+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1);draw++;}});return{tris,draw};};
 const prop=propCount();assert(prop.tris<12000);assert(prop.draw<100);console.log("Prop mesh budget:",prop.tris,"triangles,",prop.draw,"mesh submissions (all props, including hidden states).");
-for(const id of ["alyona","keledi","henrik","thiago"]){
+for(const id of ["alyona","keledi","henrik","thiago","zawadi","kojo"]){
  const b=read(file("fig3d/"+id+".glb")),ab=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),g=await new GLTFLoader().parseAsync(ab,"");
- const root=new T.Group();view.room.add(root);root.add(g.scene);const bones={},skins=[];g.scene.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh)skins.push(o);});assert.equal(Object.keys(bones).length,20);assert(skins.every(s=>s.skeleton.bones.length===20));
+ const root=new T.Group();root.scale.setScalar(HEIGHT[id]/BIND_H);view.room.add(root);root.add(g.scene);const bones={},skins=[];g.scene.traverse(o=>{if(o.isBone)bones[o.name]=o;if(o.isSkinnedMesh)skins.push(o);});assert.equal(Object.keys(bones).length,20);assert(skins.every(s=>s.skeleton.bones.length===20));
  const master=Object.create(Master.prototype);Object.assign(master,{root,bones,apply:bindAufguss(g.scene),lib,cloths:[],mat:new T.MeshStandardMaterial()});
  const seek=(stage,frac,r=1)=>{let s=rec.segments.find(s=>s.action===stage&&s.round===r),t=s.start+s.duration*frac,a=at(rec,t);master.set(a,rec.station);view.props.update(t,a,master,rec);return{t,a};};
  for(const [stage,f,r,item] of [["ladle-pick",.85,1,"ladle"],["pour-first",.35,1,"ladle"],["ice-pick",.82,1,"ice"],["ice-place",.65,1,"ice"],["ice-smash",.3,1,"ladle"],["towel-pick",.82,1,"towel"],["fan-pick",.82,2,"fan"],["direct",.55,2,"fan"]]){
