@@ -19,4 +19,4 @@ Roles (Michael, 20 Dec): ChatGPT leads creative and 3D. Claude reviews, keeps th
 The app is for rehearsing a real infusion and learning the moves. Not yet in the R3.6-R8 plan:
 - **Learning path:** "this one I can do, this one is similar", built on docs/motion-map.json, with a link to the teacher's video and credit on every move.
 - **Motion sources:** only Michael's own recordings or authored motion. YouTube is for study only.
-- **Guests:** pictures are waiting for Michael's approval. Keep them light, since up to 45 sit in one cabin.
+- **Guests:** Michael approved all eight pictures for 3D on 20 Dec. Keep them light, since up to 45 sit in one cabin.
