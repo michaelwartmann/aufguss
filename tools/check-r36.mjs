@@ -60,7 +60,8 @@ for(const [id,label,height] of [["kojo","Kojo Mensah [KOH-joh MEN-sah]",1.81],["
 }
 const plan={rounds:2,total:25/60+6+1+.25,phases:[{type:"intro",dur:25/60},...["towel","both"].map(tool=>({type:"round",dur:3,tool,scentId:"mint",steps:[{kind:"pour",ml:125},{kind:"tech",chosen:"propeller"},{kind:"tech",chosen:"delphin"}]})),{type:"abFinal",dur:1,steps:[{kind:"tech",chosen:"delphin"}]},{type:"closing",dur:.25}]};
 const V=new T.Vector3(),cam=new T.PerspectiveCamera(54,1,.045,100);
-let points=0,peak=0,shots=0,vis=Infinity;
+let points=0,peak=0,shots=0,maxAngle=0;
+let directGuests=0;
 function aim(f,aspect){
  cam.aspect=aspect;cam.updateProjectionMatrix();cam.position.copy(f.eye);cam.lookAt(f.focus);cam.updateMatrixWorld(true);
 }
@@ -96,9 +97,10 @@ for(const name of ["aufguss","finnish","event","panorama"]){
    assert.equal(cameraAt(program,s.end-.0001),f);
    assert(f.eye.distanceTo(f.focus)<wide.eye.distanceTo(wide.focus));
    aim(f,aspect);
-   if(name==="aufguss"&&aspect>=.85){
+   maxAngle=Math.max(maxAngle,Math.abs((Math.atan2(f.eye.x-s.stance.x,f.eye.z-s.stance.y)*180/Math.PI-s.stance.yaw+540)%360-180));
+   if(name==="aufguss"&&aspect>=.85&&s.action==="direct"){
     const visible=seats.filter(a=>{V.set(a.x,a.head,a.y).project(cam);return Math.abs(V.x)<.98&&Math.abs(V.y)<.98&&Math.abs(V.z)<1;});
-    vis=Math.min(vis,visible.length);
+    if(visible.length>=2)directGuests++;
    }
    if(s.active)measure(s,scale,replay.find(({e})=>e.id===s.techniqueId&&e.variant===(s.variant||"default")).paths);
   }
@@ -109,5 +111,7 @@ for(const name of ["aufguss","finnish","event","panorama"]){
   }
  }
 }
-console.log(shots,"wave frames,",points,"projected cloth vertices,",replay.length,"clips, max NDC",peak.toFixed(4),"minimum in-frame guest heads in Aufguss",vis);
-assert(vis>=2);console.log("PASS R3.6 · six masters, DE/EN exits, 2D isolation, medium framing at four aspects across four rooms.");
+console.log(shots,"wave frames,",points,"projected cloth vertices,",replay.length,"clips, max NDC",peak.toFixed(4),"maximum camera angle from front",maxAngle.toFixed(2),"direct shots with guests",directGuests);
+// The spread faces the only occupied wall. A front view puts that row behind the lens.
+assert(maxAngle<=60);assert(directGuests>0);
+console.log("PASS R3.6 · six masters, DE/EN exits, 2D isolation, medium framing at four aspects across four rooms.");

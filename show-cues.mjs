@@ -28,15 +28,15 @@ export const WELCOME_LINES={
   {t:0,text_de:"Karibuni! Schön, dass ihr da seid.",text_en:"Karibuni! Good to see you all."},
   {t:4,text_de:"Heute gibt’s {n} Runden mit {scent}.",text_en:"Today we have {n} rounds with {scent}."},
   {t:9,text_de:"Hört auf euren Körper. Ihr könnt jederzeit rausgehen.",text_en:"Listen to your body. You can leave at any time."},
-  {t:15,text_de:"Die oberste Bank kennt den Ablauf schon.",text_en:"The top bench knows the drill by now."},
-  {t:20,text_de:"Dort kommt die Wärme zuerst an.",text_en:"That’s where the heat arrives first."}
+  {t:15,text_de:"Bitte legt ein Handtuch unter den ganzen Körper, auch unter die Füße auf der Bank.",text_en:"Please keep a towel under your whole body, including your feet on the bench."},
+  {t:20,text_de:"Ganz oben kommt die Wärme zuerst an.",text_en:"The top bench gets the heat first."}
  ],
  kojo:[
   {t:0,text_de:"Akwaaba! Schön, euch zu sehen!",text_en:"Akwaaba! Good to see you!"},
   {t:4,text_de:"{n} Runden mit {scent}. Seid ihr bereit?",text_en:"{n} rounds with {scent}. Ready?"},
   {t:9,text_de:"Ihr bestimmt euer Tempo. Ihr könnt jederzeit rausgehen.",text_en:"Go at your own pace. You can leave at any time."},
-  {t:15,text_de:"Noch einmal tief einatmen …",text_en:"One more deep breath in …"},
-  {t:20,text_de:"… und aus. Jetzt bin ich dran!",text_en:"… and out. My turn!"}
+  {t:15,text_de:"Auf der Bank bitte das Handtuch unter den ganzen Körper, bis zu den Füßen!",text_en:"On the bench, towel under your whole body, right down to your feet!"},
+  {t:20,text_de:"Tief ein und aus. Jetzt bin ich dran!",text_en:"Breathe in and out. My turn!"}
  ],
  thiago:[
   {t:0,text_de:"Bem-vindos! Schön, dass ihr da seid!",text_en:"Bem-vindos! Great to have you here!"},

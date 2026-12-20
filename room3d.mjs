@@ -20,16 +20,28 @@ function shot(focus,yaw,pitch,distance){
 // A stationary medium frame for the complete stroke. Each recorded cloth
 // vertex travels linearly between samples, so fitting the endpoints fits
 // the whole path. Work in the actor's local space, once per shot plan.
-function waveFrame(group,aspect,seats,lib,scale){
+function waveFrame(group,aspect,seats,lib,scale,oven){
  const first=group[0],m=first.stance,spread=first.action==="spread";
- const row=seats.find(s=>first.targets?.includes(s.id));
- const facing=row?.n?Math.atan2(-row.n[0],-row.n[1])/rad:m.yaw;
- // Look diagonally down the benches. Keep the same side for adjacent
- // seats, even as the performer turns to address individual guests.
- const yaw=spread?m.yaw+125:facing+108,pitch=spread?13:16;
- const focus=V(m.x,(spread?1.25:1.13)*scale,m.y);
- const toward=spread?m.yaw:facing;
- focus.addScaledVector(V(Math.sin(toward*rad),0,Math.cos(toward*rad)),.36*scale);
+ // Bisect the actual headings of a continuous group, including wrap at ±180°.
+ // Prefer the side with fewer tall benches in the foreground.
+ const facing=Math.atan2(group.reduce((sum,s)=>sum+Math.sin(s.stance.yaw*rad),0),
+  group.reduce((sum,s)=>sum+Math.cos(s.stance.yaw*rad),0))/rad;
+ const focus=V(m.x,(spread?1.19:1.09)*scale,m.y);
+ focus.addScaledVector(V(Math.sin(facing*rad),0,Math.cos(facing*rad)),.2*scale);
+ function obstruction(offset){
+  const a=(facing+offset)*rad;
+  const dx=oven[0]-m.x,dz=oven[1]-m.y;
+  let cost=dx*Math.sin(a)+dz*Math.cos(a)>0?4*Math.max(0,.95-Math.abs(dx*Math.cos(a)-dz*Math.sin(a))):0;
+  for(const s of seats){
+   const x=s.x-focus.x,z=s.y-focus.z;
+   const along=x*Math.sin(a)+z*Math.cos(a),side=x*Math.cos(a)-z*Math.sin(a);
+   if(along>.25&&along<5)cost+=Math.max(0,1.8-Math.abs(side))*Math.max(0,s.head-.35*along);
+  }
+  return cost;
+ }
+ const deviation=Math.max(...group.map(s=>Math.abs((s.stance.yaw-facing+540)%360-180)));
+ const angle=Math.min(spread?58:36,Math.max(0,60-deviation));
+ const yaw=facing+(obstruction(-angle)<obstruction(angle)?-angle:angle),pitch=spread?25:26;
  const eye=shot(V(0,0,0),yaw,pitch,1).eye;
  const right=V(Math.cos(yaw*rad),0,-Math.sin(yaw*rad)),up=eye.clone().cross(right);
  const ty=Math.tan(27*rad)*.88,tx=ty*Math.max(.1,aspect);
@@ -122,7 +134,7 @@ export function cameraPlan(record,p,b,aspect=1,seats=[],lib=null,scale=1){
   current=to;
  }
  for(const h of holds){
-  if(h.group)frames[h.key]=waveFrame(h.group,aspect,seats,lib,scale);
+  if(h.group)frames[h.key]=waveFrame(h.group,aspect,seats,lib,scale,p.oven);
   const gap=h.start-until;
   if(gap>=7.5&&current!=="wide"){
    // One second of room context, only during a change of position.
@@ -186,7 +198,7 @@ export class RoomView{
   this.camera=new T.PerspectiveCamera(54,1,.045,100);this.controls=new OrbitControls(this.camera,this.renderer.domElement);this.controls.enableDamping=true;this.controls.maxPolarAngle=Math.PI*.49;this.controls.minDistance=.5;this.controls.maxDistance=32;this.view="orbit";
   this.resize=new ResizeObserver(()=>this.size());this.resize.observe(host);this.size();this.figureId="alyona";
  }
- size(){let w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.record)this.composeShots();this.draw();}
+ size(){let w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);if(this.field)this.fieldMaterial.uniforms.resolution.value=this.renderer.domElement.height;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.record)this.composeShots();this.draw();}
  clear(){this.shots=null;this.travel=null;this.lastAction=null;this.record=null;this.props?.dispose();this.props=null;this.master?.dispose();this.crowd?.dispose();this.field?.geometry.dispose();this.field?.material.dispose();this.master=this.crowd=this.field=null;if(this.room){this.room.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(let m of [].concat(o.material||[]))m.dispose?.();}});this.scene.remove(this.room);}this.room=null;}
  setPlan(input,{camera=this.view}={}){
   const C=this.C,p=C.normalize(input),v=C.validate(p);if(v.errors.length)throw Error(v.errors.join(", "));this.clear();this.p=p;this.room=new T.Group();this.scene.add(this.room);this.wallGroups=[];this.doors=[];
@@ -207,7 +219,7 @@ export class RoomView{
   const [ox,oz]=p.oven,o=p.r2.oven;box(this.room,ox,o.height*.47,oz,o.width,o.height*.94,o.depth,metal);box(this.room,ox,o.height-.08,oz,o.width+.035,.08,o.depth+.035,metal);
   const rocks=new T.InstancedMesh(new T.IcosahedronGeometry(.09,0),stone,30),dummy=new T.Object3D();for(let i=0;i<30;i++){const r=Math.sqrt((i+.5)/30);dummy.position.set(ox+Math.sin(i*2.39)*o.width*.43*r,o.height-.025+(i%3)*.035,oz+Math.cos(i*2.39)*o.depth*.43*r);dummy.rotation.set(i,.7*i,.41*i);dummy.scale.set(1+.12*(i%3),.64+.1*(i%3),.87);dummy.updateMatrix();rocks.setMatrixAt(i,dummy.matrix);}this.room.add(rocks);
   for(let {parent,m,a} of batches.values()){let mesh=new T.InstancedMesh(new T.BoxGeometry(1,1,1),m,a.length);a.forEach(([x,y,z,w,h,d,r],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(0,r,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});parent.add(mesh);}
-  this.seats=C.seats(p);const upper=this.seats.filter(s=>s.row===2&&s.head<p.h-.08);this.guest=upper[Math.floor(upper.length/2)]||this.seats[Math.floor(this.seats.length/2)]||null;this.bounds=C.bounds(p.pts);
+  const tiers=C.benches(p);this.seats=C.seats(p).map(s=>({...s,drop:s.seatH-(tiers.find(b=>b.wall===s.wall&&b.row===s.row-1)?.h||0)}));const upper=this.seats.filter(s=>s.row===2&&s.head<p.h-.08);this.guest=upper[Math.floor(upper.length/2)]||this.seats[Math.floor(this.seats.length/2)]||null;this.bounds=C.bounds(p.pts);
   this.setStation(planStation(C,p));if(this.wantMaster){this.master=new Master(this.room,this.onError);this.master.onBeforeModelChange=()=>this.props?.detach();this.master.onModelReady=()=>{this.composeShots();if(this.lastAction)this.props?.update(this.lastTime,this.lastAction,this.master,this.record);this.draw();};this.master.load(this.figureId);}this.setCamera(camera);this.draw();
  }
  setStation(station){if(this.props&&JSON.stringify(this.props.station)===JSON.stringify(station))return;this.props?.dispose();this.props=new RitualProps(this.room,station);}
@@ -231,7 +243,9 @@ export class RoomView{
     const angle=Math.atan2(seat.x-m.x,seat.y-m.y)/rad;
     const separation=Math.abs(Math.sin((intro.stoveYaw-angle)*rad));
     const turn=Math.abs((angle-m.yaw+540)%360-180);
-    return 3*Math.max(0,.60-separation)+Math.max(0,turn-36)/35+
+    // Corner seats can sit directly below the knees of a perpendicular tier.
+    const corner=this.seats.some(o=>o.wall!==seat.wall&&o.seatH>=seat.seatH&&Math.hypot(o.x-seat.x,o.y-seat.y)<.64);
+    return (corner?10:0)+3*Math.max(0,.60-separation)+Math.max(0,turn-36)/35+
       .03*Math.hypot(seat.x-this.guest.x,seat.y-this.guest.y);
    };
    const pick=this.seats.filter(s=>s.row===this.guest.row&&s.head<this.p.h-.08)
@@ -287,11 +301,55 @@ export class RoomView{
  setCamera(view){if(view==="guest")this.automatic=false;this.camera.fov=54;this.camera.updateProjectionMatrix();this.view=view==="guest"&&this.guest?"guest":"orbit";let b=this.bounds;if(!b)return;let x=(b.minX+b.maxX)/2,z=(b.minY+b.maxY)/2,r=Math.max(b.maxX-b.minX,b.maxY-b.minY,this.p.h);
   if(this.view==="guest"){let s=this.guest;this.camera.position.set(s.x+s.n[0]*.1,Math.min(s.head,this.p.h-.14),s.y+s.n[1]*.1);this.camera.lookAt(this.p.oven[0],1.22,this.p.oven[1]);this.controls.enabled=false;this.frameGuest();}
   else{this.controls.enabled=true;this.controls.target.set(x,this.p.h*.48,z);this.camera.position.set(x+r*.86,this.p.h*.65+r*.82,z+r*1.04);this.controls.update();this.directCamera(this.lastTime||0);}
-  if(this.wantCrowd){this.crowd?.dispose();this.crowd=new Crowd(this.room,this.seats,this.view==="guest"?this.guest?.id:null);}this.draw();
+  if(this.wantCrowd){this.crowd?.dispose();this.crowd=new Crowd(this.room,this.seats,this.view==="guest"?this.guest?.id:null,this.camera);}this.draw();
  }
- setLayout(layout){if(this.field){this.room.remove(this.field);this.field.geometry.dispose();this.field.material.dispose();}let xyz=layout.xyz.slice(),n=xyz.length/3,geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(xyz,3));geo.setAttribute("intensity",new T.BufferAttribute(new Float32Array(n),1));geo.setAttribute("heat",new T.BufferAttribute(new Float32Array(n),1));this.fieldBase=layout.xyz;this.fieldCell=layout.cell;this.fieldMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{scale:{value:Math.max(...layout.cell)*155},heatMode:{value:0}},vertexShader:`attribute float intensity;attribute float heat;varying float a;varying float h;uniform float scale;uniform int heatMode;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(scale/max(.2,-p.z),2.,95.);h=heat;a=heatMode==1?.075:clamp(intensity*65.,0.,.48);}`,fragmentShader:`varying float a;varying float h;uniform int heatMode;void main(){vec2 p=gl_PointCoord-.5;float q=exp(-dot(p,p)*18.)*(1.0-smoothstep(.32,.5,length(p)));vec3 c=heatMode==1?mix(vec3(.12,.48,.76),vec3(1.,.35,.055),clamp(h,0.,1.)):vec3(.98,.94,.87);gl_FragColor=vec4(c,a*q);}`});this.field=new T.Points(geo,this.fieldMaterial);this.field.frustumCulled=false;this.room.add(this.field);}
+ setLayout(layout){
+  if(this.field){this.room.remove(this.field);this.field.geometry.dispose();this.field.material.dispose();}
+  const xyz=layout.xyz.slice(),n=xyz.length/3,geo=new T.BufferGeometry();
+  geo.setAttribute("position",new T.BufferAttribute(xyz,3));
+  geo.setAttribute("intensity",new T.BufferAttribute(new Float32Array(n),1));
+  geo.setAttribute("heat",new T.BufferAttribute(new Float32Array(n),1));
+  this.fieldBase=layout.xyz;this.fieldCell=layout.cell;
+  // Stable offsets within each volume element. The actual scalar field and
+  // probe positions stay on their original grid. Heat view bypasses jitter.
+  let seed=1234567;
+  const jitter=Float32Array.from(xyz,(_,k)=>{
+   seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+   return (seed/4294967296-.5)*.84*layout.cell[k%3];
+  });
+  geo.setAttribute("jitter",new T.BufferAttribute(jitter,3));
+  this.fieldMaterial=new T.ShaderMaterial({transparent:true,depthWrite:false,
+   uniforms:{scale:{value:Math.max(...layout.cell)},heatMode:{value:0},resolution:{value:this.renderer?.domElement?.height||600}},
+   vertexShader:`
+    attribute float intensity,heat;
+    attribute vec3 jitter;
+    varying float a,h;
+    uniform float scale,resolution;
+    uniform int heatMode;
+    void main(){
+     bool vapour=heatMode==0;
+     vec3 centre=position+(vapour?jitter:vec3(0.));
+     vec4 p=modelViewMatrix*vec4(centre,1.);
+     gl_Position=projectionMatrix*p;
+     float width=vapour?resolution*2.15:155.;
+     gl_PointSize=clamp(scale*width/max(.2,-p.z),2.,vapour?240.:95.);
+     h=heat;
+     a=vapour?min(.22,intensity*31.):.075;
+     if(a<.00015)gl_Position=vec4(2.,2.,2.,1.);
+    }`,
+   fragmentShader:`
+    varying float a,h;
+    uniform int heatMode;
+    void main(){
+     vec2 p=gl_PointCoord-.5;
+     float q=exp(-dot(p,p)*14.)*(1.-smoothstep(.31,.5,length(p)));
+     vec3 c=heatMode==1?mix(vec3(.12,.48,.76),vec3(1.,.35,.055),clamp(h,0.,1.)):vec3(.98,.94,.87);
+     gl_FragColor=vec4(c,a*q);
+    }`});
+  this.field=new T.Points(geo,this.fieldMaterial);this.field.frustumCulled=false;this.room.add(this.field);
+ }
  setFieldMode(mode){if(this.field){this.field.visible=mode!=="off";this.fieldMaterial.uniforms.heatMode.value=mode==="heat"?1:0;}}
  update(t,action,state,rate=0){this.lastTime=t;this.lastAction=action;this.cameraSample(t,rate);this.master?.set(action,this.props?.station);this.props?.update(t,action,this.master,this.record);if(state){for(let d of this.doors)d.rotation.y=state.door?-1.25:0;if(this.field&&state.field){let a=this.field.geometry.attributes.intensity,b=this.field.geometry.attributes.heat;for(let i=0;i<a.count;i++){a.array[i]=Math.max(0,state.field[i*5+1]);b.array[i]=(state.field[i*5]-40)/60;}a.needsUpdate=b.needsUpdate=true;const pos=this.field.geometry.attributes.position;for(let i=0;i<a.count;i++){for(let k=0;k<3;k++)pos.array[3*i+k]=this.fieldBase[3*i+k]+Math.max(-.22*this.fieldCell[k],Math.min(.22*this.fieldCell[k],state.field[i*5+2+k]*.09));}pos.needsUpdate=true;}this.crowd?.update(t,state.report.guests,action?.action==="clap");}this.draw();}
- draw(){if(!this.room)return;if(this.controls.enabled&&!this.automatic)this.controls.update();for(let {g,w} of this.wallGroups||[]){const d=(this.camera.position.x-w.a[0])*w.n[0]+(this.camera.position.z-w.a[1])*w.n[1];g.visible=this.view==="guest"||d>-.08;}this.renderer.render(this.scene,this.camera);}
+ draw(){if(!this.room)return;if(this.controls.enabled&&!this.automatic)this.controls.update();for(let {g,w} of this.wallGroups||[]){const d=(this.camera.position.x-w.a[0])*w.n[0]+(this.camera.position.z-w.a[1])*w.n[1];g.visible=this.view==="guest"||d>-.08;}this.crowd?.refresh();this.renderer.render(this.scene,this.camera);}
  dispose(){this.resize.disconnect();this.controls.dispose();this.clear();this.renderer.dispose();this.renderer.domElement.remove();}
 }

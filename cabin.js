@@ -61,10 +61,16 @@ function benches(p){
 function benchContains(b,p,pad=0){const [t,d]=projected(b,p);return t>=-pad&&t<=b.L+pad&&d>=b.d0-pad&&d<=b.d1+pad;}
 function ovenContains(p,xy,pad=0){const o=p.r2.oven;return Math.abs(xy[0]-p.oven[0])<=o.width/2+pad&&Math.abs(xy[1]-p.oven[1])<=o.depth/2+pad;}
 function seats(p){
- const out=[];
- for(const b of benches(p)){const usable=b.L-.4,nn=Math.max(0,Math.floor(usable/.6));for(let i=0;i<nn;i++){
+ const out=[],tiers=benches(p);
+ for(const b of tiers){const usable=b.L-.4,nn=Math.max(0,Math.floor(usable/.6));for(let i=0;i<nn;i++){
   const q=at(b,.2+(i+.5)*usable/nn,(b.d0+b.d1)/2);
-  if(!inside(p.pts,...q)||ovenContains(p,q,.22)||out.some(x=>Math.abs(x.seatH-b.h)<.1&&dist([x.x,x.y],q)<.48))continue;
+  // At a corner, keep the upper bench. A lower seat underneath it
+  // would also generate a heat probe inside the neighbouring tier.
+  if(tiers.some(t=>t.wall!==b.wall&&t.h>b.h+.01&&benchContains(t,q,.18)))continue;
+  if(!inside(p.pts,...q)||ovenContains(p,q,.22))continue;
+  const knees=[q[0]+.33*b.n[0],q[1]+.33*b.n[1]];
+  if(out.some(x=>Math.abs(x.seatH-b.h)<.1&&(
+   dist([x.x,x.y],q)<.48||dist([x.x+.33*x.n[0],x.y+.33*x.n[1]],knees)<.48)))continue;
   out.push({id:"w"+(b.wall+1)+"-r"+b.row+"-"+(i+1),wall:b.wall,row:b.row,top:b.top,x:q[0],y:q[1],seatH:b.h,head:b.h+.78,n:b.n});
  }}return out;
 }

@@ -99,7 +99,7 @@ for(const name of ["aufguss","finnish","event","panorama"]){
      for(const q of [po.arms.R.hd,po.arms.L.hd,po.head]){
       const ray=V(world(act.stance,q)).sub(eye);
       const rc=new T.Raycaster(eye,ray.clone().normalize(),0,ray.length()-.05);
-      assert(!rc.intersectObjects([v.crowd.mesh,v.crowd.cubes]).length,name+" "+mode+" crowd occlusion");
+      assert(!rc.intersectObjects([...v.crowd.batches.values()]).length,name+" "+mode+" crowd occlusion");
      }
     }
     for(const height of Object.values(HEIGHT)){
