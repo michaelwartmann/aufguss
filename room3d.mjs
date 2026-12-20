@@ -1,6 +1,7 @@
 /* Shared three.js room. All plan coordinates x/y -> world x/z; vertical -> world y. */
 import * as T from "./vendor/three/three.module.min.js";
 import { OrbitControls } from "./vendor/three/OrbitControls.js";
+import { FlowLayer } from "./room-flow.mjs";
 import { Crowd } from "./crowd3d.mjs";
 import { Master } from "./master3d.mjs";
 import { planStation } from "./choreography.mjs";
@@ -199,7 +200,7 @@ export class RoomView{
   this.resize=new ResizeObserver(()=>this.size());this.resize.observe(host);this.size();this.figureId="alyona";
  }
  size(){let w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);if(this.field)this.fieldMaterial.uniforms.resolution.value=this.renderer.domElement.height;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.record)this.composeShots();this.draw();}
- clear(){this.shots=null;this.travel=null;this.lastAction=null;this.record=null;this.props?.dispose();this.props=null;this.master?.dispose();this.crowd?.dispose();this.field?.geometry.dispose();this.field?.material.dispose();this.master=this.crowd=this.field=null;if(this.room){this.room.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(let m of [].concat(o.material||[]))m.dispose?.();}});this.scene.remove(this.room);}this.room=null;}
+ clear(){this.clearFlow();this.shots=null;this.travel=null;this.lastAction=null;this.record=null;this.props?.dispose();this.props=null;this.master?.dispose();this.crowd?.dispose();this.field?.geometry.dispose();this.field?.material.dispose();this.master=this.crowd=this.field=null;if(this.room){this.room.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(let m of [].concat(o.material||[]))m.dispose?.();}});this.scene.remove(this.room);}this.room=null;}
  setPlan(input,{camera=this.view}={}){
   const C=this.C,p=C.normalize(input),v=C.validate(p);if(v.errors.length)throw Error(v.errors.join(", "));this.clear();this.p=p;this.room=new T.Group();this.scene.add(this.room);this.wallGroups=[];this.doors=[];
   const materials=wood.map(x=>mat(x)),boards=bench.map(x=>mat(x)),edge=mat(0x72513a),metal=mat(0x313838,.42),stone=mat(0x626765),floor=mat(0xa08263),glass=new T.MeshStandardMaterial({color:0x7daca9,transparent:true,opacity:.28,roughness:.2,depthWrite:false,side:T.DoubleSide});
@@ -303,7 +304,11 @@ export class RoomView{
   else{this.controls.enabled=true;this.controls.target.set(x,this.p.h*.48,z);this.camera.position.set(x+r*.86,this.p.h*.65+r*.82,z+r*1.04);this.controls.update();this.directCamera(this.lastTime||0);}
   if(this.wantCrowd){this.crowd?.dispose();this.crowd=new Crowd(this.room,this.seats,this.view==="guest"?this.guest?.id:null,this.camera);}this.draw();
  }
+ clearFlow(){
+  this.flow?.dispose();this.flow=null;this.flowState=null;this.layout=null;
+ }
  setLayout(layout){
+  this.clearFlow();this.layout=layout;
   if(this.field){this.room.remove(this.field);this.field.geometry.dispose();this.field.material.dispose();}
   const xyz=layout.xyz.slice(),n=xyz.length/3,geo=new T.BufferGeometry();
   geo.setAttribute("position",new T.BufferAttribute(xyz,3));
@@ -348,8 +353,29 @@ export class RoomView{
     }`});
   this.field=new T.Points(geo,this.fieldMaterial);this.field.frustumCulled=false;this.room.add(this.field);
  }
- setFieldMode(mode){if(this.field){this.field.visible=mode!=="off";this.fieldMaterial.uniforms.heatMode.value=mode==="heat"?1:0;}}
- update(t,action,state,rate=0){this.lastTime=t;this.lastAction=action;this.cameraSample(t,rate);this.master?.set(action,this.props?.station);this.props?.update(t,action,this.master,this.record);if(state){for(let d of this.doors)d.rotation.y=state.door?-1.25:0;if(this.field&&state.field){let a=this.field.geometry.attributes.intensity,b=this.field.geometry.attributes.heat;for(let i=0;i<a.count;i++){a.array[i]=Math.max(0,state.field[i*5+1]);b.array[i]=(state.field[i*5]-40)/60;}a.needsUpdate=b.needsUpdate=true;const pos=this.field.geometry.attributes.position;for(let i=0;i<a.count;i++){for(let k=0;k<3;k++)pos.array[3*i+k]=this.fieldBase[3*i+k]+Math.max(-.22*this.fieldCell[k],Math.min(.22*this.fieldCell[k],state.field[i*5+2+k]*.09));}pos.needsUpdate=true;}this.crowd?.update(t,state.report.guests,action?.action==="clap");}this.draw();}
- draw(){if(!this.room)return;if(this.controls.enabled&&!this.automatic)this.controls.update();for(let {g,w} of this.wallGroups||[]){const d=(this.camera.position.x-w.a[0])*w.n[0]+(this.camera.position.z-w.a[1])*w.n[1];g.visible=this.view==="guest"||d>-.08;}this.crowd?.refresh();this.renderer.render(this.scene,this.camera);}
+ setFieldMode(mode){
+  if(!this.field)return;
+  this.field.visible=mode!=="off"&&mode!=="flow";
+  this.fieldMaterial.uniforms.heatMode.value=mode==="heat"?1:0;
+  if(mode==="flow"&&!this.flow)this.flow=new FlowLayer(this.host,this.layout,this.p,this.seats);
+  if(this.flow){this.flow.canvas.hidden=mode!=="flow";this.flow.still=null;}
+ }
+ frameFlow(){
+  if(!this.flow||this.view!=="orbit")return;
+  const {tiles,axis}=this.flow;if(!tiles.length)return;
+  const box=new T.Box3().setFromPoints(tiles.flatMap(t=>t.corners)),centre=box.getCenter(V(0,0,0));
+  const span=box.getSize(V(0,0,0));
+  const distance=Math.max(Math.hypot(span.x,span.z)*1.12/this.camera.aspect,span.y*1.72);
+  this.controls.target.copy(centre);
+  // View from across the stove, with a slight oblique angle to separate
+  // the master and stones even when both sit on the same lateral axis.
+  const side=V(-axis.z,0,axis.x),m=this.record?.station?.stance;
+  if(m&&side.dot(V(m.x-this.p.oven[0],0,m.y-this.p.oven[1]))>0)side.negate();
+  side.addScaledVector(axis,.45);side.y=.22;
+  this.camera.position.copy(centre).addScaledVector(side.normalize(),distance*1.08);
+  this.controls.update();
+ }
+ update(t,action,state,rate=0){this.lastTime=t;this.lastAction=action;this.cameraSample(t,rate);this.master?.set(action,this.props?.station);this.props?.update(t,action,this.master,this.record);if(state){this.flowState=state;for(let d of this.doors)d.rotation.y=state.door?-1.25:0;if(this.field&&state.field){let a=this.field.geometry.attributes.intensity,b=this.field.geometry.attributes.heat;for(let i=0;i<a.count;i++){a.array[i]=Math.max(0,state.field[i*5+1]);b.array[i]=(state.field[i*5]-40)/60;}a.needsUpdate=b.needsUpdate=true;const pos=this.field.geometry.attributes.position;for(let i=0;i<a.count;i++){for(let k=0;k<3;k++)pos.array[3*i+k]=this.fieldBase[3*i+k]+Math.max(-.22*this.fieldCell[k],Math.min(.22*this.fieldCell[k],state.field[i*5+2+k]*.09));}pos.needsUpdate=true;}this.crowd?.update(t,state.report.guests,action?.action==="clap");}this.draw();}
+ draw(){if(!this.room)return;if(this.controls.enabled&&!this.automatic)this.controls.update();for(let {g,w} of this.wallGroups||[]){const d=(this.camera.position.x-w.a[0])*w.n[0]+(this.camera.position.z-w.a[1])*w.n[1];g.visible=this.view==="guest"||d>-.08;}this.crowd?.refresh();this.renderer.render(this.scene,this.camera);if(this.flow&&!this.flow.canvas.hidden)this.flow.draw(this.camera,this.flowState,this.flowPlaying);}
  dispose(){this.resize.disconnect();this.controls.dispose();this.clear();this.renderer.dispose();this.renderer.domElement.remove();}
 }

@@ -65,3 +65,19 @@
 .r3-overlay:has(.r35-auto){flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:5px}
 .r3-overlay:has(.r35-auto) span{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
 @media(max-width:380px){.r3-ui .r3-overlay:has(.r35-auto) span{position:absolute;top:42px;left:0;max-width:90%}}
+
+/* R3.7 · solver section */
+.r3-canvas{position:relative}
+.r3-canvas canvas.r37-flow{position:absolute;inset:0;pointer-events:none}
+.r3-canvas canvas.r37-flow[hidden],.r37-key[hidden]{display:none}
+.r3-ui .r3-field{max-width:calc(100% - 20px);box-sizing:border-box}
+.r3-ui .r3-field button{min-width:0;padding-inline:clamp(4px,1.8vw,9px)}
+.r37-key{display:grid;gap:5px;border-radius:12px;padding:10px 14px;background:#1a302f;color:#fff4e3;font-size:13px;line-height:1.35}
+.r37-key div{display:flex;align-items:center;gap:9px;font-variant-numeric:tabular-nums}
+.r37-key i{flex:1;height:8px;border-radius:6px;background:linear-gradient(90deg,#2d69de,#30c3df,#fbc14e,#f0402b)}
+.r37-key>span{font-size:12px;color:#d4e4de}
+.r37-still{display:none}
+@media (prefers-reduced-motion:reduce){
+ .r37-live{display:none}
+ .r37-still{display:block}
+}

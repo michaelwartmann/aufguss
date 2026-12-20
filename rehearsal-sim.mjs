@@ -19,7 +19,7 @@ export function createRun(C,P,catalog,cabin,record,options={}){
   }
   return room.t;
  }
- function layout(){const g=room.g,xyz=new Float32Array(room.N*3);for(let i=0;i<room.N;i++)xyz.set([g.xs[i],g.zs[i],g.ys[i]],3*i);return{xyz,cell:[g.dx,g.dz,g.dy]};}
- function snapshot(){let field=new Float32Array(room.N*5);for(let i=0;i<room.N;i++)field.set([room.T[i],room.tag[i],room.cvel[0][i],room.cvel[2][i],room.cvel[1][i]],i*5);return{time:room.t,field,report:room.report(),door:room.doorLeft>0};}
+ function layout(){const g=room.g,xyz=new Float32Array(room.N*3);for(let i=0;i<room.N;i++)xyz.set([g.xs[i],g.zs[i],g.ys[i]],3*i);return{xyz,cell:[g.dx,g.dz,g.dy],skinOptions:{skinTemp:room.opt.skinTemp,h0:room.opt.h0,hSpeed:room.opt.hSpeed}};}
+ function snapshot(){let field=new Float32Array(room.N*5);for(let i=0;i<room.N;i++)field.set([room.T[i],room.tag[i],room.cvel[0][i],room.cvel[2][i],room.cvel[1][i]],i*5);return{time:room.t,field,water:Float32Array.from(room.W),report:room.report(),door:room.doorLeft>0};}
  return{room,advanceTo,layout,snapshot};
 }
