@@ -83,6 +83,10 @@ export function sampleMotion(lib,id,variant,t){
  }
  let pos=7,cloth=e.dims.map(([cols,rows])=>{let xyz=new Float32Array(cols*rows*3);for(let n=0;n<xyz.length;n++)xyz[n]=read(pos++);return{cols,rows,xyz};});return{frame:frame||authoredPose("wave",t,hands),cloth,entry:e};
 }
+// Cloth points are stored row by row (index = y*cols + x).
+// Rebuild this when the grid changes, not just the point count: 4x12 and 8x6 both have 48 points,
+// and a stale index tears the towel into spikes.
+export function clothIndex({cols,rows}){const idx=[];for(let y=0;y<rows-1;y++)for(let x=0;x<cols-1;x++){const k=y*cols+x;idx.push(k,k+1,k+cols,k+1,k+cols+1,k+cols);}return idx;}
 function disposeObject(o){o.traverse(x=>{if(x.isMesh){x.geometry?.dispose();for(let m of [].concat(x.material||[])){for(let v of Object.values(m))if(v?.isTexture)v.dispose();m.dispose?.();}}});}
 export class Master{
  constructor(parent,onError){this.root=new T.Group();parent.add(this.root);this.epoch=0;this.onError=onError;this.cloths=[];this.mat=new T.MeshStandardMaterial({color:0xf2eee3,side:T.DoubleSide,roughness:.88});this.loader=new GLTFLoader();this.library=motionLibrary().then(x=>(this.lib=x,this.lastAction&&this.set(this.lastAction),this.onModelReady?.())).catch(e=>onError?.(e));}
@@ -90,7 +94,7 @@ export class Master{
  set(action,station=this.station){this.station=station;this.lastAction=action;this.root.visible=!!action?.stance;if(!action?.stance)return;let {x,y,yaw}=action.stance;this.root.position.set(x,0,y);this.root.rotation.y=yaw*Math.PI/180;
   const sample=action.active&&this.lib?sampleMotion(this.lib,action.techniqueId,action.variant,action.local):null,targets=sample?null:handTargets(action,station),pose=sample?.frame||authoredPose(action.action,action.local||0,targets?.hands,!!targets,action);this.ritual=targets;this.pose=pose;this.apply?.(pose);this.root.updateMatrixWorld(true);this.replay=!!sample;
   const clothes=sample?.cloth||[];while(this.cloths.length<clothes.length){let mesh=new T.Mesh(new T.BufferGeometry(),this.mat);mesh.frustumCulled=false;this.root.add(mesh);this.cloths.push(mesh);}
-  this.cloths.forEach((m,i)=>{const s=clothes[i];m.visible=!!s;if(!s)return;let g=m.geometry;if(g.getAttribute("position")?.count!==s.cols*s.rows){g.dispose();g=m.geometry=new T.BufferGeometry();let idx=[];for(let y=0;y<s.rows-1;y++)for(let x=0;x<s.cols-1;x++){let k=y*s.cols+x;idx.push(k,k+1,k+s.cols,k+1,k+s.cols+1,k+s.cols);}g.setIndex(idx);g.setAttribute("position",new T.BufferAttribute(s.xyz,3));}else{g.getAttribute("position").array.set(s.xyz);g.getAttribute("position").needsUpdate=true;}g.computeVertexNormals();});
+  this.cloths.forEach((m,i)=>{const s=clothes[i];m.visible=!!s;if(!s)return;let g=m.geometry;if(m.userData.grid!==s.cols+"x"+s.rows){m.userData.grid=s.cols+"x"+s.rows;g.dispose();g=m.geometry=new T.BufferGeometry();g.setIndex(clothIndex(s));g.setAttribute("position",new T.BufferAttribute(s.xyz,3));}else{g.getAttribute("position").array.set(s.xyz);g.getAttribute("position").needsUpdate=true;}g.computeVertexNormals();});
 
  }
  dispose(){this.epoch++;this.onBeforeModelChange?.();if(this.model)disposeObject(this.model);for(let m of this.cloths)m.geometry.dispose();this.mat.dispose();this.root.removeFromParent();}
