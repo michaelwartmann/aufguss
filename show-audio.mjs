@@ -1,7 +1,7 @@
 /* R3.4 · opt-in local audio. No external service, autoplay on page load,
    or fetch before the explicit sound button. Missing files are silent.
    Use WebAudio after a user gesture, with an injectable context/fetch for headless tests. */
-import { MUSIC_SLOTS, EVENT_NAMES, musicAt } from "./show-cues.mjs";
+import { MUSIC_SLOTS, ROUND_SONGS, EVENT_NAMES, musicAt } from "./show-cues.mjs";
 const eventNames=new Set(EVENT_NAMES);
 const audioRoot=new URL("assets/audio/",import.meta.url);
 function localURL(path){
@@ -9,7 +9,7 @@ function localURL(path){
 }
 export class ShowAudio{
  constructor({tracks=MUSIC_SLOTS,makeContext=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),request=(url)=>fetch(url),onStatus=()=>{}}={}){
-  this.tracks={...MUSIC_SLOTS,...tracks};this.makeContext=makeContext;this.request=request;this.onStatus=onStatus;
+  this.tracks={...MUSIC_SLOTS,...ROUND_SONGS,...tracks};this.makeContext=makeContext;this.request=request;this.onStatus=onStatus;
   this.enabled=false;this.context=null;this.buffers=new Map();this.effects=new Set();this.track=null;this.epoch=0;this.sheet=null;this.want=null;this.disposed=false;
  }
  setSheet(sheet){this.pause();this.sheet=sheet;}
@@ -52,9 +52,13 @@ export class ShowAudio{
   if(this.track?.span===span){
    if(this.track.loading||this.track.silent)return;
    const predicted=this.track.offset+this.context.currentTime-this.track.started;
-   if(Math.abs(predicted-(t-span.start))<1.25)return;
+   // Let the song run freely: a show that renders a little slower than real time must not
+   // restart it every few seconds. Pause, seek and rate changes re-sync it anyway.
+   if(Math.abs(predicted-(t-span.start))<12)return;
   }
   this.stopMusic();const epoch=this.epoch,state={span,loading:true};this.track=state;
+  // A decoded song takes 30-70 MB; keep only the one that is playing (effects stay cached).
+  const keep=localURL(path);for(const u of [...this.buffers.keys()])if(u!==keep&&!eventNames.has(u.split("/").pop().replace(/\.mp3$/i,"")))this.buffers.delete(u);
   this.load(path).then(buffer=>{
    if(!this.enabled||epoch!==this.epoch||this.track!==state||this.want?.span!==span)return;
    const offset=Math.max(0,this.want.t-span.start);state.loading=false;

@@ -53,6 +53,20 @@ export const MUSIC_SLOTS=Object.freeze({
  waving:"assets/audio/music-waving.mp3",
  finale:"assets/audio/music-finale.mp3"
 });
+// One song per round, from the round's first pour until the next round's pour (the last one runs on
+// into the finale). A song that is shorter than its round leaves the rest of the round quiet;
+// rounds after the last song start again with the first.
+export const ROUND_SONGS=Object.freeze({
+ "song-1":"assets/audio/song-1.mp3",
+ "song-2":"assets/audio/song-2.mp3",
+ "song-3":"assets/audio/song-3.mp3"
+});
+export function roundMusic(sheet,duration,songs=ROUND_SONGS){
+ const names=Object.keys(songs),starts=(sheet?.music||[]).filter(m=>m.slot==="pour");
+ if(!names.length||!starts.length)return sheet;
+ const end=Number.isFinite(duration)?duration:Math.max(...sheet.music.map(m=>m.end));
+ return{...sheet,music:starts.map((m,i)=>({key:"song-"+(i+1),slot:names[i%names.length],start:m.start,end:starts[i+1]?.start??end}))};
+}
 const scentLabel=(id,lang,scents)=>scents?.find(x=>x.id===id)?.[lang]||(lang==="de"?"einem Duft":"a scent");
 export function subtitleAt(action,master,lang,plan,scents,lines=WELCOME_LINES){
  if(action?.action!=="welcome"||!Number.isFinite(action.local)||action.local<0||action.local>=action.duration)return "";

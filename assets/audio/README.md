@@ -30,3 +30,19 @@ No background playback, voice synth, music files or external audio dependencies
 are introduced by R3.4. Keep optional MP3s out of the mandatory SW precache
 until those exact files exist; bump the cache revision when adding/replacing
 audio to clear old cached responses.
+
+## Round songs (20 Dec 2026)
+
+One song per round, from the round's first pour to the next round's first pour
+(the last one runs on into the finale). Shorter songs leave the rest of the
+round quiet; a fourth round starts again with song-1. Michael's own Suno songs,
+loudness-matched (-16 LUFS), 2 s fade-out:
+
+| File | Song | Length |
+|---|---|---|
+| song-1.mp3 | Kerni Tür 5 – Орман (Kazakh folk, version A) | 2:27 |
+| song-2.mp3 | Aljona – «Не бойся, не спеши», sauna version A | 1:22 |
+| song-3.mp3 | Forget a Little (trilingual) | 3:06 |
+
+Decoded songs are large (30–70 MB each), so ShowAudio keeps only the one
+that is playing.
