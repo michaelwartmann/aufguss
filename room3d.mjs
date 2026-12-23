@@ -6,7 +6,8 @@ import { Crowd } from "./crowd3d.mjs";
 import { Master } from "./master3d.mjs";
 import { planStation } from "./choreography.mjs";
 import { RitualProps } from "./props3d.mjs";
-const wood=[0xb97948,0xb47b51,0xc58b57,0xbe8250],bench=[0xd5a66f,0xcb9964,0xd7b182];
+import { Atmosphere, woodTexture, tileTexture } from "./atmos3d.mjs";
+const wood=[0xc0915a,0xb88a55,0xc99a62,0xb3824f],bench=[0xdcb27a,0xd2a76f,0xe0bb86];
 const mat=(color,roughness=.83)=>new T.MeshStandardMaterial({color,roughness});
 const shade=(r)=>Math.floor(Math.abs(Math.sin(r*81.78)*43758.54)%1*4);
 // Fixed shot endpoints in room coordinates. Animation is evaluated from the
@@ -194,16 +195,18 @@ export function followInput(canvas,media,change,initial=true){
 
 export class RoomView{
  constructor(host,C,{crowd=true,master=true,onError}={}){
-  this.host=host;this.C=C;this.wantCrowd=crowd;this.wantMaster=master;this.onError=onError;this.renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));this.renderer.setClearColor(0x282e2c);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.3;host.append(this.renderer.domElement);
-  this.scene=new T.Scene();this.scene.add(new T.HemisphereLight(0xffead5,0x645b55,2.1));let light=new T.DirectionalLight(0xffe0b0,2.4);light.position.set(-2,6,3);this.scene.add(light);
+  this.host=host;this.C=C;this.wantCrowd=crowd;this.wantMaster=master;this.onError=onError;this.renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:"low-power"});this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));this.renderer.setClearColor(0x120d0a);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.35;host.append(this.renderer.domElement);
+  this.scene=new T.Scene();this.fillLight=new T.HemisphereLight(0xffd6a8,0x2a1a12,.95);this.scene.add(this.fillLight);let light=new T.DirectionalLight(0xffd2a0,.75);light.position.set(-2,6,3);this.scene.add(light);
   this.camera=new T.PerspectiveCamera(54,1,.045,100);this.controls=new OrbitControls(this.camera,this.renderer.domElement);this.controls.enableDamping=true;this.controls.maxPolarAngle=Math.PI*.49;this.controls.minDistance=.5;this.controls.maxDistance=32;this.view="orbit";
   this.resize=new ResizeObserver(()=>this.size());this.resize.observe(host);this.size();this.figureId="alyona";
  }
  size(){let w=this.host.clientWidth,h=this.host.clientHeight;if(!w||!h)return;this.renderer.setSize(w,h,false);if(this.field)this.fieldMaterial.uniforms.resolution.value=this.renderer.domElement.height;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.record)this.composeShots();this.draw();}
- clear(){this.clearFlow();this.shots=null;this.travel=null;this.lastAction=null;this.record=null;this.props?.dispose();this.props=null;this.master?.dispose();this.crowd?.dispose();this.field?.geometry.dispose();this.field?.material.dispose();this.master=this.crowd=this.field=null;if(this.room){this.room.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(let m of [].concat(o.material||[]))m.dispose?.();}});this.scene.remove(this.room);}this.room=null;}
+ clear(){this.atmos?.dispose();this.atmos=null;this.clearFlow();this.shots=null;this.travel=null;this.lastAction=null;this.record=null;this.props?.dispose();this.props=null;this.master?.dispose();this.crowd?.dispose();this.field?.geometry.dispose();this.field?.material.dispose();this.master=this.crowd=this.field=null;if(this.room){this.room.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(let m of [].concat(o.material||[]))m.dispose?.();}});this.scene.remove(this.room);}this.room=null;}
  setPlan(input,{camera=this.view}={}){
   const C=this.C,p=C.normalize(input),v=C.validate(p);if(v.errors.length)throw Error(v.errors.join(", "));this.clear();this.p=p;this.room=new T.Group();this.scene.add(this.room);this.wallGroups=[];this.doors=[];
-  const materials=wood.map(x=>mat(x)),boards=bench.map(x=>mat(x)),edge=mat(0x72513a),metal=mat(0x313838,.42),stone=mat(0x626765),floor=mat(0xa08263),glass=new T.MeshStandardMaterial({color:0x7daca9,transparent:true,opacity:.28,roughness:.2,depthWrite:false,side:T.DoubleSide});
+  // Wood grain and floor tiles are drawn once per view and shared by every room (none without a DOM, e.g. in checks).
+  this.tex??=typeof document==="undefined"?{wood:[],bench:[],floor:null}:{wood:[1,2,3,4].map(woodTexture),bench:[5,6,7].map(woodTexture),floor:tileTexture()};
+  const materials=wood.map((x,i)=>Object.assign(mat(x,.78),{map:this.tex.wood[i]??null})),boards=bench.map((x,i)=>Object.assign(mat(x,.7),{map:this.tex.bench[i]??null})),edge=mat(0x5c3e2a),metal=mat(0x2a2f2f,.42),stone=mat(0x585b59,.92),floor=Object.assign(mat(0xffffff,.55),{map:this.tex.floor}),glass=new T.MeshStandardMaterial({color:0x7daca9,transparent:true,opacity:.28,roughness:.2,depthWrite:false,side:T.DoubleSide});
   // Static boxes are batched by material per group, preserving cutaway walls independently.
   const batches=new Map(),box=(parent,x,y,z,w,h,d,m,rot=0)=>{if(w<=0||h<=0||d<=0)return;let key=parent.uuid+m.uuid,arr=batches.get(key)||{parent,m,a:[]};arr.a.push([x,y,z,w,h,d,rot]);batches.set(key,arr);};
   const shape=new T.Shape();p.pts.forEach((a,i)=>i?shape.lineTo(a[0],-a[1]):shape.moveTo(a[0],-a[1]));shape.closePath();let f=new T.Mesh(new T.ShapeGeometry(shape),floor);f.rotation.x=-Math.PI/2;this.room.add(f);
@@ -221,9 +224,10 @@ export class RoomView{
   const rocks=new T.InstancedMesh(new T.IcosahedronGeometry(.09,0),stone,30),dummy=new T.Object3D();for(let i=0;i<30;i++){const r=Math.sqrt((i+.5)/30);dummy.position.set(ox+Math.sin(i*2.39)*o.width*.43*r,o.height-.025+(i%3)*.035,oz+Math.cos(i*2.39)*o.depth*.43*r);dummy.rotation.set(i,.7*i,.41*i);dummy.scale.set(1+.12*(i%3),.64+.1*(i%3),.87);dummy.updateMatrix();rocks.setMatrixAt(i,dummy.matrix);}this.room.add(rocks);
   for(let {parent,m,a} of batches.values()){let mesh=new T.InstancedMesh(new T.BoxGeometry(1,1,1),m,a.length);a.forEach(([x,y,z,w,h,d,r],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.rotation.set(0,r,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});parent.add(mesh);}
   const tiers=C.benches(p);this.seats=C.seats(p).map(s=>({...s,drop:s.seatH-(tiers.find(b=>b.wall===s.wall&&b.row===s.row-1)?.h||0)}));const upper=this.seats.filter(s=>s.row===2&&s.head<p.h-.08);this.guest=upper[Math.floor(upper.length/2)]||this.seats[Math.floor(this.seats.length/2)]||null;this.bounds=C.bounds(p.pts);
+  this.atmos=new Atmosphere(this.scene,this.room,p,C);
   this.setStation(planStation(C,p));if(this.wantMaster){this.master=new Master(this.room,this.onError);this.master.onBeforeModelChange=()=>this.props?.detach();this.master.onModelReady=()=>{this.composeShots();if(this.lastAction)this.props?.update(this.lastTime,this.lastAction,this.master,this.record);this.draw();};this.master.load(this.figureId);}this.setCamera(camera);this.draw();
  }
- setStation(station){if(this.props&&JSON.stringify(this.props.station)===JSON.stringify(station))return;this.props?.dispose();this.props=new RitualProps(this.room,station);}
+ setStation(station){if(this.props&&JSON.stringify(this.props.station)===JSON.stringify(station))return;this.props?.dispose();this.props=new RitualProps(this.room,station);this.props.ceiling=this.p?.h;}
  setRecord(record){this.lastAction=null;this.lastTime=0;this.record=record;this.setStation(record?.station||null);this.props?.update(0,null,null,record);this.composeShots();}
  composeShots(){
   if(!this.isShow||!this.record||!this.bounds)return;
@@ -339,7 +343,7 @@ export class RoomView{
      float width=vapour?resolution*2.15:155.;
      gl_PointSize=clamp(scale*width/max(.2,-p.z),2.,vapour?240.:95.);
      h=heat;
-     a=vapour?min(.22,intensity*31.):.075;
+     a=vapour?min(.11,intensity*22.):.075;
      if(a<.00015)gl_Position=vec4(2.,2.,2.,1.);
     }`,
    fragmentShader:`
@@ -375,7 +379,7 @@ export class RoomView{
   this.camera.position.copy(centre).addScaledVector(side.normalize(),distance*1.08);
   this.controls.update();
  }
- update(t,action,state,rate=0){this.lastTime=t;this.lastAction=action;this.cameraSample(t,rate);this.master?.set(action,this.props?.station);this.props?.update(t,action,this.master,this.record);if(state){this.flowState=state;for(let d of this.doors)d.rotation.y=state.door?-1.25:0;if(this.field&&state.field){let a=this.field.geometry.attributes.intensity,b=this.field.geometry.attributes.heat;for(let i=0;i<a.count;i++){a.array[i]=Math.max(0,state.field[i*5+1]);b.array[i]=(state.field[i*5]-40)/60;}a.needsUpdate=b.needsUpdate=true;const pos=this.field.geometry.attributes.position;for(let i=0;i<a.count;i++){for(let k=0;k<3;k++)pos.array[3*i+k]=this.fieldBase[3*i+k]+Math.max(-.22*this.fieldCell[k],Math.min(.22*this.fieldCell[k],state.field[i*5+2+k]*.09));}pos.needsUpdate=true;}this.crowd?.update(t,state.report.guests,action?.action==="clap");}this.draw();}
+ update(t,action,state,rate=0){this.lastTime=t;this.lastAction=action;this.atmos?.update(t,/^pour-/.test(action?.action||"")?1:0,action&&action.round&&!["welcome","air","close","clap"].includes(action.action)?1:0);this.cameraSample(t,rate);this.master?.set(action,this.props?.station);this.props?.update(t,action,this.master,this.record);if(state){this.flowState=state;for(let d of this.doors)d.rotation.y=state.door?-1.25:0;if(this.field&&state.field){let a=this.field.geometry.attributes.intensity,b=this.field.geometry.attributes.heat;for(let i=0;i<a.count;i++){a.array[i]=Math.max(0,state.field[i*5+1]);b.array[i]=(state.field[i*5]-40)/60;}a.needsUpdate=b.needsUpdate=true;const pos=this.field.geometry.attributes.position;for(let i=0;i<a.count;i++){for(let k=0;k<3;k++)pos.array[3*i+k]=this.fieldBase[3*i+k]+Math.max(-.22*this.fieldCell[k],Math.min(.22*this.fieldCell[k],state.field[i*5+2+k]*.09));}pos.needsUpdate=true;}this.crowd?.update(t,state.report.guests,action?.action==="clap");}this.draw();}
  draw(){if(!this.room)return;if(this.controls.enabled&&!this.automatic)this.controls.update();for(let {g,w} of this.wallGroups||[]){const d=(this.camera.position.x-w.a[0])*w.n[0]+(this.camera.position.z-w.a[1])*w.n[1];g.visible=this.view==="guest"||d>-.08;}this.crowd?.refresh();this.renderer.render(this.scene,this.camera);if(this.flow&&!this.flow.canvas.hidden)this.flow.draw(this.camera,this.flowState,this.flowPlaying);}
- dispose(){this.resize.disconnect();this.controls.dispose();this.clear();this.renderer.dispose();this.renderer.domElement.remove();}
+ dispose(){this.resize.disconnect();this.controls.dispose();this.clear();for(const t of this.tex?[...this.tex.wood,...this.tex.bench,this.tex.floor]:[])t?.dispose();this.renderer.dispose();this.renderer.domElement.remove();}
 }

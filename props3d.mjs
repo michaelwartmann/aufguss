@@ -25,7 +25,7 @@ const rgb={eucalyptus:0xbfe9d9,mint:0xc2eadc,pine:0xc8dcba,lemon:0xffe9b1,orange
 const hash=i=>((Math.sin(i*12.9898+78.233)*43758.5453)%1+1)%1;
 function makePoints(parent,n,color,scale,opacity=.92){
  const geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(new Float32Array(n*3),3));geo.setAttribute("alpha",new T.BufferAttribute(new Float32Array(n),1));geo.setAttribute("size",new T.BufferAttribute(new Float32Array(n),1));
- const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{tint:{value:new T.Color(color)},scale:{value:scale},opacity:{value:opacity}},vertexShader:`attribute float alpha;attribute float size;varying float a;uniform float scale;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(scale*size/max(.25,-p.z),2.,95.);a=alpha;}`,fragmentShader:`varying float a;uniform vec3 tint;uniform float opacity;void main(){float r=length(gl_PointCoord-.5);float q=exp(-r*r*16.)*(1.-smoothstep(.35,.5,r));gl_FragColor=vec4(tint,opacity*a*q);}`});
+ const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{tint:{value:new T.Color(color)},scale:{value:scale},opacity:{value:opacity}},vertexShader:`attribute float alpha;attribute float size;varying float a;uniform float scale;void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;gl_PointSize=clamp(scale*size/max(.25,-p.z),2.,180.);a=alpha;}`,fragmentShader:`varying float a;uniform vec3 tint;uniform float opacity;void main(){float r=length(gl_PointCoord-.5);float q=exp(-r*r*11.)*(1.-smoothstep(.3,.5,r));gl_FragColor=vec4(tint,opacity*a*q);}`});
  const o=new T.Points(geo,mat);o.frustumCulled=false;o.visible=false;parent.add(o);return o;
 }
 function writePoints(o,fn){const {position,alpha,size}=o.geometry.attributes;for(let i=0;i<position.count;i++){let [x,y,z,a,s]=fn(i,position.count);position.setXYZ(i,x,y,z);alpha.setX(i,a);size.setX(i,s);}position.needsUpdate=alpha.needsUpdate=size.needsUpdate=true;}
@@ -66,7 +66,7 @@ export class RitualProps{
   for(let i=0;i<seg;i++){let a=-1.05+2.10*i/seg,c=-1.05+2.10*(i+1)/seg,A=new T.Vector3(.49*Math.sin(a),.028*Math.cos(a*3),.105+.49*Math.cos(a)),B=new T.Vector3(.49*Math.sin(c),.028*Math.cos(c*3),.105+.49*Math.cos(c)),edge=box(fan,fanEdge,.017,.024,A.distanceTo(B),0,0,0);edge.position.copy(A.clone().add(B).multiplyScalar(.5));edge.quaternion.setFromUnitVectors(Z,B.sub(A).normalize());}
   const clothGeo=new T.BufferGeometry(),cols=13,rows=9,cidx=[];for(let j=0;j<rows-1;j++)for(let i=0;i<cols-1;i++){let k=j*cols+i;cidx.push(k,k+1,k+cols,k+1,k+cols+1,k+cols);}clothGeo.setIndex(cidx);clothGeo.setAttribute("position",new T.BufferAttribute(new Float32Array(cols*rows*3),3));this.openCloth=mesh(this.root,clothGeo,linen);this.openCloth.frustumCulled=false;this.openCloth.visible=false;this.cols=cols;this.rows=rows;
   for(let g of [base,bucket,bowl,ladle,towel,fan])batchRigid(g,new Set(this.iceBalls));
-  this.steam=makePoints(this.root,48,0xfff5e8,165,.9);this.scent=makePoints(this.root,36,0xc3e6cf,145,.9);this.stream=makePoints(this.root,32,0xc1f2ff,35,1);
+  this.steam=makePoints(this.root,150,0xfffaf2,230,.85);this.scent=makePoints(this.root,60,0xc3e6cf,200,.7);this.stream=makePoints(this.root,32,0xc1f2ff,35,1);
   this.update(0,null,null,null);
  }
  park(obj,xyz,dir=null,visible=true){if(!obj)return;this.root.add(obj);obj.position.fromArray(xyz);obj.quaternion.copy(dir?quat(dir):new T.Quaternion().setFromAxisAngle(Y,this.station.stance.yaw*Math.PI/180));obj.scale.setScalar(1);obj.visible=visible;}
@@ -106,7 +106,17 @@ export class RitualProps{
   this.frags.visible=scentAge>=0&&scentAge<1.6;
   if(this.frags.visible){const d=new T.Object3D();for(let i=0;i<7;i++){const a=i*2.39,v=.11+.06*hash(i);d.position.set(st.stone[0]+Math.cos(a)*v*scentAge,st.stone[1]+Math.max(.018,.19*scentAge-.24*scentAge*scentAge),st.stone[2]+Math.sin(a)*v*scentAge);d.rotation.set(i+scentAge,i*2,scentAge*2);d.scale.setScalar(Math.max(.02,1-scentAge/1.6));d.updateMatrix();this.frags.setMatrixAt(i,d.matrix);}this.frags.instanceMatrix.needsUpdate=true;}
   const puff=(o,age,lifetime,seed)=>{o.visible=age>=0&&age<lifetime;if(!o.visible)return;writePoints(o,(i,n)=>{let birth=hash(i+seed)*.35,d=age-birth,v=Math.max(0,d),angle=hash(i+11)*Math.PI*2,spread=.06+.27*v,alpha=d<0?0:Math.max(0,1-v/(lifetime-.15))*Math.min(1,.17+v*3),radius=spread*hash(i*3+9);return[st.stone[0]+Math.cos(angle)*radius,st.stone[1]+.06+v*(.36+.19*hash(i+3)),st.stone[2]+Math.sin(angle)*radius,alpha,.42+.45*v];});};
-  puff(this.steam,waterAge,2.65,7);this.scent.material.uniforms.tint.value.set(rgb[r.smash?.scentId]||0xd8e9c5);puff(this.scent,scentAge,2.35,57);
+  // Steam: a fast hiss column off the stones that slows, swells and rolls out under the ceiling.
+  const ceil=this.ceiling??2.4,rise=Math.max(.6,ceil-st.stone[1]-.12);
+  const billow=(o,age,lifetime,seed,amount)=>{o.visible=age>=0&&age<lifetime;if(!o.visible)return;writePoints(o,(i,n)=>{
+   const birth=hash(i+seed)*1.1,v=Math.max(0,age-birth),life=lifetime-1.2,u=Math.min(1,v/life),
+    h=rise*(1-Math.exp(-v*(1.6+hash(i+3))))+.04,          // decelerating climb
+    out=.05+.9*Math.max(0,h/rise-.55)*(.6+hash(i+5))+.08*v, // spreads once it meets the ceiling
+    ang=hash(i+11)*Math.PI*2+v*(.35+hash(i+2)*.4)*(hash(i)<.5?-1:1),
+    alpha=age<birth?0:amount*Math.min(1,v*4)*Math.pow(1-u,1.6)*(.55+.45*hash(i+17));
+   return[st.stone[0]+Math.cos(ang)*out,st.stone[1]+h,st.stone[2]+Math.sin(ang)*out,alpha,.35+1.25*Math.sqrt(u)+.3*hash(i+21)];});};
+  billow(this.steam,waterAge,5.2,7,.7);
+  this.scent.material.uniforms.tint.value.set(rgb[r.smash?.scentId]||0xd8e9c5).lerp(new T.Color(0xffffff),.45);billow(this.scent,scentAge,4.2,57,.32);
   this.stream.visible=(a==="pour-first"||a==="pour-second")&&r.progress<.74&&ladle.visible&&r.ladle;
   if(this.stream.visible){const cup=this.root.worldToLocal(this.cup.getWorldPosition(new T.Vector3())),end=V(st.stone);
    writePoints(this.stream,(i,n)=>{let f=((i/n+t*2.4)%1),p=cup.clone().lerp(end,f);p.x+=.018*Math.sin(i*9.1)*f;p.z+=.015*Math.cos(i*12.1)*f;p.y+=.045*Math.sin(f*Math.PI);return[p.x,p.y,p.z,.8,1.2+hash(i)*.45];});}
