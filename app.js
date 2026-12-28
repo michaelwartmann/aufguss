@@ -363,7 +363,8 @@
         <div class="frow"><button data-editcab="${c.id}">${ICON("edit")}${de ? "Bearbeiten" : "Edit"}</button>
           ${on ? "" : `<button data-usecab="${c.id}">${ICON("check")}${de ? "Für meinen Aufguss" : "Use for my infusion"}</button>`}
           <a class="labbtn ghost" href="sauna.html?id=${c.id}">${ICON("3d")}${de ? "3D-Ansicht" : "3D view"}</a></div></section>`; }).join("")}
-      <button class="row-link" data-newcab>${ICON("add")}<span><b>${de ? "Neue Sauna" : "New sauna"}</b><span class="sub">${de ? "Mit einer Vorlage starten: Finnisch, Event, Panorama" : "Start from a template: Finnish, event, panorama"}</span></span></button>`;
+      <button class="row-link" data-newcab>${ICON("add")}<span><b>${de ? "Neue Sauna" : "New sauna"}</b><span class="sub">${de ? "Mit einer Vorlage starten: Finnisch, Event, Panorama" : "Start from a template: Finnish, event, panorama"}</span></span></button>
+      <a class="row-link" href="/co-driver/sauna/${de ? "de/" : ""}" style="color:inherit;text-decoration:none">${ICON("heat")}<span><b>${de ? "Eine Sauna führen" : "Run a sauna"}</b><span class="sub">${de ? "Ein Spiel nebenan: Ofen, Frischluft und Wasser für acht Gäste. Ein kleines Programm lernt mit." : "A game next door: stove, fresh air and water for eight guests. A small program learns along."}</span></span></a>`;
   }
   function openCabEditor(id) {
     if (!window.AufgussCabinEditor) return;
