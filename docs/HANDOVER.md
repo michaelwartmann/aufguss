@@ -1,4 +1,17 @@
-# Aufguss Studio – Handover (18 Dec 2026)
+# Aufguss Studio – Handover
+
+## Status 2 Jan 2027: finished, open for anyone
+Michael closed the project on 2 Jan 2027: **the app stays as it is and he won't work on it any more.** Anyone who wants to pick it up is welcome to; this file and the docs beside it are the starting point.
+
+- **Live:** https://向日葵.世界/aufguss/ = `main` (offline cache aufguss-v56 at closing). Last feature releases: R3.7 (round music from Michael's own songs, Strömung arrows, 8 guests) and R3.8 (atmosphere: wood grain, tiled floor, glowing stove, LED strips, ceiling lamp dims during rounds, steam column).
+- **Checks:** `node tools/check-*.mjs` and `python3 tools/pipeline.py check <label>` all passed at closing.
+- **Unmerged branches (ideas, not required):** `claude-labor` (2D "Aufguss-Labor": live cabin section with felt heat per guest and Bogdan Albu's sensor readings for comparison), `r3.7-flow`, `r3.7-guests`, `r3.6-integration`, `motion-map-v2`.
+- **Open ideas if someone continues:** nicer guests in the camera's foreground; learning path (R3.8 plan in R37.md); 2D kits for Zawadi and Kojo; small ChatGPT follow-ups listed in REVIEW-R36.md. Ask Bogdan Albu before publishing anything built on his readings.
+- The ground rules in section 1 (free, offline, credit creators, characters are Michael's) still hold.
+
+---
+
+## Earlier handover (18 Dec 2026)
 
 Hand this file to a new Claude chat. It holds everything needed to continue without Michael re-explaining.
 
